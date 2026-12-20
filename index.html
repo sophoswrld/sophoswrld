@@ -2,15 +2,14 @@
 <html lang="en"><head><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sophos Studios</title>
 <!-- FIREBASE CONFIG • Paste your public web app settings below or use the setup screen. -->
 <script id="firebase-settings">
-window.discordClientId = "981457971211014154"; // Public application ID only
+window.discordClientId = ""; // Public application ID only
 window.firebaseConfig = {
-  apiKey: "AIzaSyDTH-Trc0GgvQQYlN2RDUDzNGugmMclb2I",
-  authDomain: "sophosdscbot.firebaseapp.com",
-  projectId: "sophosdscbot",
-  storageBucket: "sophosdscbot.firebasestorage.app",
-  messagingSenderId: "150560066754",
-  appId: "1:150560066754:web:38638f2029e38fa991ff5b",
-  measurementId: "G-5G9JBZF4CH"
+  apiKey: "",
+  authDomain: "",
+  projectId: "",
+  storageBucket: "",
+  messagingSenderId: "",
+  appId: ""
 };
 </script>
 <script>
@@ -113,8 +112,72 @@ dialog pre{max-height:46vh}
 @media(max-width:400px){.brand img{width:21px}.brand{font-size:15px}#user button{padding:7px 5px}.tools select{font-size:11px}.bottom{flex-wrap:wrap}}
 
 #setup{margin-bottom:48px}#setup summary{cursor:pointer;color:var(--red)} #setup li{margin:10px 0}#setup textarea{width:100%;height:230px;font:13px monospace;white-space:pre}.providers{display:grid;gap:8px}.provider{justify-content:flex-start;padding:10px 16px}.provider span{display:grid;place-items:center;border-radius:50%;height:24px;width:24px;background:white;color:#252630;font-weight:800;margin-right:8px}.provider[data-id=Discord] span{background:#5865f2;color:white}.provider[data-id=Facebook] span{background:#1877f2;color:white}.provider[data-id=Google] span{color:#246be8}.or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px}.or:before,.or:after{content:"";height:1px;background:var(--line);flex:1}#setup code{overflow-wrap:anywhere}#setup details{margin:20px 0}#setup pre{white-space:pre-wrap;overflow-wrap:anywhere}
+/* Studio navigation */
+html{scroll-padding-top:100px}
+header{position:sticky;top:0;z-index:4;background:rgba(13,14,19,.95);backdrop-filter:blur(20px);border-bottom:1px solid #ffffff10;box-shadow:0 6px 28px #0002}
+header .bar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);height:82px;gap:14px;padding:0}
+header .brand{justify-self:start;gap:11px;line-height:1;letter-spacing:-.85px;font-size:23px;font-weight:800}
+header .brand img{width:38px;margin:0;filter:hue-rotate(var(--hue)) drop-shadow(0 2px 12px #ff394b40)}
+.brand strong{display:grid;gap:5px}
+.brand small{color:var(--red);font:700 10px/1 Arial,sans-serif;letter-spacing:3.55px;text-transform:uppercase;padding-left:1px}
+header nav{display:flex;height:auto;gap:3px;padding:5px;border:1px solid #ffffff10;border-radius:18px;background:linear-gradient(#1a1b22,#14151b);box-shadow:inset 0 1px #ffffff05,0 3px 10px #0002}
+header nav:empty{display:none}
+header nav a{position:relative;justify-content:center;gap:8px;font-weight:600;font-size:14px;height:39px;padding:0 15px;border-radius:13px;transition:background-color .18s,color .18s}
+header nav svg{display:block;width:18px;height:18px}
+header nav a:hover{background:#ffffff09;color:white}
+header nav a.active{background:color-mix(in srgb,var(--red) 15%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--red) 28%,transparent);color:#fff}
+header nav a.active svg{color:var(--red);filter:drop-shadow(0 0 6px color-mix(in srgb,var(--red) 40%,transparent))}
+header nav a.active:after{content:'';position:absolute;bottom:-6px;height:2px;width:26px;border-radius:3px;background:var(--red)}
+header #user{justify-self:end;grid-column:3;gap:8px;min-width:0}
+header #user button{height:42px;border-radius:13px;padding:0 12px;font-size:14px;transition:background-color .18s,filter .18s}
+header #user .theme-switch{width:42px;padding:0;border:1px solid #ffffff12;background:#1b1c23;flex:none}
+.theme-switch svg{width:20px;height:20px;color:var(--red)}
+header #user .primary{padding:0 16px;font-weight:700;background:linear-gradient(125deg,var(--red),color-mix(in srgb,var(--red) 72%,black));box-shadow:inset 0 1px #ffffff35,0 4px 15px color-mix(in srgb,var(--red) 14%,transparent)}
+header #user .identity{height:48px;gap:10px;padding:4px 10px 4px 5px;border:1px solid #ffffff10;background:#191a21}
+.identity .who{display:grid;gap:3px;text-align:left;line-height:1.15;min-width:0}
+.who b{max-width:108px;overflow:hidden;text-overflow:ellipsis}
+.who small{font-size:11px;font-weight:500}
+.identity>svg{width:15px;color:#aaaeba}
+header :is(a,button):focus-visible{outline:2px solid var(--red);outline-offset:3px}
+@media(max-width:1150px){
+ header .bar{grid-template-columns:auto 1fr auto}
+ header nav{justify-self:center}
+ header nav a{padding:0 10px;font-size:13px;gap:6px}
+ header #user{gap:5px}
+ header #user button{padding:0 9px}
+ .who b{max-width:78px}
+}
+@media(max-width:940px){
+ html{scroll-padding-top:145px}
+ header .bar{height:auto;grid-template-columns:1fr auto;gap:10px;padding:12px 0}
+ header nav{grid-row:2;grid-column:1/-1;width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ header #user{grid-column:2;grid-row:1}
+ header .brand{font-size:20px;gap:8px}
+ header .brand img{width:32px}
+ .brand small{font-size:9px;letter-spacing:2.95px}
+}
+@media(max-width:580px){
+ header .bar{gap:9px;padding:9px 0}
+ header nav{padding:4px;gap:2px;border-radius:15px}
+ header nav a{flex-direction:column;height:48px;padding:0;font-size:11px;gap:4px;border-radius:11px;line-height:1.1}
+ header nav a.active:after{bottom:-5px}
+ header #user button,header #user .primary{font-size:12px;height:38px;padding:0 10px}
+ header #user .theme-switch{height:38px;width:38px}
+ header #user .identity{height:42px;gap:6px}
+ header .mini{width:30px;height:30px}
+ .who b{max-width:74px}
+}
+@media(max-width:385px){
+ header .brand{font-size:17px;gap:6px}
+ header .brand img{width:26px}
+ .brand small{font-size:8px;letter-spacing:2.35px}
+ header #user{gap:2px}
+ header #user button,header #user .primary{padding:0 7px}
+ .identity .who{display:none}
+}
+@media(prefers-reduced-motion:reduce){header nav a,header #user button{transition:none}}
 </style><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDAgNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZmlsbD0iI2ZmMzk0YiIgZD0iTTEwIDNINDBMMzQgMTFIMTRMMTEgMTVIMzBMMzYgMjFMMjUgMzdIMEw2IDI5SDIxTDI1IDIzSDZMMCAxN1oiLz48L3N2Zz4K"></head>
-<body><header><div class="wrap bar"><a class="brand" href="#discover"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDAgNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZmlsbD0iI2ZmMzk0YiIgZD0iTTEwIDNINDBMMzQgMTFIMTRMMTEgMTVIMzBMMzYgMjFMMjUgMzdIMEw2IDI5SDIxTDI1IDIzSDZMMCAxN1oiLz48L3N2Zz4K" width="34" alt="">Sophos <span>Studios</span></a><nav></nav><div id="user"></div></div></header>
+<body><header><div class="wrap bar"><a class="brand" href="#discover"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDAgNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZmlsbD0iI2ZmMzk0YiIgZD0iTTEwIDNINDBMMzQgMTFIMTRMMTEgMTVIMzBMMzYgMjFMMjUgMzdIMEw2IDI5SDIxTDI1IDIzSDZMMCAxN1oiLz48L3N2Zz4K" width="34" alt=""><strong>Sophos <small>Studios</small></strong></a><nav aria-label="Main navigation"></nav><div id="user"></div></div></header>
 <main class="wrap"></main><footer class="wrap"></footer>
 <details class="wrap panel" id="setup" hidden open>
 
@@ -354,6 +417,7 @@ function readConfig(raw){
 function setupScreen(message){
  const box=document.getElementById('setup')
  box.hidden=false
+ studioBar("",true)
  main.style.minHeight='0'
  main.innerHTML='<div class="eyebrow">Sophos Studios</div><h1>Connect Firebase<span class="accent">.</span></h1><p></p>'
  main.querySelector('p').textContent=message
@@ -366,6 +430,7 @@ function setupScreen(message){
    const discordId=(document.getElementById('discord-id').value||'').trim()
    if(discordId&&!/^\d{15,22}$/.test(discordId))throw Error('Enter the numeric Discord application ID only.')
    copy.querySelector('#firebase-settings').textContent='window.discordClientId = '+JSON.stringify(discordId)+';'+'\nwindow.firebaseConfig = '+JSON.stringify(config,null,2)+';\n'
+   copy.querySelector('#user').replaceChildren()
    copy.querySelector('main').replaceChildren()
    copy.querySelector('main').removeAttribute('style')
    copy.querySelector('#setup').hidden=true
@@ -399,6 +464,7 @@ const $=s=>document.querySelector(s),main=$('main'),modal=$('dialog')
 const esc=v=>String(v??'').replace(/[&<>"']/g,x=>'&#'+x.charCodeAt(0)+';')
 const list=v=>String(v||'').split(',').map(x=>x.trim()).filter(Boolean)
 const paths={
+ down:'M6 9l6 6 6-6',
  discover:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
  code:'M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18',
  staff:'M12 2l9 4v6q0 6-9 10-9-4-9-10V6z M8 12l3 3 5-6',
@@ -602,10 +668,23 @@ function openSnippet(id){
 }
 let previous=''
 function safeDecode(key){try{return decodeURIComponent(key||'')}catch{return ''}}
+function studioBar(page,setupMode=false){
+ const nav=$('nav'),user=$('#user')
+ const routes={discover:'Discover',code:'Code library',staff:'Staff',messages:'Messages'}
+ const active=Object.hasOwn(routes,page)?page:'discover'
+ const links=setupMode?'':Object.entries(routes).map(([id,label])=>
+  `<a href="#${id}" ${id===active?'class="active" aria-current="page"':''}>${icon(id)}${label}</a>`).join('')
+ const themeButton=btn(icon('palette'),'themes','theme-switch','','Choose theme')
+ const account=uid?btn(pic(profiles[uid],'mini')+`<span class="who"><b>${esc(profiles[uid]?.name||'Account')}</b><small>${esc(rank(uid))}</small></span>`+icon('down'),'account','identity','','Account menu'):
+ btn('Sign in','login','flat')+btn('Sign up','join','primary')
+ const controls=themeButton+(setupMode?btn('Setup guide','guide','primary'):account)
+ // Keep focus stable when live data changes elsewhere on the page.
+ if(nav._links!==links){nav.innerHTML=links;nav._links=links}
+ if(user._controls!==controls){user.innerHTML=controls;user._controls=controls}
+}
 function render(force=false){
  const [page,key]=location.hash.slice(1).split('/')
- $('nav').innerHTML=Object.entries({discover:'Discover',code:'Code library',staff:'Staff',messages:'Messages'}).map(([k,t])=>`<a class="${(page==='profile'||!page?'discover':page)===k?'active':''}" href="#${k}">${icon(k)}${t}</a>`).join('')
- $('#user').innerHTML=btn(icon('palette'),'themes','flat','','Choose theme')+(uid?btn(pic(profiles[uid],'mini')+'Account','account','flat'):btn('Sign in','login','flat')+btn('Sign up','join','primary'))
+ studioBar(page)
  $('footer').textContent='Sophos Studios'
  let token=uid+'|'+location.hash
  if(!force&&previous===token&&($('.editor')||$('#composer'))) {if($('#composer'))roomList();return}
@@ -621,6 +700,7 @@ document.addEventListener('click',async e=>{
  let b=e.target.closest('[data-act]');if(!b)return
  const {act,id}=b.dataset
  try{switch(act){
+ case 'guide':$('#setup').open=true;$('#setup > ol').scrollIntoView({block:'start'});break
  case 'close':modal.close();break
  case 'themes':popup('Choose theme',Object.keys(themes).map(t=>btn((localStorage.theme===t?'✓ ':'')+t,'theme','',t)).join(''));break
  case 'theme':theme(id);modal.close();break
