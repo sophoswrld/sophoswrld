@@ -176,6 +176,17 @@ header :is(a,button):focus-visible{outline:2px solid var(--red);outline-offset:3
  .identity .who{display:none}
 }
 @media(prefers-reduced-motion:reduce){header nav a,header #user button{transition:none}}
+dialog.account-card{width:fit-content;max-width:calc(100vw - 16px);padding:0;border-radius:22px;border:1px solid #ffffff21;box-shadow:0 25px 95px #000a;scrollbar-width:none}
+dialog.account-card::backdrop{background:#05050a99;backdrop-filter:blur(8px)}
+.account-inside{position:relative;width:calc(100vw - 24px)}
+.account-inside>svg{display:block;width:100%;height:auto;filter:hue-rotate(var(--hue))}
+.account-inside>:is(button,a){position:absolute;display:block;background:transparent;padding:0;border:0;border-radius:12px;transition:background .15s}
+.account-inside>:is(button,a):hover{background:#ffffff0c}
+.account-inside>:is(button,a):active{background:#ffffff18}
+.account-inside>:is(button,a):focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.account-inside button[data-act=close]{border-radius:100%}
+.account-photo{position:absolute;aspect-ratio:1;object-fit:cover;border-radius:50%}
+@media(prefers-reduced-motion:no-preference){dialog.account-card[open]{animation:arrive .18s ease-out}@keyframes arrive{from{transform:translateY(9px);opacity:0}}}
 </style><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDAgNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZmlsbD0iI2ZmMzk0YiIgZD0iTTEwIDNINDBMMzQgMTFIMTRMMTEgMTVIMzBMMzYgMjFMMjUgMzdIMEw2IDI5SDIxTDI1IDIzSDZMMCAxN1oiLz48L3N2Zz4K"></head>
 <body><header><div class="wrap bar"><a class="brand" href="#discover"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDAgNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZmlsbD0iI2ZmMzk0YiIgZD0iTTEwIDNINDBMMzQgMTFIMTRMMTEgMTVIMzBMMzYgMjFMMjUgMzdIMEw2IDI5SDIxTDI1IDIzSDZMMCAxN1oiLz48L3N2Zz4K" width="34" alt=""><strong>Sophos <small>Studios</small></strong></a><nav aria-label="Main navigation"></nav><div id="user"></div></div></header>
 <main class="wrap"></main><footer class="wrap"></footer>
@@ -464,6 +475,9 @@ const $=s=>document.querySelector(s),main=$('main'),modal=$('dialog')
 const esc=v=>String(v??'').replace(/[&<>"']/g,x=>'&#'+x.charCodeAt(0)+';')
 const list=v=>String(v||'').split(',').map(x=>x.trim()).filter(Boolean)
 const paths={
+ pencil:'M4 16L16 4a2.85 2.85 0 0 1 4 4L8 20l-5 1zM14 6l4 4',
+ next:'M9 5l7 7-7 7',
+ exit:'M10 4H4v16h6M9 12h13m-5-5 5 5-5 5',
  down:'M6 9l6 6 6-6',
  discover:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
  code:'M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18',
@@ -485,7 +499,104 @@ let timer
 function notice(message){
  let box=$('#notice');(modal.open?modal:document.body).append(box);box.textContent=message;clearTimeout(timer);timer=setTimeout(()=>box.textContent='',6000)
 }
+// Account card. Native controls overlay the corresponding illustrated rows.
+function accountArt(width,profile,level,staffAccess,pending,scheme){
+ const w=width,compact=w<400,pad=compact?18:24
+ const rows=[
+ ['user','View portfolio','profile'],
+ ...(staffAccess?[['code','Review queue','review']]:[]),
+ ['staff','Permissions','permissions'],
+ ['palette','Appearance','themes'],
+ ['exit','Sign out','logout']]
+ const h=251+rows.length*54
+ const svgIcon=(key,x,y,size=20,color='#d2d3de')=>`<g transform="translate(${x} ${y}) scale(${size/24})" stroke="${color}" fill="none" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="${paths[key]}"/></g>`
+ const text=(x,y,t,size=15,weight=500,color='#f4f4fa',align='start')=>`<text x="${x}" y="${y}" text-anchor="${align}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="${size}" font-weight="${weight}" fill="${color}">${esc(t)}</text>`
+ const rect=(x,y,a,b,r,c)=>`<rect x="${x}" y="${y}" width="${a}" height="${b}" rx="${r}" fill="${c}"/>`
+ let seed=724
+ const rand=()=> (seed=seed*16807%2147483647)/2147483647
+ let sky=''
+ for(let i=0;i<96;i++)sky+=`<circle cx="${~~(rand()*460)}" cy="${~~(rand()*75)}" r="${rand()>.92?1:.5}" opacity="${.25+rand()*.68}" fill="white"/>`
+ sky+='<g opacity="0.23">'
+ for(let i=0;i<33;i++)sky+=rect(rand()*460,45+rand()*47,rand()*68,rand()*1.6,.8,'#ffb988')
+ sky+='</g>'
+ for(let side of [0,1]){
+ sky+=`<g transform="translate(${side*460} 0) scale(${side?-1:1} 1)" fill="#100e1a">`
+ for(let i=0;i<65;i++){
+ const x=rand()*182,y=90+x*.23+rand()*8,sz=(.25+rand()*.8)*(1-x/220)
+ sky+=`<path transform="translate(${x} ${y}) scale(${sz})" d="M0 -59L-4 -42L-2 -43L-7 -32L-3 -34L-10 -19L-5 -21L-13 -6L-2 -9V6H2V-9L13 -6L5 -21L10 -19L3 -34L7 -32L2 -43L4 -42Z"/>`
+ }
+ sky+='</g>'
+ }
+ const name=profile.name||'Member', nameSize=compact?21:24
+ const badgeW=level==='Moderator'?106:85
+ const available=w-2*pad-badgeW-16
+ const limit=Math.floor(available/(nameSize*.65))
+ let short=Array.from(name).slice(0,limit).join('')
+ if(short!==name)short+='…'
+ const measure=document.createElement('canvas').getContext('2d')
+ measure.font='700 '+nameSize+'px Inter, "Segoe UI", Arial, sans-serif'
+ while([...short].length>2&&measure.measureText(short).width>available)short=Array.from(short).slice(0,-2).join('')+'…'
+ const badgeX=Math.min(w-pad-badgeW,pad+12+Math.max(measure.measureText(short).width,Math.ceil([...short].reduce((v,c)=>v+(/[MW@]/.test(c)?.94:/[ilI. ]/.test(c)?.32:/[A-Z]/.test(c)?.74:/[^ -~]/.test(c)?1:.6),0)*nameSize)))
+ const actionW=compact?131:144
+ let art=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">
+ <defs>
+ <linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#190f28"/><stop offset=".43" stop-color="#a51c43"/><stop offset=".76" stop-color="#ff5544"/><stop offset="1" stop-color="#ffb76f"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#ffdd79"/><stop offset="1" stop-color="#fc1d34" stop-opacity="0"/></radialGradient>
+ <linearGradient id="face" x2="1" y2="1"><stop stop-color="#532132"/><stop offset="1" stop-color="#1e101d"/></linearGradient>
+ <linearGradient id="editFill" x2="1" y2="1"><stop stop-color="#ff465c"/><stop offset="1" stop-color="#d62040"/></linearGradient>
+ <clipPath id="cover"><rect width="${w}" height="121"/></clipPath>
+ </defs>
+ ${rect(0,0,w,h,22,'#15161d')}
+ <g clip-path="url(#cover)"><g transform="translate(${(w-460)/2} 0)">
+ ${rect(0,0,460,125,0,'url(#dusk)')}
+ <circle cx="274" cy="76" r="112" fill="url(#glow)"/>
+ <circle cx="274" cy="76" r="29" fill="#ffefbf"/>
+ <path fill="#d33749" d="M0 53L50 33 102 68 120 62 167 86 203 72 221 79 238 76 266 92 289 83 304 86 354 57 384 64 431 30 460 52V125H0Z"/>
+ <path fill="#891d3d" d="M0 41L33 53 58 51 108 76 142 71 167 84 188 82 237 98 264 102 311 88 328 91 378 61 409 66 460 42V125H0Z"/>
+ <path fill="#40132c" d="M0 55L48 72 69 69 125 89 161 90 216 110 296 104 334 94 359 89 403 74 460 47V125H0Z"/>
+ <path fill="#100e1a" d="M0 77L64 87 124 105 231 122 330 111 397 90 460 70V125H0Z"/>
+ <path stroke="#44172d" fill="none" stroke-width="1.4" d="M178 47q6 0 9 4 2-5 9-6M202 39q4 0 6 3 2-4 7-4M214 52q3 0 5 3 1-3 5-4"/>
+ ${sky}</g></g>
+ <g opacity=".76">${rect(w-48,14,34,34,17,'#120e1a')}</g>${svgIcon('x',w-40,22,18,'white')}
+ <circle cx="${pad+42}" cy="119" r="46" fill="#15161d"/>
+ <circle cx="${pad+42}" cy="119" r="41" fill="url(#face)" stroke="#833146"/>
+ ${profile.photo?'':`<path transform="translate(${pad+21} 98) scale(1.05)" fill="#ff4861" d="M10 3H40L34 11H14L11 15H30L36 21L25 37H0L6 29H21L25 23H6L0 17Z"/>`}
+ ${rect(w-pad-actionW,136,actionW,36,12,'url(#editFill)')}
+ ${svgIcon('pencil',w-pad-actionW+15,146,16,'white')}${text(w-pad-actionW+39,159,'Edit portfolio',13,700,'white')}
+ ${text(pad,196,short,nameSize,700)}
+ ${rect(badgeX,176,badgeW,25,12.5,'#3b1e2a')}${svgIcon(staffAccess?'staff':'user',badgeX+10,181,15,'#ff7386')}${text(badgeX+30,193,level,12,700,'#ff8595')}
+ ${rect(pad,216,w-pad*2,1,0,'#2b2c35')}`
+ const controls=[['close','Close',w-53,9,44,44],['edit','Edit portfolio',w-pad-actionW,133,actionW,42]]
+ rows.forEach(([symbol,label,key],i)=>{
+ const last=key==='logout',y=225+i*54+(last?10:0)
+ if(last)art+=rect(pad,y-6,w-pad*2,1,0,'#2b2c35')
+ art+=rect(pad,y+10,34,34,11,last?'#341d28':'#23252f')+svgIcon(symbol,pad+8,y+18,18,last?'#ff6779':'#dcdce6')+text(pad+48,y+32,label,15,600,last?'#ff7181':'#eeeef6')
+ if(!last)art+=svgIcon('next',w-pad-16,y+19,16,'#9799ab')
+ if(key==='themes')art+=text(w-pad-30,y+32,scheme,13,500,'#bcbeca','end')+`<circle cx="${w-pad-42-scheme.length*7}" cy="${y+27}" r="5" fill="#ff4052"/>`
+ if(key==='review'&&pending)art+=rect(w-pad-61,y+16,34,22,11,'#41212e')+text(w-pad-44,y+31,pending>99?'99+':pending,12,700,'#ff8995','middle')
+ controls.push([key,label,pad-10,y+2,w-2*pad+20,50])
+ })
+ return {art:art+'</svg>',controls,h}
+}
+function accountMenu(){
+ const p=profiles[uid]||blank('Member')
+ const w=Math.max(300,Math.min(456,window.innerWidth-24))
+ const {art,controls,h}=accountArt(w,p,rank(uid),mod(),Object.values(snippets).filter(s=>s.status==='pending').length,localStorage.theme)
+ document.body.append($('#notice'))
+ modal.className='account-card'
+ modal.setAttribute('aria-label',(p.name||'Member')+' • '+rank(uid)+' • Account menu')
+ const photo=/^data:image\/jpeg;base64,/.test(p.photo)?`<img class="account-photo" alt="" style="left:${(w<400?20:26)/w*100}%;top:${79/h*100}%;width:${80/w*100}%" src="${esc(p.photo)}">`:''
+ modal.innerHTML=`<div class="account-inside" style="max-width:${w}px">${art}${photo}${controls.map(([key,title,x,y,a,b])=>{
+ const url=key==='profile'?'#profile/'+encodeURIComponent(uid):key==='review'?'#code/pending':''
+ const attrs=`aria-label="${title}" style="left:${100*x/w}%;top:${100*y/h}%;width:${100*a/w}%;height:${100*b/h}%"`
+ return url?`<a href="${url}" ${attrs}></a>`:`<button type="button" data-act="${key}" ${attrs}></button>`
+ }).join('')}</div>`
+ if(!modal.open)modal.showModal()
+ modal.scrollTop=0
+}
 function popup(title,html,submit){
+ modal.className=''
+ modal.removeAttribute('aria-label')
  document.body.append($('#notice'))
  modal.innerHTML=`<div class="row split"><h2>${title}</h2>${btn(icon('x'),'close','flat','','Close')}</div><form class="stack">${html}<div class="error" role="alert"></div></form>`
  if(!modal.open)modal.showModal()
@@ -711,7 +822,7 @@ document.addEventListener('click',async e=>{
  case 'social':await socialLogin(id,b);break
  case 'permissions':permissions();break
  case 'resetpass':login('reset');break
- case 'account':popup(esc(profiles[uid]?.name||'My account'),`<p>${esc(rank(uid))} · ${mod()?'Moderation':'Viewing'}</p><a class="link" href="#profile/${uid}">View portfolio</a>${btn('Edit portfolio','edit','primary')}${btn('View permissions','permissions')}${btn('Sign out','logout')}`);break
+ case 'account':accountMenu();break
  case 'logout':modal.close();location.hash='discover';await auth.signOut();break
  case 'edit':edit();break
  case 'editor':if(uid)location.hash='code/new';else login();break
