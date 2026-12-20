@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="en"><head><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sophos Studios</title>
+<!-- FIREBASE CONFIG • Paste your public web app settings below or use the setup screen. -->
+<script id="firebase-settings">
+window.discordClientId = "981457971211014154"; // Public application ID only
+window.firebaseConfig = {
+  apiKey: "AIzaSyDTH-Trc0GgvQQYlN2RDUDzNGugmMclb2I",
+  authDomain: "sophosdscbot.firebaseapp.com",
+  projectId: "sophosdscbot",
+  storageBucket: "sophosdscbot.firebasestorage.app",
+  messagingSenderId: "150560066754",
+  appId: "1:150560066754:web:38638f2029e38fa991ff5b",
+  measurementId: "G-5G9JBZF4CH"
+};
+</script>
+<script>
+window.iceServers = [{urls:"stun:stun.l.google.com:19302"}];
+</script>
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;--red:#ff4655;--hue:0deg;--bg:#0c0d11;--panel:#15161c;--line:#292a33;--muted:#a2a3b1}
+body{margin:0;background:var(--bg);color:#f5f5f8;font:15px/1.5 "Segoe UI",Arial,sans-serif}
+.wrap{width:min(1184px,92%);margin:auto}
+header{border-bottom:1px solid var(--line);background:#101116}
+.bar,nav,#user,.brand,button,.row,.tools,.chip,.link,.labels,.bottom,.search,.tabs{display:flex;align-items:center;gap:10px}
+.bar{height:76px;justify-content:space-between}
+.brand{font-size:21px;font-weight:750;letter-spacing:-.8px;gap:5px;white-space:nowrap}
+.brand img{margin-right:6px;filter:hue-rotate(var(--hue))}
+.brand span,.active,.accent,.link:hover,nav a:hover{color:var(--red)}
+a{color:inherit;text-decoration:none}
+nav{gap:29px;height:100%}
+nav a{height:100%;display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;font-weight:550;white-space:nowrap}
+nav .active{box-shadow:0 2px var(--red)}
+button,.link,select{cursor:pointer}
+button,input,select,textarea{font:inherit;color:inherit;border-radius:9px;padding:11px 15px;background:#111218;border:1px solid var(--line);min-width:0}
+button,.link{font-size:14px;font-weight:600;justify-content:center;white-space:nowrap}
+button:hover,select:hover,.card:hover{border-color:#545663}
+button:hover{filter:brightness(1.14)}
+.primary{background:var(--red);color:white;border:0;padding:12px 18px}
+.flat{background:none;border:0;padding:9px}
+.flat:hover,.booked{color:var(--red);background:#ffffff08}
+svg{width:18px;height:18px;flex:none;vertical-align:middle}
+main{min-height:75vh;padding:34px 0}
+.hero{position:relative;border-radius:20px;isolation:isolate;overflow:hidden;padding:49px 44px;background:#161017;border:1px solid #ffffff14}
+canvas,.hero:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2;image-rendering:pixelated;filter:hue-rotate(var(--hue))}
+.hero:after{content:"";z-index:-1;background:linear-gradient(90deg,#120e16 0%,#160e17f7 23%,#170e17cc 39%,transparent 72%)}
+.eyebrow{font:bold 12px monospace;letter-spacing:2px;color:var(--red);text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:"";width:25px;height:2px;background:currentColor}
+h1,h2,h3,p{margin:0;overflow-wrap:anywhere}
+h1{font-size:clamp(36px,4.1vw,58px);line-height:1.1;letter-spacing:-2.4px;margin:17px 0 13px}
+h2{letter-spacing:-.7px;font-size:24px}
+h3{font-size:18px;letter-spacing:-.4px}
+p,small,.sub,footer{color:var(--muted)}
+.hero p{font-size:17px;color:#ccc7d1}
+.tools{margin:25px 0 31px;gap:12px;flex-wrap:wrap}
+.tools>*{height:48px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.search{flex:1;min-width:210px;padding:0 16px;color:var(--muted)}
+.search input{flex:1;border:0;background:none;padding-left:2px;color:white}
+.search:focus-within,input:focus,textarea:focus,select:focus{outline:1px solid var(--red)}
+.search input:focus{outline:none}
+.tools select{padding:0 16px;font-size:14px}
+.split,.bottom{justify-content:space-between}
+.count,.chip{background:#22232b;border:1px solid #ffffff06;border-radius:7px;padding:4px 10px;color:#c6c7d1;font-size:12px;font-weight:500;letter-spacing:0}
+.count{border-radius:18px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:19px}
+.card,.panel,dialog,.empty{border:1px solid var(--line);background:var(--panel);padding:23px;border-radius:16px;min-width:0;overflow-wrap:anywhere}
+.person{gap:15px;min-width:0;flex:1}
+.person>div:last-child{min-width:0}
+.person p{font-size:14px;margin-top:2px}
+.pic{width:62px;height:62px;position:relative;flex:none}
+.pic img,.pic>svg{width:100%;height:100%;object-fit:cover;border-radius:50%;background:#30313e}
+.pic>svg{padding:20%;color:#aaa}
+.pixel{image-rendering:pixelated}
+.dot{position:absolute;bottom:0;right:0;background:#45d799;border:3px solid var(--panel);height:16px;width:16px;border-radius:50%}
+.busy{background:#808392}
+.mini{width:36px;height:36px}
+.mini .dot{display:none}
+.large{width:86px;height:86px}
+.card .flat{align-self:flex-start;color:var(--muted);margin:-5px -8px 0 0}
+.card .booked{color:var(--red)}
+.labels{flex-wrap:wrap;gap:7px;margin:20px 0}
+.bottom{border-top:1px solid var(--line);padding-top:17px;font-size:13px;color:#bebfc9}
+.bottom .row{gap:7px;flex-wrap:wrap}
+.bottom .link{color:var(--red);font-size:13px;gap:5px}
+.bottom svg{width:16px}
+footer{font-size:13px;padding:20px 0 45px;border-top:1px solid var(--line)}
+dialog{width:min(94%,475px);color:white;max-height:92vh;padding:28px}
+dialog::backdrop{background:#030308bf;backdrop-filter:blur(5px)}
+.stack,label{display:grid;gap:14px;min-width:0}
+label{font-size:14px;color:#cdcdd6;gap:5px}
+.stack{margin-top:18px}
+textarea{resize:vertical;min-height:95px}
+pre,.editor{background:#0b0c10;padding:17px;border-radius:10px;font:14px/1.6 monospace;overflow:auto;white-space:pre;tab-size:2}
+.editor{min-height:320px;width:100%}
+.empty{grid-column:1/-1;text-align:center;padding:45px;color:var(--muted)}
+.tabs,.flow{flex-wrap:wrap}
+#notice,#phone:not(:empty){position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#292b35;border-radius:12px;padding:15px;z-index:5;box-shadow:0 5px 24px #0009}
+#notice:empty{display:none}
+#phone:not(:empty){bottom:auto;top:12px;display:flex;gap:10px;align-items:center}
+.chat{display:grid;grid-template-columns:28% 1fr;gap:20px;margin-top:24px}
+#messages{height:48vh;overflow:auto;margin:16px 0;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.bubble{background:#22242d;padding:10px 15px;border-radius:12px;max-width:85%;white-space:pre-wrap}
+.mine{align-self:flex-end;border:1px solid var(--red)}
+.grow{flex:1;min-width:0}
+.error{color:#ff8490}
+@media(max-width:1040px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}nav{gap:15px}nav svg{display:none}.bar{gap:4px}.hero{padding:38px 30px}}
+@media(max-width:850px){.bar{height:auto;flex-wrap:wrap;padding-top:12px}nav{order:3;width:100%;height:46px;justify-content:space-between}.hero p{max-width:55%}.hero:after{background:linear-gradient(90deg,#130f17 4%,#160e17a8 57%,transparent)}.search{flex-basis:100%}.tools select{flex:1}.chat{grid-template-columns:1fr}}
+@media(max-width:690px){.grid{grid-template-columns:1fr}.brand{font-size:16px;gap:3px}.brand img{width:24px;margin-right:2px}#user{gap:2px}#user button{font-size:12px;padding:8px}.hero{padding:28px 19px 90px}.hero p{max-width:80%;font-size:14px}.hero:after{background:linear-gradient(165deg,#120d18 6%,#130d17bf 45%,transparent 75%)}canvas{width:155%;left:-49%;top:17%;height:85%}h1{font-size:32px;letter-spacing:-1.4px}main{padding:18px 0}nav{gap:8px}nav a{font-size:13px}.tools{gap:7px;margin:16px 0 22px}.tools select{padding:0 6px;font-size:12px}.tools>*{height:42px}.panel,.card{padding:18px}h2{font-size:20px}.eyebrow{font-size:10px}.row.split{flex-wrap:wrap}#phone:not(:empty){width:95%;flex-wrap:wrap}}
+.card{display:flex;flex-direction:column}
+.card .bottom{margin-top:auto}
+.chip,.bottom .row{overflow-wrap:anywhere;min-width:0}
+dialog form{grid-template-columns:minmax(0,1fr)}
+dialog pre{max-height:46vh}
+@media(max-width:400px){.brand img{width:21px}.brand{font-size:15px}#user button{padding:7px 5px}.tools select{font-size:11px}.bottom{flex-wrap:wrap}}
+
+#setup{margin-bottom:48px}#setup summary{cursor:pointer;color:var(--red)} #setup li{margin:10px 0}#setup textarea{width:100%;height:230px;font:13px monospace;white-space:pre}.providers{display:grid;gap:8px}.provider{justify-content:flex-start;padding:10px 16px}.provider span{display:grid;place-items:center;border-radius:50%;height:24px;width:24px;background:white;color:#252630;font-weight:800;margin-right:8px}.provider[data-id=Discord] span{background:#5865f2;color:white}.provider[data-id=Facebook] span{background:#1877f2;color:white}.provider[data-id=Google] span{color:#246be8}.or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px}.or:before,.or:after{content:"";height:1px;background:var(--line);flex:1}#setup code{overflow-wrap:anywhere}#setup details{margin:20px 0}#setup pre{white-space:pre-wrap;overflow-wrap:anywhere}
+</style><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDAgNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZmlsbD0iI2ZmMzk0YiIgZD0iTTEwIDNINDBMMzQgMTFIMTRMMTEgMTVIMzBMMzYgMjFMMjUgMzdIMEw2IDI5SDIxTDI1IDIzSDZMMCAxN1oiLz48L3N2Zz4K"></head>
+<body><header><div class="wrap bar"><a class="brand" href="#discover"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDAgNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZmlsbD0iI2ZmMzk0YiIgZD0iTTEwIDNINDBMMzQgMTFIMTRMMTEgMTVIMzBMMzYgMjFMMjUgMzdIMEw2IDI5SDIxTDI1IDIzSDZMMCAxN1oiLz48L3N2Zz4K" width="34" alt="">Sophos <span>Studios</span></a><nav></nav><div id="user"></div></div></header>
+<main class="wrap"></main><footer class="wrap"></footer>
+<details class="wrap panel" id="setup" hidden open>
+
+<summary>Firebase &amp; GitHub Pages setup</summary>
+<form id="connect" class="stack">
+<label>Firebase web config<textarea id="settings-input" placeholder='Paste const firebaseConfig = { ... }; from Project settings → General → Your apps' spellcheck="false" required></textarea></label>
+<label>Discord application ID (optional)<input id="discord-id" placeholder="Public numeric client ID" inputmode="numeric" pattern="[0-9]{15,22}"></label>
+<p>Use only the public web configuration. Never enter a service account or private key. The downloaded file includes your settings.</p>
+<div class="row flow"><button class="primary">Download configured index.html</button><span role="status" id="result"></span></div>
+</form>
+<ol>
+<li>Create a dedicated project in the <a class="accent" href="https://console.firebase.google.com/" target="_blank" rel="noopener">Firebase console</a>. Register a web app and enable Email/Password under Authentication.</li>
+<li>Create the default Cloud Firestore database. Paste the rules below into its Rules tab and publish them. Use a fresh project to avoid replacing another app’s rules.</li>
+<li>Paste your web configuration above and download the configured file. You can also fill in the fields at the top of the HTML with a text editor.</li>
+<li>Upload just index.html to the root of your GitHub repository. Under Settings → Pages, publish from the main branch and /(root). Add your Pages hostname to Firebase Authentication’s authorized domains.</li>
+<li>Sign up on the hosted site. To assign staff, create a Firestore document in the <code>staff</code> collection using the user’s Authentication UID as the document ID. Add a string field named <code>rank</code> with value <code>Moderator</code> or <code>Admin</code>.</li>
+</ol>
+<details open><summary>Social sign-in and registration</summary>
+<ol><li>Enable Google, Apple and Facebook individually under Firebase Authentication → Sign-in method. Add your GitHub Pages hostname under Authorized domains. Use the exact callback URL shown by Firebase for each provider.</li>
+<li>Google requires a support email. For Apple, use an Apple Developer membership, Services ID, Team ID, Key ID and private key. Enter private credentials only in Firebase. For Facebook, set up Facebook Login in Meta for Developers, register the Firebase OAuth redirect URI and enter the App ID and App Secret in Firebase. Complete each provider’s publishing requirements before inviting users.</li>
+<li>The first successful login creates a Member profile with a placeholder icon. Email addresses and provider photos are not copied to the public directory. Accounts are not automatically merged by this app. Return using your original sign-in method.</li></ol></details>
+<details><summary>Discord setup and server code</summary>
+<ol><li>Create an app in the <a class="accent" href="https://discord.com/developers/applications" target="_blank" rel="noopener">Discord Developer Portal</a>. Put the public Application ID in the form above. Under OAuth2, register the exact published page URL, including its path and trailing slash, for example https://yourname.github.io/sophos/ . Use that same address to open the site. No bot is needed.</li>
+<li>Discord uses a separate Firebase Cloud Function. Deployment requires the Blaze billing plan and may incur costs. In an empty local folder with Node 22 and the Firebase CLI installed, run the commands below. Select your existing Firebase project and JavaScript, skip ESLint and install dependencies.</li></ol>
+<pre>firebase login
+firebase init functions</pre>
+<p>Replace the generated functions/index.js with the code below. Keep the Discord secret exclusively in Secret Manager. Run these from the folder containing firebase.json.</p>
+<pre>firebase functions:secrets:set DISCORD_CLIENT_SECRET
+firebase deploy --only functions:discordLogin</pre>
+<p>When prompted, set DISCORD_CLIENT_ID to the same Application ID and SOPHOS_SITE_URL to the exact registered HTTPS page URL without a query or fragment. The browser calls the us-central1 function for the configured project. The function runtime needs permission to sign Firebase custom tokens. If signing fails, check the IAM Credentials API and grant signBlob only on the dedicated signing service account, never project-wide.</p>
+<label class="stack">functions/index.js<textarea readonly spellcheck="false" onclick="this.select()">// Firebase Functions (JavaScript, CommonJS, Node 22)
+const {onRequest} = require(&quot;firebase-functions/v2/https&quot;);
+const {defineString,defineSecret} = require(&quot;firebase-functions/params&quot;);
+const {initializeApp} = require(&quot;firebase-admin/app&quot;);
+const {getAuth} = require(&quot;firebase-admin/auth&quot;);
+initializeApp();
+const secret = defineSecret(&quot;DISCORD_CLIENT_SECRET&quot;);
+const client = defineString(&quot;DISCORD_CLIENT_ID&quot;);
+const site = defineString(&quot;SOPHOS_SITE_URL&quot;);
+
+exports.discordLogin = onRequest({
+  region:&quot;us-central1&quot;, secrets:[secret], maxInstances:5, timeoutSeconds:30
+}, async (req,res)=&gt;{
+  const redirect = new URL(site.value());
+  res.set(&quot;Cache-Control&quot;,&quot;no-store&quot;);
+  if(redirect.protocol!==&quot;https:&quot; || req.get(&quot;origin&quot;)!==redirect.origin)
+    return res.status(403).end();
+  res.set(&quot;Access-Control-Allow-Origin&quot;,redirect.origin);
+  res.set(&quot;Vary&quot;,&quot;Origin&quot;);
+  res.set(&quot;Access-Control-Allow-Headers&quot;,&quot;Content-Type&quot;);
+  res.set(&quot;Access-Control-Allow-Methods&quot;,&quot;POST, OPTIONS&quot;);
+  if(req.method===&quot;OPTIONS&quot;) return res.status(204).end();
+  if(req.method!==&quot;POST&quot; || !req.is(&quot;application/json&quot;))return res.status(400).end();
+  const code=req.body?.code;
+  if(typeof code!==&quot;string&quot; || !code || code.length&gt;512)return res.status(400).end();
+  try {
+    const tokenResponse=await fetch(&quot;https://discord.com/api/oauth2/token&quot;,{
+      method:&quot;POST&quot;,body:new URLSearchParams({
+        grant_type:&quot;authorization_code&quot;,client_id:client.value(),client_secret:secret.value(),
+        code,redirect_uri:redirect.href
+      }),signal:AbortSignal.timeout(9000)
+    });
+    if(!tokenResponse.ok)return res.status(401).end();
+    const {access_token}=await tokenResponse.json();
+    if(!access_token)return res.status(401).end();
+    const profile=await fetch(&quot;https://discord.com/api/v10/users/@me&quot;,{
+      headers:{Authorization:&quot;Bearer &quot;+access_token},signal:AbortSignal.timeout(9000)
+    });
+    if(!profile.ok)return res.status(401).end();
+    const {id}=await profile.json();
+    if(typeof id!==&quot;string&quot; || !/^[0-9]{15,22}$/.test(id))return res.status(401).end();
+    const token=await getAuth().createCustomToken(&quot;discord_&quot;+id);
+    return res.json({token});
+  } catch {
+    return res.status(502).end();
+  }
+});
+</textarea></label></details>
+<p>Test with two accounts before inviting members. Voice calls require microphone access on HTTPS and may need a TURN relay on some networks. </p>
+<label class="stack">Firestore rules<textarea readonly spellcheck="false" onclick="this.select()">rules_version = &#x27;2&#x27;;
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function signed() { return request.auth != null; }
+  function self(id) { return signed() &amp;&amp; request.auth.uid == id; }
+  function moderator() {
+   return signed() &amp;&amp; exists(/databases/$(database)/documents/staff/$(request.auth.uid))
+    &amp;&amp; get(/databases/$(database)/documents/staff/$(request.auth.uid)).data.rank in [&#x27;Admin&#x27;,&#x27;Moderator&#x27;];
+  }
+  function bounded(s,n) { return s is string &amp;&amp; s.size() &lt;= n; }
+  function link(s) { return bounded(s,300) &amp;&amp; (s == &#x27;&#x27; || s.matches(&#x27;https://.+&#x27;)); }
+  function validProfile(p) {
+   return p.keys().hasOnly([&#x27;name&#x27;,&#x27;role&#x27;,&#x27;skills&#x27;,&#x27;currency&#x27;,&#x27;bio&#x27;,&#x27;projects&#x27;,&#x27;github&#x27;,&#x27;website&#x27;,&#x27;social&#x27;,&#x27;photo&#x27;,&#x27;available&#x27;])
+    &amp;&amp; bounded(p.name,35) &amp;&amp; p.name.size()&gt;0 &amp;&amp; bounded(p.role,45) &amp;&amp; p.role.size()&gt;0
+    &amp;&amp; bounded(p.skills,160) &amp;&amp; bounded(p.currency,80) &amp;&amp; bounded(p.bio,900)
+    &amp;&amp; bounded(p.projects,2500) &amp;&amp; link(p.github) &amp;&amp; link(p.website) &amp;&amp; link(p.social)
+    &amp;&amp; bounded(p.photo,90000) &amp;&amp; (p.photo==&#x27;&#x27; || p.photo.matches(&#x27;data:image/jpeg;base64,[A-Za-z0-9+/=]+&#x27;))
+    &amp;&amp; p.available is bool;
+  }
+  match /profiles/{id} {
+   allow read: if true;
+   allow create, update: if self(id) &amp;&amp; validProfile(request.resource.data);
+  }
+  // Only a trusted project operator can create, update or remove staff.
+  match /staff/{id} { allow read: if true; }
+  match /snippets/{id} {
+   allow read: if resource.data.status==&#x27;approved&#x27; || self(resource.data.author) || moderator();
+   allow create: if signed() &amp;&amp; self(request.resource.data.author)
+    &amp;&amp; request.resource.data.keys().hasOnly([&#x27;author&#x27;,&#x27;title&#x27;,&#x27;source&#x27;,&#x27;language&#x27;,&#x27;status&#x27;,&#x27;feedback&#x27;])
+    &amp;&amp; request.resource.data.status==&#x27;pending&#x27; &amp;&amp; request.resource.data.feedback==&#x27;&#x27;
+    &amp;&amp; bounded(request.resource.data.title,90) &amp;&amp; bounded(request.resource.data.source,50000)
+    &amp;&amp; bounded(request.resource.data.language,32);
+   allow update: if moderator() &amp;&amp; !self(resource.data.author) &amp;&amp; resource.data.status==&#x27;pending&#x27;
+    &amp;&amp; request.resource.data.diff(resource.data).affectedKeys().hasOnly([&#x27;status&#x27;,&#x27;feedback&#x27;])
+    &amp;&amp; request.resource.data.status in [&#x27;approved&#x27;,&#x27;rejected&#x27;] &amp;&amp; bounded(request.resource.data.feedback,400);
+   allow delete: if self(resource.data.author) || moderator();
+  }
+  function member(r) { return signed() &amp;&amp; request.auth.uid in r.members; }
+  function roomData(id) { return get(/databases/$(database)/documents/rooms/$(id)).data; }
+  match /rooms/{room} {
+   allow read: if member(resource.data);
+   allow create: if member(request.resource.data) &amp;&amp; self(request.resource.data.creator)
+    &amp;&amp; request.resource.data.keys().hasOnly([&#x27;creator&#x27;,&#x27;members&#x27;,&#x27;name&#x27;])
+    &amp;&amp; request.resource.data.members is list &amp;&amp; request.resource.data.members.size()&gt;=2
+    &amp;&amp; request.resource.data.members.size()&lt;=20
+    &amp;&amp; request.resource.data.members.toSet().size()==request.resource.data.members.size()
+    &amp;&amp; bounded(request.resource.data.name,60)
+    &amp;&amp; (request.resource.data.name!=&#x27;&#x27; || request.resource.data.members.size()==2);
+   match /messages/{id} {
+    allow read: if member(roomData(room));
+    allow create: if member(roomData(room)) &amp;&amp; self(request.resource.data.author)
+     &amp;&amp; request.resource.data.keys().hasOnly([&#x27;author&#x27;,&#x27;at&#x27;,&#x27;text&#x27;])
+     &amp;&amp; bounded(request.resource.data.text,3000) &amp;&amp; request.resource.data.at==request.time;
+   }
+  }
+  match /calls/{id} {
+   allow read,delete: if self(resource.data.to) || self(resource.data.from);
+   allow create: if self(request.resource.data.from) &amp;&amp; request.resource.data.to is string
+    &amp;&amp; !self(request.resource.data.to) &amp;&amp; request.resource.data.at==request.time
+    &amp;&amp; request.resource.data.keys().hasOnly([&#x27;from&#x27;,&#x27;to&#x27;,&#x27;at&#x27;,&#x27;room&#x27;,&#x27;offer&#x27;,&#x27;answer&#x27;])
+    &amp;&amp; bounded(request.resource.data.offer,32000) &amp;&amp; request.resource.data.answer==&#x27;&#x27;
+    &amp;&amp; request.resource.data.room is string
+    &amp;&amp; roomData(request.resource.data.room).members.size()==2
+    &amp;&amp; member(roomData(request.resource.data.room))
+    &amp;&amp; request.resource.data.to in roomData(request.resource.data.room).members;
+   allow update: if self(resource.data.to) &amp;&amp; resource.data.answer==&#x27;&#x27;
+    &amp;&amp; request.resource.data.diff(resource.data).affectedKeys().hasOnly([&#x27;answer&#x27;])
+    &amp;&amp; bounded(request.resource.data.answer,32000);
+  }
+ }
+}
+</textarea></label>
+</details>
+
+<dialog></dialog><div id="notice" role="status"></div><div id="phone"></div><audio autoplay></audio>
+<script>
+// Each column of the skyline is drawn on a low-resolution canvas.
+function landscape(){
+ const canvas=document.querySelector('canvas')
+ if(!canvas)return
+ const w=canvas.width=700,h=canvas.height=160,c=canvas.getContext('2d')
+ let seed=521
+ const rand=()=> (seed=seed*16807%2147483647)/2147483647
+ function box(x,y,a,b,color){c.fillStyle=color;c.fillRect(Math.floor(x),Math.floor(y),a,b)}
+ let sky=c.createLinearGradient(0,0,0,140)
+ ;['#1b101f','#79152f','#fc3442','#ff945d'].forEach((s,i)=>sky.addColorStop(i/3,s))
+ box(0,0,w,h,sky)
+ for(let i=0;i<270;i++)box(rand()*w,rand()*80,1,1,'#ffd7bf88')
+ for(let r=94;r>39;r-=5){c.fillStyle='#ff58230b';c.beginPath();c.arc(526,75,r,0,7);c.fill()}
+ for(let y=-40;y<=40;y++){
+ let dx=Math.round(Math.sqrt(1600-y*y))
+ if(y<0||y%6>Math.floor(y/15))box(526-dx,75+y,2*dx,1,y<0?'#fff3b6':'#ffbc73')
+ }
+ for(let i=0;i<52;i++){
+ let x=rand()*w,y=rand()*80
+ if(Math.abs(x-526)<52)continue
+ for(let j=0;j<6;j++)box(x+rand()*36,y+rand()*6,Math.ceil(rand()*44),1+Math.floor(rand()*3),'#ff686626')
+ }
+ function tree(x,y,size,color){
+ box(x,y-size,1,size,color)
+ for(let j=2;j<size-3;j++){
+ const r=Math.floor((j%6+j*.55)*(.17+rand()*.18))
+ box(x-r,y-size+j,2*r+1,1,color)
+ }}
+ ;['#b52438','#791832','#481329','#260f21','#100d17'].forEach((col,k)=>{
+ let n=0
+ for(let x=0;x<w;x++){
+ n=n*.92+rand()*3-1.5
+ let y=99+k*13-Math.min(1,Math.abs(x-514)/155)*(36+13*Math.sin(x/23+k*4)+7*Math.cos(x/12+k))+n
+ if(k===4)y=165-Math.max(0,Math.abs(x-510)-72)*.29+4*Math.sin(x/27)
+ box(x,y,1,185,col)
+ if(k>1&&rand()<.41)tree(x,y+3,Math.floor((4+rand()*(k===4?43:12))*Math.min(1,Math.abs(x-510)/135)),col)
+ }})
+ for(let [x,y] of [[601,33],[587,41],[451,51],[612,39]])for(let i=-4;i<=4;i++)box(x+i,y-Math.min(2,Math.abs(i)),1,1,'#4d1023')
+}
+</script><script>
+function blank(name){return {name,role:'Developer',skills:'',currency:'',bio:'',projects:'',github:'',website:'',social:'',photo:'',available:false}}
+let db,auth,uid='',profiles={},staff={},snippets={},rooms={},unsubs=[],privateSubs=[],stopMessages=()=>{}
+const rank=id=>staff[id]?.rank||'Member'
+const mod=()=>!!uid&&['Admin','Moderator'].includes(rank(uid))
+function write(path,id,data){return db.collection(path).doc(id).set(data)}
+function removeDoc(path,id){return db.collection(path).doc(id).delete()}
+function listen(query,cb){
+ return query.onSnapshot(s=>cb(Object.fromEntries(s.docs.map(d=>[d.id,d.data()]))),err=>notice(err.message))
+}
+function setupPrivate(){
+ privateSubs.splice(0).forEach(f=>f());snippets={};rooms={}
+ let published={},own={}
+ const merge=()=>{snippets={...published,...own};render()}
+ let q=db.collection('snippets')
+ privateSubs.push(listen(mod()?q:q.where('status','==','approved'),v=>{published=v;merge()}))
+ if(uid){
+ if(!mod())privateSubs.push(listen(q.where('author','==',uid),v=>{own=v;merge()}))
+ privateSubs.push(listen(db.collection('rooms').where('members','array-contains',uid),v=>{rooms=v;render()}))
+ }
+ render()
+}
+function session(id){
+ if(uid&&uid!==id)modal.close()
+ stopMessages();closeCall();uid=id
+ setupPrivate()
+ if(uid)watchCalls()
+}
+const requiredSettings=['apiKey','authDomain','projectId','appId']
+function validateConfig(c){
+ const missing=requiredSettings.filter(k=>typeof c[k]!=='string'||!c[k].trim())
+ if(missing.length)throw Error('Missing fields • '+missing.join(', '))
+ if(!/^[a-z0-9.-]+$/i.test(c.authDomain)||!/^[-a-z0-9]+$/i.test(c.projectId))throw Error('Check the project ID and auth domain. Use a hostname without https://.')
+}
+function readConfig(raw){
+ if(/private_key|service_account|BEGIN PRIVATE KEY|client_secret/i.test(raw))throw Error('Use the Firebase web app config only.')
+ const config={}
+ const pattern=/(?:^|[,{])\s*["']?(apiKey|authDomain|projectId|storageBucket|messagingSenderId|appId|measurementId|databaseURL)["']?\s*:\s*(["'])([^"'<>\s]*)\2/gm
+ for(const [,key,,value] of raw.matchAll(pattern))config[key]=value
+ validateConfig(config)
+ return config
+}
+function setupScreen(message){
+ const box=document.getElementById('setup')
+ box.hidden=false
+ main.style.minHeight='0'
+ main.innerHTML='<div class="eyebrow">Sophos Studios</div><h1>Connect Firebase<span class="accent">.</span></h1><p></p>'
+ main.querySelector('p').textContent=message
+ document.getElementById('connect').onsubmit=e=>{
+  e.preventDefault()
+  const result=document.getElementById('result')
+  try{
+   const config=readConfig(document.getElementById('settings-input').value)
+   const copy=document.documentElement.cloneNode(true)
+   const discordId=(document.getElementById('discord-id').value||'').trim()
+   if(discordId&&!/^\d{15,22}$/.test(discordId))throw Error('Enter the numeric Discord application ID only.')
+   copy.querySelector('#firebase-settings').textContent='window.discordClientId = '+JSON.stringify(discordId)+';'+'\nwindow.firebaseConfig = '+JSON.stringify(config,null,2)+';\n'
+   copy.querySelector('main').replaceChildren()
+   copy.querySelector('main').removeAttribute('style')
+   copy.querySelector('#setup').hidden=true
+   copy.querySelector('#settings-input').textContent=''
+   copy.querySelector('#result').textContent=''
+   const url=URL.createObjectURL(new Blob(['<!doctype html>\n',copy.outerHTML],{type:'text/html'}))
+   const a=document.createElement('a');a.href=url;a.download='index.html';document.body.append(a);a.click();a.remove()
+   setTimeout(()=>URL.revokeObjectURL(url),30000)
+   result.textContent='Use the downloaded file for '+config.projectId+'. Publish the rules below before signing up.'
+  }catch(err){result.textContent=err.message}
+ }
+}
+async function start(){
+ try{validateConfig(window.firebaseConfig)}catch(err){
+  setupScreen('Connect Firebase Authentication and Cloud Firestore to start your developer community. '+err.message)
+  return
+ }
+ main.textContent='Connecting to Firebase…'
+ try{
+ for(let name of ['app','auth','firestore'])await new Promise((resolve,reject)=>{
+ let s=document.createElement('script');s.src='https://www.gstatic.com/firebasejs/12.6.0/firebase-'+name+'-compat.js';s.onload=resolve;s.onerror=()=>reject(Error('Could not load Firebase. Check your connection.'));document.head.append(s)})
+ firebase.initializeApp(window.firebaseConfig);db=firebase.firestore();auth=firebase.auth()
+ unsubs.push(listen(db.collection('profiles'),v=>{profiles=v;render()}),listen(db.collection('staff'),v=>{staff=v;setupPrivate()}))
+ auth.onAuthStateChanged(u=>session(u?.uid||''))
+ finishDiscord().catch(socialError)
+ }catch(err){setupScreen(err.message)}
+}
+
+</script><script>
+const $=s=>document.querySelector(s),main=$('main'),modal=$('dialog')
+const esc=v=>String(v??'').replace(/[&<>"']/g,x=>'&#'+x.charCodeAt(0)+';')
+const list=v=>String(v||'').split(',').map(x=>x.trim()).filter(Boolean)
+const paths={
+ discover:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+ code:'M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18',
+ staff:'M12 2l9 4v6q0 6-9 10-9-4-9-10V6z M8 12l3 3 5-6',
+ messages:'M21 12a9 9 0 1 0-16 6l-2 4 6-2a9 9 0 0 0 12-8z',
+ palette:'M12 3a9 9 0 1 0 0 18c6 0-2-7 5-7s5-11-5-11z M7 10h.2M11 7h.2M16 9h.2M7 15h.2',
+ search:'M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0z M16 16l6 6',
+ save:'M6 3h12v18l-6-4-6 4z',arrow:'M4 12h16m-6-6 6 6-6 6',
+ coin:'M14 9a6 6 0 1 1-12 0 6 6 0 1 1 12 0z M16 9a6 6 0 1 1-7 8M8 7v4M16 14v3',
+ user:'M17 7a5 5 0 1 1-10 0 5 5 0 1 1 10 0zM3 22a9 8 0 0 1 18 0',
+ x:'M5 5l14 14M19 5 5 19',plus:'M12 4v16M4 12h16',phone:'M4 3h5l1 5-3 2q2 5 7 7l2-3 5 1v5C11 23 1 13 4 3z'}
+const icon=(key,fill=false)=>`<svg aria-hidden="true" viewBox="0 0 24 24" fill="${fill?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[key]}"/></svg>`
+const btn=(text,act,cls='',id='',title='')=>`<button type="button" class="${cls}" data-act="${act}" data-id="${esc(id)}" ${title?'title="'+esc(title)+'"':''}>${text}</button>`
+const empty=t=>`<div class="empty">${t}</div>`
+const options=(a,value)=>a.map(x=>`<option ${x===value?'selected':''}>${esc(x)}</option>`).join('')
+const field=(label,key,val='',type='text',more='')=>`<label>${label}<input name="${key}" type="${type}" value="${esc(val)}" ${more}></label>`
+const area=(label,key,val,max)=>`<label>${label}<textarea name="${key}" maxlength="${max}">${esc(val)}</textarea></label>`
+let timer
+function notice(message){
+ let box=$('#notice');(modal.open?modal:document.body).append(box);box.textContent=message;clearTimeout(timer);timer=setTimeout(()=>box.textContent='',6000)
+}
+function popup(title,html,submit){
+ document.body.append($('#notice'))
+ modal.innerHTML=`<div class="row split"><h2>${title}</h2>${btn(icon('x'),'close','flat','','Close')}</div><form class="stack">${html}<div class="error" role="alert"></div></form>`
+ if(!modal.open)modal.showModal()
+ modal.scrollTop=0
+ $('dialog form').onsubmit=async e=>{
+ e.preventDefault();let f=e.target,b=e.submitter;if(b)b.disabled=true
+ try{await submit?.(Object.fromEntries(new FormData(f)),f)}catch(err){f.querySelector('.error').textContent=err.message}finally{if(b)b.disabled=false}}
+}
+const themes={Crimson:0,Orchid:285,Ocean:220,Mint:155,Amber:40,Rose:335,Indigo:250,Forest:105}
+function theme(t){
+ localStorage.theme=t;let root=document.documentElement.style
+ root.setProperty('--hue',themes[t]+'deg');root.setProperty('--red',t==='Crimson'?'#ff4052':`hsl(${themes[t]-6} 74% 59%)`)
+}
+theme(localStorage.theme in themes?localStorage.theme:'Crimson')
+const pic=(p,size='')=>`<div class="pic ${size}">${/^data:image\/(png|jpeg|webp);base64,/.test(p?.photo)?`<img class="${p.photo.startsWith('data:image/png')?'pixel':''}" alt="" src="${esc(p.photo)}">`:icon('user')}<span title="${p?.available?'Available':'Unavailable'}" class="dot ${p?.available?'':'busy'}"></span></div>`
+const person=(p,size='')=>`<div class="row person">${pic(p,size)}<div><h3>${esc(p?.name||'Member')}</h3><p>${esc(p?.role)}</p></div></div>`
+const labels=p=>`<div class="labels">${list(p.skills).slice(0,8).map(s=>'<span class="chip">'+esc(s)+'</span>').join('')}</div>`
+function links(p){return ['github','website','social'].map(k=>/^https:\/\/[^\s]+$/i.test(p[k])?`<a class="chip" target="_blank" rel="noopener noreferrer nofollow" href="${esc(p[k])}">${{github:'GitHub',website:'Website',social:'Social'}[k]} ↗</a>`:'').join('')}
+let filter={q:'',role:'All roles',currency:'All currencies',status:'Availability',saved:false}
+const saved=()=>JSON.parse(localStorage['saved-'+(uid||'guest')]||'[]')
+function card(id,isStaff=false){
+ let p=profiles[id],on=saved().includes(id)
+ return `<article class="card"><div class="row">${person(p)}${isStaff?'<span class="chip accent">'+esc(rank(id))+'</span>':btn(icon('save',on),'save','flat '+(on?'booked':''),id,on?'Remove bookmark':'Bookmark profile')}</div>
+ ${isStaff?'<div class="labels">'+(links(p)||'No socials linked')+'</div>':labels(p)}
+ <div class="bottom"><span class="row">${icon('coin')}${esc(list(p.currency).join(' · ')||'Negotiable')}</span><a class="link" href="#profile/${encodeURIComponent(id)}">View profile ${icon('arrow')}</a></div></article>`
+}
+function directory(){
+ const values=k=>[...new Set(Object.values(profiles).flatMap(p=>k==='role'?[p.role]:list(p[k])))].sort()
+ const pick=(k,a)=>`<select aria-label="${k}" data-filter="${k}">${options(a,filter[k])}</select>`
+ main.innerHTML=`<section class="hero"><canvas aria-hidden="true"></canvas><div class="eyebrow">Developer network</div><h1>Discover developers<span class="accent">.</span></h1><p>Find talent, explore portfolios, and build together.</p></section>
+ <div class="tools"><div class="search">${icon('search')}<input id="search" type="search" aria-label="Search developers" placeholder="Search developers, skills, or tools..." value="${esc(filter.q)}"></div>
+ ${pick('role',['All roles',...values('role')])}${pick('currency',['All currencies',...values('currency')])}${pick('status',['Availability','Available','Unavailable'])}</div>
+ <div class="row split"><div class="row"><h2>${filter.saved?'Saved developers':'All developers'}</h2><span class="count"></span></div>${btn(icon('save',filter.saved)+(filter.saved?'Show all':'Saved'),'saved','flat '+(filter.saved?'accent':''))}</div><div class="grid"></div>`
+ landscape();results()
+ $('#search').oninput=e=>{filter.q=e.target.value;results()}
+ document.querySelectorAll('[data-filter]').forEach(s=>s.onchange=()=>{filter[s.dataset.filter]=s.value;results()})
+}
+function results(){
+ const f=filter,ids=Object.keys(profiles).filter(id=>{
+ let p=profiles[id];return (!f.saved||saved().includes(id))&&[p.name,p.skills,p.role,p.bio].join(' ').toLowerCase().includes(f.q.trim().toLowerCase())&&(f.role==='All roles'||f.role===p.role)&&(f.currency==='All currencies'||list(p.currency).includes(f.currency))&&(f.status==='Availability'||p.available===(f.status==='Available'))})
+ $('.count').textContent=ids.length;$('.grid').innerHTML=ids.map(id=>card(id)).join('')||empty('No matching profiles. '+btn('Clear filters','reset','flat'))
+}
+function portfolio(id){
+ let p=profiles[id]
+ if(!Object.hasOwn(profiles,id)){main.innerHTML=empty('Profile unavailable');return}
+ main.innerHTML=`<a class="accent" href="#discover">← Discover</a><section class="panel stack"><div class="row split">${person(p,'large')}${uid===id?btn('Edit portfolio','edit','primary'):btn(icon('messages')+'Message','dm','primary',id)}</div>
+ <div class="row flow"><span class="chip">${esc(rank(id))}</span>${p.available?'Available for work':'Unavailable'} · ${esc(list(p.currency).join(' / ')||'Negotiable')}</div>
+ <p style="white-space:pre-wrap">${esc(p.bio)}</p>${labels(p)}<div class="row flow">${links(p)}</div>
+ <h3>Projects</h3><div class="stack">${p.projects.split('\n').filter(Boolean).map(line=>{let [name,url]=line.split('|').map(s=>s.trim());return /^https:\/\/\S+$/.test(url)?`<a class="accent" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)} ↗</a>`:esc(line)}).join('<br>')||'No projects yet.'}</div></section>
+ <h2 style="margin-top:24px">Published code</h2><div class="grid">${snippetCards('approved',id)}</div>`
+}
+async function resize(file){
+ if(file.size>6000000)throw Error('Choose an image under 6 MB.')
+ let img=await createImageBitmap(file),s=Math.min(img.width,img.height)
+ let canvas=document.createElement('canvas');canvas.width=canvas.height=144
+ canvas.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,144,144)
+ return canvas.toDataURL('image/jpeg',.84)
+}
+function edit(){
+ let p=profiles[uid]||blank('')
+ popup('Edit public portfolio',`${pic(p)}<label>Profile icon<input type="file" name="image" accept="image/jpeg,image/png,image/webp"></label><label class="row"><input type="checkbox" name="clear">Use placeholder icon</label>
+ ${field('Display name','name',p.name,'text','required maxlength="35"')}${field('Specialty','role',p.role,'text','required maxlength="45"')}
+ ${field('Skills, separated by commas','skills',p.skills,'text','maxlength="160"')}${field('Currencies • USD, Robux, V-Bucks, etc.','currency',p.currency,'text','maxlength="80"')}
+ <label class="row"><input type="checkbox" name="available" ${p.available?'checked':''}>Available for work</label>
+ ${area('About','bio',p.bio,900)}${area('Projects • one per line, Title | https://…','projects',p.projects,2500)}
+ ${['github','website','social'].map(k=>field(k==='github'?'GitHub':k==='website'?'Website':'Social link',k,p[k],'url','pattern="https://.+" maxlength="300" placeholder="https://"')).join('')}
+ <small>Anyone can see these details. Keep personal contact information private.</small><button class="primary">Save profile</button>`,async({image,clear,available,...data})=>{
+ if(!data.name.trim()||!data.role.trim())throw Error('Enter a name and specialty.')
+ let photo=clear?'':image.size?await resize(image):p.photo
+ await write('profiles',uid,{...data,available:!!available,photo});modal.close();location.hash='profile/'+uid})
+}
+const providers=['Google','Discord','Apple','Facebook']
+function socialButtons(){
+ return '<div class="providers">'+providers.map((p,i)=>btn('<span aria-hidden="true">'+['G','D','A','f'][i]+'</span>Continue with '+p,'social','provider',p)).join('')+
+ '</div><small>First visit? Continuing creates a Member account. Choose your public name after signing in. Use the same provider next time. Discord creates a separate account.</small><div class="or">or use email</div>'
+}
+function permissions(){
+ popup('Account permissions',`<p>Current rank · ${esc(rank(uid))}</p>
+ <h3>Public viewing</h3><p>Browse portfolios, staff links and approved code. Save bookmarks on this device.</p>
+ <h3>Member</h3><p>Edit your own public profile. Create chats, message participants, make one-to-one voice calls and submit code. View your own review results and delete your own snippets.</p>
+ <h3>Moderator and Admin</h3><p>Both can see all submissions, review other people’s pending code and delete any snippet. Approval notes are public with approved code. Staff access does not include private conversations outside their own rooms.</p>
+ <small>Only a Firebase project operator can change staff ranks.</small>`)
+}
+async function completeSocial(user){
+ const ref=db.collection('profiles').doc(user.uid)
+ const created=await db.runTransaction(async tx=>{
+  const doc=await tx.get(ref)
+  if(doc.exists)return false
+  tx.set(ref,blank('Member'))
+  return true
+ })
+ if(auth.currentUser?.uid!==user.uid)return
+ if(uid!==user.uid)session(user.uid)
+ modal.close()
+ if(created)edit()
+}
+function socialError(err){
+ const errors={
+ 'auth/account-exists-with-different-credential':'This email already uses another sign-in method. Use your original provider.',
+ 'auth/operation-not-allowed':'This provider is disabled in Firebase Authentication.',
+ 'auth/unauthorized-domain':'Add this hostname to Firebase Authentication’s authorized domains.',
+ 'auth/popup-blocked':'Allow pop-ups for this site, then try again.',
+ 'auth/popup-closed-by-user':'Sign-in canceled.',
+ 'permission-denied':'Check the published Firestore rules for profiles.'
+ }
+ const message=errors[err.code]||err.message||'Sign-in failed. Please retry.'
+ if(modal.open&&$('dialog .error'))$('dialog .error').textContent=message
+ else notice(message)
+}
+const discordKey=()=>'sophos.oauth.'+firebaseConfig.projectId
+function beginDiscord(){
+ const client=window.discordClientId
+ if(!/^\d{15,22}$/.test(client))throw Error('Discord is not configured yet. The site owner must add the public Discord client ID and deploy discordLogin.')
+ if(location.protocol!=='https:')throw Error('Use the published HTTPS site for Discord sign-in.')
+ const state=crypto.randomUUID()
+ const redirect=location.origin+location.pathname
+ sessionStorage.setItem(discordKey(),JSON.stringify({state,redirect,time:Date.now()}))
+ const params=new URLSearchParams({response_type:'code',client_id:client,scope:'identify',redirect_uri:redirect,state})
+ location.assign('https://discord.com/oauth2/authorize?'+params)
+}
+async function finishDiscord(){
+ const q=new URLSearchParams(location.search)
+ if(!q.has('state')||(!q.has('code')&&!q.has('error')))return
+ history.replaceState(null,'',location.pathname)
+ const saved=JSON.parse(sessionStorage.getItem(discordKey())||'null')
+ sessionStorage.removeItem(discordKey())
+ if(!saved||!saved.state||saved.state!==q.get('state')||saved.redirect!==location.origin+location.pathname||Date.now()-saved.time>600000)
+  throw Error('Discord sign-in expired or could not be verified. Please start again.')
+ if(q.has('error'))throw Error('Discord sign-in canceled.')
+ const endpoint='https://us-central1-'+firebaseConfig.projectId+'.cloudfunctions.net/discordLogin'
+ const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:q.get('code')}),credentials:'omit',redirect:'error'})
+ if(!res.ok)throw Error('Discord sign-in failed. Check the callback URL and Firebase function.')
+ const {token}=await res.json()
+ const result=await auth.signInWithCustomToken(token)
+ await completeSocial(result.user)
+}
+async function socialLogin(name,button){
+ button.disabled=true
+ try{
+  if(name==='Discord')return beginDiscord()
+  let provider
+  if(name==='Google')provider=new firebase.auth.GoogleAuthProvider()
+  else if(name==='Facebook')provider=new firebase.auth.FacebookAuthProvider()
+  else if(name==='Apple'){provider=new firebase.auth.OAuthProvider('apple.com');provider.addScope('email')}
+  else throw Error('Unsupported provider.')
+  const result=await auth.signInWithPopup(provider)
+  await completeSocial(result.user)
+ }catch(err){socialError(err)}finally{button.disabled=false}
+}
+function login(mode='login'){
+ const join=mode==='join',reset=mode==='reset',title=join?'Create account':reset?'Reset password':'Sign in'
+ popup(title,`${reset?'':socialButtons()}${join?field('Public display name','name','','text','required maxlength="35"'):''}${field('Email','email','','email','required')}${reset?'':field('Password','pass','','password','required minlength="8"')}
+ <button class="primary">${title}</button>${join||reset?btn('Back to sign in','login','flat'):btn('Forgot password?','resetpass','flat')+btn('Create account','join')}`,async d=>{
+ if(reset){await auth.sendPasswordResetEmail(d.email);modal.close();notice('If this email is registered, check your inbox.');return}
+ if(join&&!d.name.trim())throw Error('Enter a display name.')
+ if(join){let {user}=await auth.createUserWithEmailAndPassword(d.email,d.pass);await write('profiles',user.uid,blank(d.name))}
+ else await auth.signInWithEmailAndPassword(d.email,d.pass)
+ modal.close();if(join)edit()})
+}
+function snippetCards(status,id){
+ return Object.entries(snippets).filter(([,s])=>(status==='mine'?s.author===uid:s.status===status)&&(!id||s.author===id)).map(([key,s])=>
+ `<article class="card stack"><div class="row split"><span class="chip">${esc(s.language)}</span><small>${esc(s.status)}</small></div><h3>${esc(s.title)}</h3><a href="#profile/${encodeURIComponent(s.author)}" class="sub">By ${esc(profiles[s.author]?.name||'Member')}</a>${btn('Open code '+icon('arrow'),'open','',key)}</article>`).join('')||empty('No code here yet.')
+}
+function library(tab){
+ if(!uid||!['mine','pending'].includes(tab)||tab==='pending'&&!mod())tab='approved'
+ main.innerHTML=`<div class="row split"><h1>Code library<span class="accent">.</span></h1>${btn(icon('plus')+'New snippet','editor','primary')}</div><div class="tabs"><a class="chip" href="#code">Published</a>${uid?'<a class="chip" href="#code/mine">My submissions</a>':''}${mod()?'<a class="chip" href="#code/pending">Review queue</a>':''}</div><h2 style="margin-top:25px">${{mine:'My submissions',pending:'Awaiting review',approved:'Published snippets'}[tab]}</h2><div class="grid">${snippetCards(tab)}</div>`
+}
+function editor(){
+ if(!uid)return login()
+ const draft='draft-'+uid
+ main.innerHTML=`<a class="accent" href="#code">← Code library</a><form class="panel stack"><h2>New snippet</h2>${field('Title','title','','text','required maxlength="90"')}${field('Language','language','JavaScript','text','required maxlength="32"')}<textarea required aria-label="Source code" spellcheck="false" class="editor" name="source" maxlength="50000" placeholder="// Write your code here">${esc(localStorage[draft])}</textarea><p>Code drafts save on this device. Remove secrets before submitting. Approved code is public.</p><button class="primary">Submit for review</button></form>`
+ $('.editor').oninput=e=>localStorage[draft]=e.target.value
+ $('.editor').onkeydown=e=>{if(e.key==='Tab'){e.preventDefault();let t=e.target;t.setRangeText('  ',t.selectionStart,t.selectionEnd,'end');t.oninput(e)}}
+ $('main form').onsubmit=async e=>{e.preventDefault();let b=e.submitter;b.disabled=true
+ try{await write('snippets',crypto.randomUUID(),{...Object.fromEntries(new FormData(e.target)),author:uid,status:'pending',feedback:''});localStorage.removeItem(draft);location.hash='code/mine'}catch(err){notice(err.message)}finally{b.disabled=false}}
+}
+function openSnippet(id){
+ let s=snippets[id]
+ popup(esc(s.title),`<p>${esc(s.language)} · ${esc(s.status)}</p><pre>${esc(s.source)}</pre>${btn('Copy code','copy','',id)}<p>${esc(s.feedback)}</p>${mod()&&s.author!==uid&&s.status==='pending'?area('Review note','feedback','',400)+btn('Approve & publish','approve','primary',id)+btn('Reject','reject','',id):''}${s.author===uid||mod()?btn('Delete snippet','delete','flat',id):''}`)
+}
+let previous=''
+function safeDecode(key){try{return decodeURIComponent(key||'')}catch{return ''}}
+function render(force=false){
+ const [page,key]=location.hash.slice(1).split('/')
+ $('nav').innerHTML=Object.entries({discover:'Discover',code:'Code library',staff:'Staff',messages:'Messages'}).map(([k,t])=>`<a class="${(page==='profile'||!page?'discover':page)===k?'active':''}" href="#${k}">${icon(k)}${t}</a>`).join('')
+ $('#user').innerHTML=btn(icon('palette'),'themes','flat','','Choose theme')+(uid?btn(pic(profiles[uid],'mini')+'Account','account','flat'):btn('Sign in','login','flat')+btn('Sign up','join','primary'))
+ $('footer').textContent='Sophos Studios'
+ let token=uid+'|'+location.hash
+ if(!force&&previous===token&&($('.editor')||$('#composer'))) {if($('#composer'))roomList();return}
+ previous=token;stopMessages();stopMessages=()=>{}
+ if(page==='profile')portfolio(safeDecode(key))
+ else if(page==='staff')main.innerHTML='<h1>Studio staff<span class="accent">.</span></h1><p>Meet the team behind Sophos Studios.</p><div class="grid">'+(Object.keys(staff).filter(id=>profiles[id]).map(id=>card(id,true)).join('')||empty('No staff profiles yet.'))+'</div>'
+ else if(page==='messages')chatPage(key)
+ else if(page==='code'&&key==='new'&&uid)editor()
+ else if(page==='code')library(key)
+ else{const focused=document.activeElement?.id==='search',pos=focused?$('#search').selectionStart:0;directory();if(focused){$('#search').focus();$('#search').setSelectionRange(pos,pos)}}
+}
+document.addEventListener('click',async e=>{
+ let b=e.target.closest('[data-act]');if(!b)return
+ const {act,id}=b.dataset
+ try{switch(act){
+ case 'close':modal.close();break
+ case 'themes':popup('Choose theme',Object.keys(themes).map(t=>btn((localStorage.theme===t?'✓ ':'')+t,'theme','',t)).join(''));break
+ case 'theme':theme(id);modal.close();break
+ case 'saved':filter.saved=!filter.saved;directory();break
+ case 'save':{let a=saved();localStorage['saved-'+(uid||'guest')]=JSON.stringify(a.includes(id)?a.filter(x=>x!==id):[...a,id]);results();break}
+ case 'reset':filter={q:'',role:'All roles',currency:'All currencies',status:'Availability',saved:false};directory();break
+ case 'login':case 'join':login(act);break
+ case 'social':await socialLogin(id,b);break
+ case 'permissions':permissions();break
+ case 'resetpass':login('reset');break
+ case 'account':popup(esc(profiles[uid]?.name||'My account'),`<p>${esc(rank(uid))} · ${mod()?'Moderation':'Viewing'}</p><a class="link" href="#profile/${uid}">View portfolio</a>${btn('Edit portfolio','edit','primary')}${btn('View permissions','permissions')}${btn('Sign out','logout')}`);break
+ case 'logout':modal.close();location.hash='discover';await auth.signOut();break
+ case 'edit':edit();break
+ case 'editor':if(uid)location.hash='code/new';else login();break
+ case 'open':openSnippet(id);break
+ case 'copy':await navigator.clipboard.writeText(snippets[id].source);notice('Copied');break
+ case 'approve':case 'reject':await write('snippets',id,{...snippets[id],status:act==='approve'?'approved':'rejected',feedback:$('[name=feedback]').value});modal.close();break
+ case 'delete':if(confirm('Delete this snippet permanently?')){await removeDoc('snippets',id);modal.close()}break
+ default:await chatAction(act,id)
+ }}catch(err){notice(err.message)}
+})
+modal.addEventListener('click',e=>{if(e.target.closest('a'))modal.close()})
+window.onhashchange=()=>{if(!db||!auth)return;modal.close();render(true);window.scrollTo(0,0)}
+
+</script><script>
+function roomName(r){return r.name||profiles[r.members.find(m=>m!==uid)]?.name||'Direct message'}
+function roomList(){
+ $('#rooms').innerHTML=Object.entries(rooms).map(([id,r])=>`<a class="chip" href="#messages/${encodeURIComponent(id)}">${icon('messages')}${esc(roomName(r))}</a>`).join('')||'<small>No conversations yet</small>'
+}
+function chatPage(id){
+ if(!uid){main.innerHTML=empty('Sign in to start a conversation.'+btn('Sign in','login','flat'));return}
+ id=safeDecode(id);let r=Object.hasOwn(rooms,id)&&rooms[id]
+ main.innerHTML=`<div class="row split"><h2>Messages</h2>${btn(icon('plus')+'New chat','group','primary')}</div><div class="chat"><div class="panel"><h3>Conversations</h3><div id="rooms" class="stack"></div></div><div class="panel" id="chat"></div></div>`
+ roomList()
+ if(!r){$('#chat').innerHTML=empty('Choose a conversation or start a new chat.');return}
+ const other=r.members.find(m=>m!==uid)
+ $('#chat').innerHTML=`<div class="row split"><h3>${esc(roomName(r))}</h3>${!r.name?btn(icon('phone')+'Voice call','call','',id):''}</div>
+ <small>${r.members.map(m=>esc(profiles[m]?.name||'Member')).join(', ')}</small><div id="messages"></div>
+ <form id="composer" class="row"><input class="grow" required autocomplete="off" placeholder="Write a message…" name="text" maxlength="3000"><button class="primary">Send</button></form>`
+ const path='rooms/'+id+'/messages'
+ function show(data){
+ let box=$('#messages');if(!box)return
+ box.innerHTML=Object.values(data).sort((a,b)=>a.at-b.at).map(m=>`<div class="bubble ${m.author===uid?'mine':''}"><div class="row">${pic(profiles[m.author],'mini')}<small>${esc(profiles[m.author]?.name||'Member')} · ${new Date(m.at?.toMillis?.()||m.at||Date.now()).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</small></div>${esc(m.text)}</div>`).join('')
+ box.scrollTop=box.scrollHeight
+ }
+ stopMessages=listen(db.collection(path).orderBy('at','desc').limit(150),show)
+ $('#composer').onsubmit=async e=>{
+ e.preventDefault();let input=e.target.elements.text,text=input.value.trim();if(!text)return;input.value=''
+ try{await write(path,crypto.randomUUID(),{author:uid,text,at:firebase.firestore.FieldValue.serverTimestamp()})}catch(err){input.value=text;notice(err.message)}}
+}
+async function createRoom(ids,name=''){
+ const members=[uid,...ids]
+ let id=!name&&Object.keys(rooms).find(k=>!rooms[k].name&&rooms[k].members.length===2&&rooms[k].members.includes(ids[0]))
+ if(!id){id=crypto.randomUUID();await write('rooms',id,{members,name,creator:uid})}
+ modal.close();location.hash='messages/'+encodeURIComponent(id);render(true)
+}
+async function chatAction(act,id){
+ if(!uid)return login()
+ if(act==='dm')return createRoom([id])
+ if(act==='group')popup('New conversation',field('Group name (required for groups)','name','','text','maxlength="60"')+'<p>Select one person for a DM or multiple for a group.</p>'+Object.keys(profiles).filter(k=>k!==uid).map(k=>`<label class="row"><input type="checkbox" name="people" value="${esc(k)}">${pic(profiles[k],'mini')}${esc(profiles[k].name)}</label>`).join('')+'<button class="primary">Create chat</button>',async(d,f)=>{
+ let ids=new FormData(f).getAll('people')
+ if(!ids.length||ids.length>19||ids.length>1&&!d.name.trim())throw Error('Choose 1–19 people and name your group.')
+ await createRoom(ids,ids.length>1?d.name.trim():'')})
+ if(act==='call'){
+ if(current)return notice('End the current call first.')
+ await startCall(db.collection('calls').doc(),rooms[id].members.find(x=>x!==uid),id)
+ }
+ if(act==='answer'&&current?.ref.id===id)await startCall(current.ref,current.peer,current.room,current.offer)
+ if(act==='end')await hangup()
+ if(act==='mute'&&current?.stream){let t=current.stream.getAudioTracks()[0];t.enabled=!t.enabled;callBar(t.enabled?'Connected':'Muted',true)}
+}
+let current=null,stopIncoming=()=>{}
+function callBar(status,live=false,incoming=false){
+ $('#phone').innerHTML=`<strong>${esc(profiles[current.peer]?.name||'Member')}</strong> ${esc(status)}${incoming?btn('Answer','answer','primary',current.ref.id):''}${live?btn(status==='Muted'?'Unmute':'Mute','mute'):''}${btn(incoming?'Decline':'End','end','primary')}`
+}
+function clearCall(){
+ let c=current;current=null
+ if(c){clearTimeout(c.timer);c.stop?.();c.pc?.close();c.stream?.getTracks().forEach(t=>t.stop())}
+ $('audio').srcObject=null;$('#phone').innerHTML=''
+}
+function closeCall(){stopIncoming();if(current)hangup().catch(()=>clearCall())}
+async function hangup(){let c=current;clearCall();if(c?.sent)await c.ref.delete()}
+function watchCalls(){
+ stopIncoming=db.collection('calls').where('to','==',uid).onSnapshot(s=>{
+ if(current)return
+ const d=s.docs.find(x=>!x.data().answer&&x.data().at?.toMillis()>Date.now()-60000)
+ if(!d)return
+ let {from,room,offer}=d.data()
+ let c=current={ref:d.ref,peer:from,room,offer,sent:true}
+ callBar('Incoming voice call',false,true)
+ c.stop=d.ref.onSnapshot(doc=>{if(current===c&&!doc.exists)clearCall()},()=>{if(current===c)clearCall()})
+ c.timer=setTimeout(()=>hangup().catch(()=>{}),60000)
+ },e=>notice(e.message))
+}
+async function startCall(ref,peer,room,offer){
+ let c=current||{ref,peer,room};current=c;callBar('Connecting…')
+ try{
+ let stream=await navigator.mediaDevices.getUserMedia({audio:true})
+ if(c!==current){stream.getTracks().forEach(t=>t.stop());return}
+ c.stream=stream
+ const pc=c.pc=new RTCPeerConnection({iceServers})
+ stream.getTracks().forEach(t=>pc.addTrack(t,stream))
+ pc.ontrack=e=>{if(current===c){$('audio').srcObject=e.streams[0];$('audio').play().catch(()=>notice('Allow audio playback in your browser.'))}}
+ pc.onconnectionstatechange=()=>{
+ if(current!==c)return
+ if(pc.connectionState==='connected'){clearTimeout(c.timer);callBar('Connected',true)}
+ if(['failed','closed'].includes(pc.connectionState)){hangup().catch(()=>{});notice('Call disconnected.')}} 
+ if(offer)await pc.setRemoteDescription({type:'offer',sdp:offer})
+ await pc.setLocalDescription(offer?await pc.createAnswer():await pc.createOffer())
+ if(pc.iceGatheringState!=='complete')await new Promise(resolve=>{pc.onicegatheringstatechange=()=>{if(pc.iceGatheringState==='complete')resolve()};setTimeout(resolve,6000)})
+ if(c!==current)return
+ let sdp=pc.localDescription.sdp
+ c.sent=true
+ if(offer)await ref.update({answer:sdp})
+ else{
+ await ref.set({from:uid,to:peer,room,offer:sdp,answer:'',at:firebase.firestore.FieldValue.serverTimestamp()})
+ if(c!==current)return
+ callBar('Ringing…')
+ c.stop=ref.onSnapshot(async d=>{
+ if(current!==c)return
+ if(!d.exists)return clearCall()
+ if(d.data().answer&&!pc.remoteDescription)try{await pc.setRemoteDescription({type:'answer',sdp:d.data().answer})}catch{await hangup()}
+ },()=>{if(current===c)clearCall()})
+ }
+ if(current===c){clearTimeout(c.timer);c.timer=setTimeout(()=>{if(current===c&&pc.connectionState!=='connected')hangup().catch(()=>{})},60000)}
+ }catch(err){if(current===c)await hangup().catch(()=>{});throw err}
+}
+window.addEventListener('pagehide',()=>{if(current)hangup().catch(()=>{})})
+start()
+
+</script>
+</body></html>
