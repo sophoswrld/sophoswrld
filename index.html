@@ -11,7 +11,6 @@ window.firebaseConfig = {
   messagingSenderId: "150560066754",
   appId: "1:150560066754:web:38638f2029e38fa991ff5b",
   measurementId: "G-5G9JBZF4CH"
-
 };
 </script>
 <script>
@@ -221,6 +220,59 @@ body:has(#phone:not(:empty)){padding-bottom:150px}
 @media(max-width:560px){dialog:not(.account-card){padding:17px}#phone:not(:empty){gap:6px;padding:10px}#phone button{font-size:12px}}
 .primary{color:var(--button-ink,white)}
 #chat .bubble{overflow-wrap:anywhere}
+#phone:not(:empty){width:min(95vw,660px)}
+.voiceLevels{display:flex;align-items:center;flex:1 0 100%;gap:12px;font-size:12px;color:#d7d7e1}
+.voiceLevels label{display:flex;flex:1;align-items:center;gap:7px;font-size:12px}
+.voiceLevels progress{width:100%;min-width:32px;height:7px;accent-color:#50d5a4}
+#voiceState{color:#ffb078}
+#voiceInput,#voiceOutput{width:100%}
+body.aurora{--panel:#101e28;--line:#24404b;--muted:#afc6d2;--bg:#060f1c}
+body.aurora header{background:#08131eee}
+body.aurora header nav{background:#102433}
+body.aurora :is(.card,.panel,.tools>*){background-color:#0b1b29db}
+body.aurora .hero canvas{display:none}
+body.aurora .hero{background:linear-gradient(110deg,#081727f7,transparent 78%),radial-gradient(ellipse at 65% 0%,#19bea0,transparent 55%),radial-gradient(ellipse at 90% 100%,#7549dc,transparent 65%),#0d2041}
+body.aurora .hero:after{background:linear-gradient(90deg,#00162488,transparent);filter:none}
+body.aurora .hero p{color:#e1f4ff}
+body.aurora .chip{background:#1b3545;color:#cff5f5}
+#phone:not(:empty){display:block;position:fixed;isolation:isolate;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(94vw,490px);max-height:94dvh;overflow:auto;background:#11131cf7;border:1px solid #ffffff24;border-radius:24px;padding:16px;box-shadow:0 24px 88px #000b,0 0 0 150vmax #03050ac7;z-index:8}
+#phone.hasVideo:not(:empty){width:min(95vw,840px)}
+#phone .callTop,#phone .callPhase,#phone .callActions{display:flex;align-items:center;gap:10px}
+#phone .callTop{padding:0 3px 14px}
+#phone .callTop strong{font-size:16px}
+#phone .callPhase{font-size:12px;color:#c3c7d6;gap:6px}
+.callPhase i{background:#55d9a3;width:7px;height:7px;border-radius:50%}
+#elapsed{font-variant-numeric:tabular-nums}
+.callType{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:#ccd0de}
+.callStage{position:relative;display:grid;place-items:center;overflow:hidden;min-height:210px;height:min(32vh,270px);border-radius:17px;background:radial-gradient(ellipse at 75% 10%,color-mix(in srgb,var(--red) 30%,transparent),transparent 74%),linear-gradient(145deg,#252636,#101119)}
+.aurora .callStage{background:radial-gradient(ellipse at 12% 10%,#096a69,transparent 68%),linear-gradient(145deg,#071c33,#493179)}
+.hasVideo .callStage{height:min(55dvh,480px)}
+.callPortrait{text-align:center;padding:20px;max-width:90%;min-width:0}
+.callPortrait .pic{margin:0 auto 20px;box-shadow:0 0 0 7px #ffffff10,0 0 0 15px #ffffff07;border-radius:50%}
+.callPortrait .dot{display:none}
+.callPortrait small{color:#dddde7}
+.callStage video{position:absolute;background:#080910}
+#remoteFeed{inset:0;width:100%;height:100%;object-fit:contain}
+#selfFeed{right:12px;bottom:12px;width:24%;aspect-ratio:4/3;border-radius:13px;border:2px solid #ffffff50;object-fit:cover;transform:scaleX(-1);box-shadow:0 5px 18px #0008}
+#phone .callActions{justify-content:center;flex-wrap:wrap;padding-top:14px;gap:8px}
+#phone .callActions button{padding:11px 14px;border-radius:15px;gap:7px;font-size:13px;background:#252834;border-color:#ffffff0b}
+#phone .callActions .endCall{background:#db3046;color:#fff}
+#phone .callActions .accept{background:#147957}
+#phone .callActions .disabledMedia{color:#ffadb5;background:#482633}
+#phone .voiceLevels{margin:14px auto 0;max-width:480px}
+#phone.docked:not(:empty){width:min(96vw,520px);top:auto;bottom:14px;transform:translateX(-50%);box-shadow:0 8px 40px #000b}
+#phone.docked .callStage,#phone.docked .voiceLevels{display:none}
+#phone.docked .callTop{padding-bottom:0}
+#phone.docked .callActions button{padding:9px;font-size:12px;flex-direction:column}
+#notice:not(:empty){z-index:10}
+@media(max-width:620px){
+ #phone:not(:empty){padding:12px}
+ #phone .callActions{gap:5px}
+ #phone .callActions button,#phone.docked .callActions button{padding:10px 6px;flex-direction:column;font-size:11px;flex:1}
+ .callType{display:none}
+ #selfFeed{width:29%;right:7px;bottom:7px}
+ #phone .callStage{min-height:145px}
+}
 </style><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDAgNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZmlsbD0iI2ZmMzk0YiIgZD0iTTEwIDNINDBMMzQgMTFIMTRMMTEgMTVIMzBMMzYgMjFMMjUgMzdIMEw2IDI5SDIxTDI1IDIzSDZMMCAxN1oiLz48L3N2Zz4K"></head>
 <body><header><div class="wrap bar"><a class="brand" href="#discover"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDAgNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZmlsbD0iI2ZmMzk0YiIgZD0iTTEwIDNINDBMMzQgMTFIMTRMMTEgMTVIMzBMMzYgMjFMMjUgMzdIMEw2IDI5SDIxTDI1IDIzSDZMMCAxN1oiLz48L3N2Zz4K" width="34" alt=""><strong>Sophos <small>Studios</small></strong></a><nav aria-label="Main navigation"></nav><div id="user"></div></div></header>
 <main class="wrap"></main><footer class="wrap"></footer>
@@ -338,7 +390,7 @@ exports.voiceRelay=onRequest({region:&quot;us-central1&quot;,secrets:[token],max
  }catch{return res.status(502).end()}
 });
 </textarea></details>
-<p>Test with two accounts before inviting members. Voice calls require microphone access on HTTPS and may need a TURN relay on some networks. </p>
+<p>Test with two accounts before inviting members. Calls require microphone access on HTTPS. Video sharing also requires camera permission. Calls may need a TURN relay on some networks. </p>
 <label class="stack">Firestore rules<textarea readonly spellcheck="false" onclick="this.select()">rules_version = &#x27;2&#x27;;
 service cloud.firestore {
  match /databases/{database}/documents {
@@ -413,7 +465,7 @@ service cloud.firestore {
 </textarea></label>
 </details>
 
-<dialog></dialog><div id="notice" role="status"></div><div id="phone" aria-label="Voice call"></div><audio autoplay playsinline></audio>
+<dialog></dialog><div id="notice" role="status"></div><div id="phone" aria-label="Call controls"></div><audio autoplay playsinline></audio>
 <script>
 // Each column of the skyline is drawn on a low-resolution canvas.
 function landscape(){
@@ -546,6 +598,12 @@ const $=s=>document.querySelector(s),main=$('main'),modal=$('dialog')
 const esc=v=>String(v??'').replace(/[&<>"']/g,x=>'&#'+x.charCodeAt(0)+';')
 const list=v=>String(v||'').split(',').map(x=>x.trim()).filter(Boolean)
 const paths={
+ camera:'M3 5h12v14H3zM15 10l6-4v12l-6-4z',
+ mic:'M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 10a7 7 0 0 0 14 0M12 17v5M9 22h6',
+ speaker:'M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14',
+ tune:'M3 7h5m4 0h9M3 17h10m4 0h4M8 7a2 2 0 1 0 4 0 2 2 0 1 0-4 0M13 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
+ hang:'M2 13q10-10 20 0l-3 4-4-2v-3H9v3l-4 2z',
+ shrink:'M4 12h16',expand:'M3 9V3h6M15 3h6v6M3 15v6h6M15 21h6v-6',
  pencil:'M4 16L16 4a2.85 2.85 0 0 1 4 4L8 20l-5 1zM14 6l4 4',
  next:'M9 5l7 7-7 7',
  exit:'M10 4H4v16h6M9 12h13m-5-5 5 5-5 5',
@@ -676,9 +734,9 @@ function popup(title,html,submit){
  e.preventDefault();let f=e.target,b=e.submitter;if(b)b.disabled=true
  try{await submit?.(Object.fromEntries(new FormData(f)),f)}catch(err){f.querySelector('.error').textContent=err.message}finally{if(b)b.disabled=false}}
 }
-const themes={Crimson:0,Orchid:285,Ocean:220,Mint:155,Amber:40,Rose:335,Indigo:250,Forest:105}
+const themes={Crimson:0,Orchid:285,Ocean:220,Mint:155,Amber:40,Rose:335,Indigo:250,Forest:105,Aurora:178}
 function theme(t){
- localStorage.theme=t;let root=document.documentElement.style
+ document.body.classList.toggle('aurora',t==='Aurora');localStorage.theme=t;let root=document.documentElement.style
  root.setProperty('--hue',themes[t]+'deg');root.setProperty('--red',t==='Crimson'?'#ff4052':`hsl(${themes[t]-6} 74% 59%)`)
 }
 theme(localStorage.theme in themes?localStorage.theme:'Crimson')
@@ -923,7 +981,7 @@ window.onhashchange=()=>{if(!db||!auth)return;modal.close();render(true);window.
 </script><script>
 const walls={
  Default:'none',
- Aurora:'radial-gradient(ellipse at 15% 5%,#068879,transparent 62%),radial-gradient(ellipse at 85% 85%,#573495,transparent 65%),#0f1225',
+ Aurora:'radial-gradient(ellipse at 12% 8%,#0ab599,transparent 57%),radial-gradient(ellipse at 90% 84%,#754ddd,transparent 63%),linear-gradient(138deg,#071a32,#0e4760 48%,#151530)',
  Ember:'radial-gradient(ellipse at top right,#fa6533,transparent 45%),linear-gradient(130deg,#200c21,#ad163e)',
  Glacier:'linear-gradient(125deg,#12224e,#167889 47%,#111938)',
  Dusk:'radial-gradient(circle at 75% 40%,#ff9866 0 7%,transparent 7.2%),linear-gradient(#1c1347,#b14685 55%,#321230)',
@@ -980,9 +1038,9 @@ async function paint(key='studio',el=document.body){
  if(p.accent){
  const rgb=p.accent.slice(1).match(/../g).map(x=>parseInt(x,16))
  style.setProperty('--button-ink',rgb[0]*.299+rgb[1]*.587+rgb[2]*.114>148?'#101116':'#fff')
- }else style.setProperty('--button-ink',global||color?'white':'inherit')
+ }else style.setProperty('--button-ink',p.theme==='Aurora'?'#062624':global||color?'white':'inherit')
  if(!global){el.style.setProperty('--red',color||'inherit');el.style.setProperty('--chat-size',(p.size||15)+'px')}
- let layer=walls[p.wall]||'none'
+ let layer=p.theme==='Aurora'&&(!p.wall||p.wall==='Default')?walls.Aurora:walls[p.wall]||'none'
  if(p.wall==='Upload'){
  const data=await media('wall-'+key).catch(()=>null)
  if(el.paintId!==n)return
@@ -1016,7 +1074,7 @@ function customize(key='studio'){
  const f=$('dialog form').elements,view=$('.wall-demo')
  let url
  function preview(){
- const layer=f.wall.value==='Upload'?(url?'url("'+url+'")':'none'):walls[f.wall.value]
+ const layer=f.theme.value==='Aurora'&&f.wall.value==='Default'?walls.Aurora:f.wall.value==='Upload'?(url?'url("'+url+'")':'none'):walls[f.wall.value]
  view.style.backgroundImage=layer
  view.style.boxShadow='inset 0 0 0 200px rgba(6,7,13,'+f.dim.value/100+')'
  view.style.borderColor=f.custom.checked?f.accent.value:f.theme.value==='Inherit'?'var(--red)':tint(f.theme.value)
@@ -1126,7 +1184,7 @@ function chatPage(id){
  roomList()
  if(!r){$('#chat').innerHTML=empty('Choose a conversation or start a new chat.');return}
  const other=r.members.find(m=>m!==uid)
- $('#chat').innerHTML=`<div class="row split"><h3>${esc(roomName(r))}</h3><div class="row flow">${btn(icon('palette')+' Customize','chat-look','',id)}${!r.name?btn(icon('phone')+'Voice call','call','primary',id):''}</div></div>
+ $('#chat').innerHTML=`<div class="row split"><h3>${esc(roomName(r))}</h3><div class="row flow">${btn(icon('palette')+' Customize','chat-look','',id)}${!r.name?btn(icon('phone')+'Voice','call','',id)+btn(icon('camera')+'Video','videoCall','primary',id):''}</div></div>
  <small>${r.members.map(m=>esc(profiles[m]?.name||'Member')).join(', ')}</small><div id="messages"></div>
  <form id="composer" class="row"><input class="grow" required autocomplete="off" placeholder="Write a message…" name="text" maxlength="3000"><button class="primary">Send</button></form>`
  paint('chat-'+id,$('#chat'))
@@ -1154,31 +1212,275 @@ async function chatAction(act,id){
  let ids=new FormData(f).getAll('people')
  if(!ids.length||ids.length>19||ids.length>1&&!d.name.trim())throw Error('Choose 1–19 people and name your group.')
  await createRoom(ids,ids.length>1?d.name.trim():'')})
- if(act==='call'){
+ if(act==='dock'&&current){current.mini=!current.mini;callBar(current.phase)}
+ if(act==='camera'&&current?.started&&current.video)await cameraSwitch(current,!current.camera)
+ if(act==='call'||act==='videoCall'){
  if(current)return notice('End the current call first.')
  const room=rooms[id]
  if(!room||room.members.length!==2)return notice('Choose a direct conversation.')
  const c=callSession(db.collection('calls').doc(),room.members.find(m=>m!==uid),id)
+ c.video=act==='videoCall';c.share=c.video
  await connectVoice(c)
  }
- if(act==='answer'&&current?.ref.id===id&&current.phase==='Incoming call')await connectVoice(current)
+ if((act==='answer'||act==='answerAudio')&&current?.ref.id===id&&current.phase==='Incoming call'){
+ current.share=current.video&&act==='answer'
+ await connectVoice(current)
+ }
  if(act==='end')hangup()
  if(act==='mute'&&current?.stream){const t=current.stream.getAudioTracks()[0];t.enabled=!t.enabled;callBar(current.phase)}
- if(act==='speaker'&&current){await $('audio').play();current.blocked=false;callBar(current.phase)}
- if(act==='deafen'&&current){$('audio').muted=!$('audio').muted;callBar(current.phase)}
+ if(act==='audioSettings')await voiceSettings(current)
+ if(act==='restartMic'&&current)await changeMic(current,$('#voiceInput').value)
+ if(act==='testVoice'&&current)await testSpeaker(current)
+ if(act==='speaker'&&current){
+ const c=current
+ try{await audioEngine().resume()}catch{}
+ if(c!==current)return
+ c.deaf=false
+ setPlayback(c,c.route==='graph'?'element':'graph')
+ callBar(c.phase)
+ }
+ if(act==='deafen'&&current){
+ const c=current;c.deaf=!c.deaf
+ if(c.remote)setPlayback(c,c.route)
+ else $('audio').muted=c.deaf
+ callBar(c.phase)
+ }
 }
+function attachMeter(c,key,stream){
+ c[key]?.node.disconnect()
+ c[key]?.meter.disconnect()
+ c[key]=null
+ try{
+ const ac=audioEngine(),node=ac.createMediaStreamSource(stream),meter=ac.createAnalyser()
+ meter.fftSize=1024
+ node.connect(meter)
+ c[key]={node,meter,data:new Float32Array(meter.fftSize)}
+ }catch{}
+}
+function level(entry){
+ if(!entry)return 0
+ entry.meter.getFloatTimeDomainData(entry.data)
+ let peak=0
+ for(const v of entry.data)peak=Math.max(peak,Math.abs(v))
+ return Math.min(100,Math.round(Math.sqrt(peak)*145))
+}
+function setPlayback(c,route){
+ if(current!==c||!c.remote)return
+ const el=$('audio'),ac=context
+ const useGraph=route==='graph'&&c.receiver&&ac?.state==='running'
+ c.route=useGraph?'graph':'element'
+ c.blocked=false
+ const version=c.playVersion=(c.playVersion||0)+1
+ if(c.output){try{c.receiver?.meter.disconnect(c.output)}catch{};c.output.disconnect()}
+ c.output=null
+ el.muted=!!useGraph||!!c.deaf
+ el.volume=c.volume??1
+ if(useGraph){
+ c.output=ac.createGain()
+ c.output.gain.value=c.deaf?0:(c.volume??1)
+ c.receiver.meter.connect(c.output)
+ c.output.connect(ac.destination)
+ }
+ if(el.srcObject!==c.remote)el.srcObject=c.remote
+ el.play().catch(()=>{
+ if(c!==current||version!==c.playVersion||useGraph||c.deaf)return
+ if(c.receiver&&context?.state==='running')setPlayback(c,'graph')
+ else{c.blocked=true;callBar(c.phase)}
+ })
+}
+function receiveVoice(c,track){
+ if(c!==current||track.kind!=='audio')return
+ track.enabled=true
+ c.remote=new MediaStream([track])
+ c.output?.disconnect()
+ attachMeter(c,'receiver',c.remote)
+ setPlayback(c,c.route||'graph')
+ track.onunmute=()=>{if(current===c&&c.remote.getAudioTracks()[0]===track)setPlayback(c,c.route)}
+}
+function localVoice(c,stream){
+ c.stream=stream
+ attachMeter(c,'mic',stream)
+ const track=stream.getAudioTracks()[0]
+ track.onended=()=>{if(c===current&&stream===c.stream)notice('Microphone disconnected. Open Audio to choose another input.')}
+}
+async function changeMic(c,id){
+ if(c!==current||c.switching)return
+ c.switching=true
+ let stream
+ try{
+ stream=await navigator.mediaDevices.getUserMedia({audio:{deviceId:id?{exact:id}:undefined,echoCancellation:true,noiseSuppression:true,autoGainControl:true}})
+ if(c!==current)return
+ const old=c.stream,track=stream.getAudioTracks()[0]
+ track.enabled=old.getAudioTracks()[0].enabled
+ await c.sender.replaceTrack(track)
+ if(c!==current)return
+ track.enabled=old.getAudioTracks()[0].enabled
+ localVoice(c,stream)
+ old.getTracks().forEach(t=>t.stop())
+ stream=null
+ notice('Microphone updated')
+ }finally{stream?.getTracks().forEach(t=>t.stop());c.switching=false}
+}
+async function voiceSettings(c){
+ if(!c||!c.started)return
+ const devices=await navigator.mediaDevices.enumerateDevices()
+ if(current!==c)return
+ const mic=c.stream.getAudioTracks()[0].getSettings().deviceId
+ const listDevices=(kind,selected)=>'<option value="">System default</option>'+devices.filter(d=>d.kind===kind&&d.deviceId).map((d,i)=>`<option value="${esc(d.deviceId)}" ${d.deviceId===selected?'selected':''}>${esc(d.label||'Device '+(i+1))}</option>`).join('')
+ const el=$('audio')
+ c.settings=true
+ popup('Call audio',`${meters("panel")}<div id="callCheck" class="sub" role="status"></div>
+ <label>Microphone<select id="voiceInput">${listDevices('audioinput',mic)}</select></label>
+ <div class="row flow">${btn('Restart microphone','restartMic')}${btn('Test speakers','testVoice')}</div>
+ ${el.setSinkId?'<label>Speaker or headset<select id="voiceOutput">'+listDevices('audiooutput',c.route==='element'?el.sinkId:'')+'</select></label>':''}
+ <label>Call volume<input id="callVolume" type="range" min="0" max="100" value="${Math.round((c.volume??1)*100)}"></label>
+ <p id="routeLabel"></p>
+ ${btn('Switch playback method','speaker')}
+ <small>Speak and check Mic. If Incoming moves but you hear nothing, check your output device and switch playback. The speaker test plays a short tone.</small>
+ ${btn('Done','close','primary')}`)
+ modal.addEventListener('close',()=>{c.settings=false},{once:true})
+ $('#voiceInput').onchange=e=>changeMic(c,e.target.value).catch(err=>notice(err.message))
+ if($('#voiceOutput'))$('#voiceOutput').onchange=async e=>{
+ try{await el.setSinkId(e.target.value);if(c===current){c.deaf=false;setPlayback(c,'element');callBar(c.phase)}}catch(err){notice(err.message)}
+ }
+ $('#callVolume').oninput=e=>{
+ c.volume=+e.target.value/100
+ el.volume=c.volume
+ if(c.output&&!c.deaf)c.output.gain.value=c.volume
+ }
+ meterTick(c)
+}
+async function testSpeaker(c){
+ const ac=audioEngine();await ac.resume()
+ if(current!==c)return
+ const tone=ac.createOscillator(),gain=ac.createGain()
+ tone.frequency.value=620
+ gain.gain.setValueAtTime(.12,ac.currentTime)
+ gain.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.55)
+ tone.connect(gain)
+ if(c.route==='element'&&$('audio').sinkId){
+ const out=new Audio(),dest=ac.createMediaStreamDestination()
+ gain.connect(dest);out.srcObject=dest.stream
+ await out.setSinkId($('audio').sinkId);await out.play()
+ tone.onended=()=>{out.pause();out.srcObject=null}
+ }else gain.connect(ac.destination)
+ tone.start();tone.stop(ac.currentTime+.55)
+}
+async function packetCheck(c){
+ if(current!==c||!c.pc.getStats||c.polling)return
+ c.polling=true
+ try{
+ const stats=await c.pc.getStats()
+ if(current!==c)return
+ stats.forEach(r=>{
+ if((r.kind||r.mediaType)!=='audio')return
+ if(r.type==='inbound-rtp'){c.received=r.packetsReceived;c.inLevel=r.audioLevel}
+ if(r.type==='outbound-rtp')c.sentPackets=r.packetsSent
+ if(r.type==='media-source')c.micLevel=r.audioLevel
+ })
+ if(!c.remote){
+ const track=c.pc.getReceivers?.().find(x=>x.track?.kind==='audio')?.track
+ if(track)receiveVoice(c,track)
+ }
+ if(c.route==='graph'&&context?.state!=='running')setPlayback(c,'element')
+ if(c.route==='element'&&$('audio').paused&&!c.blocked&&!c.deaf)setPlayback(c,'element')
+ }catch{}finally{c.polling=false}
+}
+function meterTick(c){
+ if(current!==c)return
+ const t=c.stream.getAudioTracks()[0]
+ const mic=t.enabled&&!t.muted&&t.readyState!=='ended'?Math.max(level(c.mic),Math.min(100,(c.micLevel||0)*350)):0
+ const incoming=Math.max(level(c.receiver),Math.min(100,(c.inLevel||0)*350))
+ for(const [id,value] of [['micBar',mic],['inBar',incoming]]){
+ const panel=$('#panel'+id);if(panel)panel.value=value
+ const el=$('#'+id)
+ if(el)el.value=value
+ }
+ const label=$('#voiceState')
+ if(label)label.textContent=!t.enabled?'Muted':t.readyState==='ended'||t.muted?'Mic unavailable':c.deaf?'Deafened':c.blocked?'Playback blocked':!c.received&&Date.now()-c.started>5000?'Waiting for audio':''
+ if($('#panelvoiceState'))$('#panelvoiceState').textContent=label?.textContent||''
+ if($('#callCheck'))$('#callCheck').textContent='Packets sent '+(c.sentPackets??'…')+' · received '+(c.received??'…')
+ if($('#routeLabel'))$('#routeLabel').textContent='Playback · '+(c.route==='graph'?'Web Audio':'Browser player')
+}
+
 let current=null,stopIncoming=()=>{}
+function meters(prefix){return `<div class="voiceLevels"><label>Mic<progress id="${prefix}micBar" max="100" value="0"></progress></label><label>Incoming<progress id="${prefix}inBar" max="100" value="0"></progress></label><span id="${prefix}voiceState"></span></div>`}
+function cameraStatus(c){
+ if(c.signal?.readyState==='open')c.signal.send(c.camera?'on':'off')
+}
+function setupCameraStatus(c){
+ const signal=c.signal=c.pc.createDataChannel('camera-state',{negotiated:true,id:4})
+ signal.onopen=()=>cameraStatus(c)
+ signal.onmessage=e=>{if(current!==c)return;c.peerPaused=e.data==='off';showFeed(c)}
+}
+function showFeed(c){
+ if(!c.video||c!==current)return
+ const remote=$('#remoteFeed'),self=$('#selfFeed')
+ if(!remote||!self)return
+ for(const [el,stream] of [[remote,c.remoteVideo],[self,c.camera]]){
+ const t=stream?.getVideoTracks()[0]
+ const visible=!!t&&t.readyState!=='ended'&&!t.muted&&!(el===remote&&c.peerPaused)
+ el.hidden=!visible
+ el.muted=true
+ if(el.srcObject!==(stream||null))el.srcObject=stream||null
+ if(visible)el.play().catch(()=>{if(el.isConnected)notice('Tap the video to start playback.')})
+ el.onclick=()=>el.play().catch(()=>{})
+ }
+}
+function receiveVideo(c,t){
+ if(!c.video||c!==current)return
+ c.remoteVideo=new MediaStream([t])
+ t.onmute=t.onunmute=t.onended=()=>showFeed(c)
+ showFeed(c)
+}
+async function cameraSwitch(c,enable){
+ if(current!==c||!c.video||c.changing)return
+ c.changing=true
+ let fresh
+ try{
+ if(enable){
+ fresh=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'user'},width:{ideal:1280},height:{ideal:720},frameRate:{ideal:24,max:30}}})
+ if(c!==current)return
+ }
+ const track=fresh?.getVideoTracks()[0]||null
+ if(c.videoSender)await c.videoSender.replaceTrack(track)
+ if(c!==current)return
+ c.camera?.getTracks().forEach(t=>t.stop())
+ c.camera=fresh;fresh=null
+ if(track)track.onended=()=>{if(current===c&&c.camera?.getVideoTracks()[0]===track){c.camera=null;cameraStatus(c);callBar(c.phase);notice('Camera disconnected.')}}
+ }catch(err){
+ if(current===c)notice(enable?'Camera unavailable. Check camera permissions or close other apps. You can still use audio.':'Camera stopped.')
+ if(!enable){c.camera?.getTracks().forEach(t=>t.stop());c.camera=null}
+ }finally{
+ fresh?.getTracks().forEach(t=>t.stop())
+ c.changing=false
+ if(current===c){cameraStatus(c);callBar(c.phase)}
+ }
+}
 function callBar(phase){
  const c=current;if(!c)return
  c.phase=phase
- const incoming=phase==='Incoming call',live=!!c.started
- const name=profiles[c.peer]?.name||'Member'
- $('#phone').innerHTML=`${pic(profiles[c.peer],'mini')}<div class="grow"><strong>${esc(name)}</strong><div class="sub">${esc(phase)} <span id="elapsed"></span></div></div>
- ${incoming?btn('Answer','answer','accept',c.ref.id):''}
- ${live?btn(c.stream.getAudioTracks()[0].enabled?'Mute':'Unmute','mute')+btn($('audio').muted?'Unmute audio':'Deafen','deafen'):''}
+ const incoming=phase==='Incoming call',live=!!c.started,mini=c.mini&&!incoming
+ const name=esc(profiles[c.peer]?.name||'Member'),box=$('#phone')
+ const tool=(symbol,text,key,cls='')=>btn(icon(symbol)+'<span>'+text+'</span>',key,cls,'',text)
+ const id=c.ref.id
+ const muted=live&&!c.stream.getAudioTracks()[0].enabled
+ box.className=(mini?'docked':'expanded')+(c.video?' hasVideo':'')
+ box.innerHTML=`<div class="callTop">
+ ${pic(profiles[c.peer],'mini')}<div class="grow"><strong>${name}</strong><div class="callPhase"><i></i>${esc(phase)} <span id="elapsed"></span></div></div>
+ <span class="callType">${c.video?'Video':'Voice'}</span>
+ ${incoming?'':btn(icon(mini?'expand':'shrink'),'dock','flat','',mini?'Expand call':'Minimize call')}</div>
+ <div class="callStage">
+ <div class="callPortrait">${pic(profiles[c.peer],'large')}<h2>${name}</h2><small>${incoming?'Incoming '+(c.video?'video':'voice')+' call':live&&c.video?'Camera off':esc(phase)}</small></div>
+ ${c.video?'<video id="remoteFeed" autoplay muted playsinline hidden></video><video id="selfFeed" aria-label="Your camera" autoplay muted playsinline hidden></video>':''}
+ </div>
+ ${live?meters(''):''}
+ <div class="callActions">
+ ${incoming?btn(icon(c.video?'camera':'phone')+(c.video?'Answer video':'Answer'),'answer','accept',id)+(c.video?btn('Audio only','answerAudio','',id):''):''}
+ ${live?tool('mic',muted?'Unmute':'Mute','mute',muted?'disabledMedia':'')+ (c.video?tool('camera',c.camera?'Stop video':'Start video','camera',c.camera?'':'disabledMedia'):'')+tool('speaker',c.deaf?'Undeafen':'Deafen','deafen',c.deaf?'disabledMedia':'')+tool('tune','Audio','audioSettings'):''}
  ${c.blocked?btn('Play audio','speaker','accept'):''}
- ${btn(incoming?'Decline':'End','end','primary')}`
- updateClock()
+ ${tool('hang',incoming?'Decline':'End','end','endCall')}</div>`
+ showFeed(c);updateClock()
 }
 function updateClock(){
  if(!current?.started||!$('#elapsed'))return
@@ -1189,6 +1491,10 @@ function clearCall(c=current,reason=''){
  if(!c||current!==c)return
  current=null;stopRing()
  clearTimeout(c.timer);clearTimeout(c.lost);clearInterval(c.clock);c.stop?.()
+ clearInterval(c.meters);clearInterval(c.stats)
+ if(c.settings&&modal.open)modal.close()
+ for(const node of [c.mic?.node,c.mic?.meter,c.receiver?.node,c.receiver?.meter,c.output])node?.disconnect()
+ c.camera?.getTracks().forEach(t=>t.stop());c.remoteVideo?.getTracks().forEach(t=>t.stop())
  c.pc?.close();c.stream?.getTracks().forEach(t=>t.stop())
  const a=$('audio');a.srcObject=null;a.muted=false;$('#phone').innerHTML=''
  if(c.sent)sound('end').catch(()=>{})
@@ -1205,7 +1511,7 @@ function expire(c,ms,message){
  c.timer=setTimeout(()=>{if(c===current&&!c.started)hangup(message)},ms)
 }
 function callSession(ref,peer,room,offer=''){
- const c=current={ref,peer,room,offer,sent:!!offer}
+ const c=current={ref,peer,room,offer,sent:!!offer,video:/^m=video [1-9]/m.test(offer)}
  expire(c,60000,'Call timed out.')
  return c
 }
@@ -1257,33 +1563,45 @@ function gather(pc){
  })
 }
 async function connectVoice(c){
+ try{audioEngine()}catch{}
  stopRing();callBar('Requesting microphone')
  try{
  if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia)throw Error('Open the site over HTTPS to allow microphone access.')
  if(!window.RTCPeerConnection)throw Error('This browser does not support WebRTC.')
  const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})
  if(current!==c){stream.getTracks().forEach(t=>t.stop());return}
- c.stream=stream;callBar('Finding a connection')
+ localVoice(c,stream);callBar('Finding a connection')
  const servers=await voiceServers()
  if(current!==c)return
  const pc=c.pc=new RTCPeerConnection({iceServers:servers})
- stream.getAudioTracks().forEach(t=>pc.addTrack(t,stream))
- pc.ontrack=e=>{
+ pc.ontrack=e=>e.track.kind==='video'?receiveVideo(c,e.track):receiveVoice(c,e.track)
+ if(c.offer)await pc.setRemoteDescription({type:'offer',sdp:c.offer})
  if(current!==c)return
- const a=$('audio');a.srcObject=e.streams[0]||new MediaStream([e.track])
- a.play().catch(()=>{if(current===c){c.blocked=true;callBar(c.phase)}})
+ c.sender=pc.addTrack(stream.getAudioTracks()[0],stream)
+ const transceiver=pc.getTransceivers?.().find(t=>t.sender===c.sender)
+ if(transceiver)transceiver.direction='sendrecv'
+ if(c.video){
+ setupCameraStatus(c)
+ const videoLine=pc.getTransceivers().find(t=>t.receiver.track.kind==='video')||pc.addTransceiver('video',{direction:'sendrecv'})
+ videoLine.direction='sendrecv'
+ c.videoSender=videoLine.sender
+ if(c.share){
+ callBar('Requesting camera')
+ await cameraSwitch(c,true)
+ if(current!==c)return
+ }
+ callBar('Connecting')
  }
  pc.onconnectionstatechange=()=>{
  if(current!==c)return
  if(pc.connectionState==='connected'){
  clearTimeout(c.timer);clearTimeout(c.lost);stopRing()
- if(!c.started){c.started=Date.now();c.clock=setInterval(updateClock,1000)}
+ if(!c.started){c.started=Date.now();c.clock=setInterval(updateClock,1000);c.meters=setInterval(()=>meterTick(c),100);c.stats=setInterval(()=>packetCheck(c),1000);packetCheck(c)}
  callBar('Connected')
  }else if(pc.connectionState==='disconnected'){
  callBar('Reconnecting');clearTimeout(c.lost);c.lost=setTimeout(()=>{if(current===c)hangup('Connection lost.')},12000)
  }else if(['failed','closed'].includes(pc.connectionState))hangup('Call failed. A TURN relay may be needed on this network.')
  }
- if(c.offer)await pc.setRemoteDescription({type:'offer',sdp:c.offer})
  await pc.setLocalDescription(c.offer?await pc.createAnswer():await pc.createOffer())
  await gather(pc)
  if(c!==current)return
