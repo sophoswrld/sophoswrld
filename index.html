@@ -1,15 +1,16 @@
 <!doctype html>
-<html lang="en" style="--hue: 0deg; --red: #ff4052; --vh: 945px; --vtop: 0px;"><head><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content"><title>Sophos Studios</title>
+<html lang="en"><head><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content"><title>Sophos Studios</title>
 <!-- FIREBASE CONFIG • Paste your public web app settings below or use the setup screen. -->
-<script id="firebase-settings">window.discordClientId = "981457971211014154";
+<script id="firebase-settings">
+window.discordClientId = "981457971211014154"; // Public application ID only
 window.firebaseConfig = {
-  "apiKey": "AIzaSyDTH-Trc0GgvQQYlN2RDUDzNGugmMclb2I",
-  "authDomain": "sophosdscbot.firebaseapp.com",
-  "projectId": "sophosdscbot",
-  "storageBucket": "sophosdscbot.firebasestorage.app",
-  "messagingSenderId": "150560066754",
-  "appId": "1:150560066754:web:38638f2029e38fa991ff5b",
-  "measurementId": "G-5G9JBZF4CH"
+  apiKey: "AIzaSyDTH-Trc0GgvQQYlN2RDUDzNGugmMclb2I",
+  authDomain: "sophosdscbot.firebaseapp.com",
+  projectId: "sophosdscbot",
+  storageBucket: "sophosdscbot.firebasestorage.app",
+  messagingSenderId: "150560066754",
+  appId: "1:150560066754:web:38638f2029e38fa991ff5b",
+  measurementId: "G-5G9JBZF4CH"
 };
 </script>
 <script>
@@ -399,58 +400,262 @@ dialog .menuItem svg{color:var(--red)}
 #chat #messages{margin-bottom:4px}
 .applyLink{margin-top:16px;display:inline-flex}
 @media(max-width:600px){dialog input,dialog textarea,dialog select{font-size:16px}.memberInfo h3{font-size:16px}dialog .stack{gap:11px}}
+</style><style>/* Studio workspace */
+:root{--rail:232px;--bg:#0c0d12;--panel:#15161d;--line:#ffffff16;--muted:#b0b2c1}
+body{padding-left:var(--rail);font:15px/1.52 "Segoe UI",system-ui,sans-serif;letter-spacing:-.12px}
+.wrap{width:min(1180px,92%)}
+body>header{position:fixed;inset:0 auto 0 0;width:var(--rail);background:#101117f7;border:0;border-right:1px solid var(--line);box-shadow:none;backdrop-filter:blur(26px);z-index:5}
+header .bar.wrap{height:100%;display:flex;align-items:stretch;flex-flow:column;padding:28px 14px 18px;width:100%;gap:15px;overflow:auto}
+header .brand{font-size:22px;padding:0 9px 16px;gap:10px}
+header .brand img{width:38px}
+header nav{display:flex;flex-direction:column;align-items:stretch;order:0;gap:4px;padding:0;border:0;box-shadow:none;background:none;flex:1 0 auto;width:100%;justify-content:start}
+header nav a,header nav button.flat{display:flex;justify-content:flex-start;flex-direction:row;gap:13px;padding:0 14px;height:44px;font-size:14px;border-radius:11px;color:#bdbecc;box-shadow:none}
+header nav a.active:after{display:none}
+header nav a.active{box-shadow:none;background:color-mix(in srgb,var(--red) 14%,transparent)}
+header nav svg{width:19px;height:19px}
+header .railEnd{display:grid;border-top:1px solid var(--line);margin-top:auto;padding-top:14px}
+.navGroup,.listLabel,.popupTop small{font:700 10.5px/1.4 "Segoe UI",sans-serif;letter-spacing:1.45px;text-transform:uppercase;color:#989aab}
+.navGroup{padding:17px 14px 7px}
+header #user{display:flex;align-items:center;justify-content:center;gap:6px}
+header #user .identity{width:100%;height:62px;justify-content:flex-start;background:#1a1b24;border:1px solid var(--line);gap:11px}
+.identity .who{flex:1;overflow:hidden;text-align:left}
+.identity .who b{max-width:110px}
+header nav .moreMobile{display:none}
+#topBar{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);height:75px}
+#topBar:empty{display:none}
+.crumb,.balanceChip,.roomLink,.groupIntro,.popupTop,.prefName,footer,footer section{display:flex;gap:10px;align-items:center}
+.crumb{color:var(--muted);font-size:14px}
+.crumb b{color:white}
+.crumb svg{height:13px}
+.balanceChip{font-size:14px;font-weight:700;padding:9px 14px;border:1px solid var(--line);border-radius:24px;background:#191a21;white-space:nowrap}
+.balanceChip svg,.groupIcon,.groupIntro svg,.prefSide [aria-current] svg{color:var(--red)}
+main.wrap{min-height:calc(100dvh - 185px);padding:28px 0 48px}
+.hero{padding:40px;border-radius:22px}
+.hero h1{font-size:clamp(32px,4vw,50px);max-width:640px}
+.panel,.card,.chip,button,input,select,textarea{border-radius:13px}
+.panel,.card{border-radius:19px}
+.primary{font-weight:700;background:var(--red);color:var(--button-ink,#fff)}
+body:not(.aurora) .primary{color:var(--button-ink,#181018)}
+body>footer{justify-content:space-between;flex-wrap:wrap;padding:24px 0 34px;gap:16px}
+footer section{gap:18px;flex-wrap:wrap}
+footer strong{color:white}
+footer a:hover,.reading a:hover,.roomLink.here{color:var(--red)}
+.reading{max-width:760px;margin:auto}
+.reading section{padding:24px 0;border-bottom:1px solid var(--line)}
+.reading section p{margin-top:8px;font-size:16px;line-height:1.8;color:#c3c5d0}
+.reading a{display:inline-flex;margin-top:20px}
+.skip{position:fixed;top:-120px;left:12px;z-index:30;padding:12px;background:#121318}
+.skip:focus{top:8px}
+:is(a,input,button,select,textarea,summary):focus-visible{outline:3px solid #fcbdca;outline-offset:3px}
+button:disabled{opacity:.6;cursor:default}
+.chat{grid-template-columns:minmax(230px,27%) minmax(0,1fr);gap:14px}
+.chat .panel{padding:18px}
+#rooms{gap:5px;max-height:60vh;overflow:auto}
+#rooms .roomLink{border-radius:13px;padding:11px 9px;min-height:55px}
+.roomLink:hover,.prefSide button:hover{background:#ffffff08}
+.roomLink.here,.prefSide [aria-current]{background:color-mix(in srgb,var(--red) 13%,transparent);color:white}
+.roomLink span{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.roomLink small,.prefName small{display:block;font-weight:400}
+.listLabel{margin:13px 0 2px 6px}
+.groupIcon{font-style:normal;border-radius:12px;background:color-mix(in srgb,var(--red) 13%,#191a23);display:inline-grid;place-items:center;flex:none;width:37px;height:37px}
+.groupIntro{padding:16px;background:#ffffff06;border-radius:14px}
+.groupIntro svg{width:26px;height:26px}
+#chat .chatHead{border-bottom:1px solid #ffffff16;padding-bottom:12px}
+#chat .chatHead button{min-height:40px;padding:9px}
+#chat .chatHead .row{gap:6px}
+#chatTitle{font-size:18px;white-space:normal;overflow-wrap:anywhere;min-width:0;text-align:left}
+#chat button#chatTitle{justify-content:flex-start;background:transparent;border:0;max-width:60%;padding-left:0}
+#chat.groupRoom .bubble:not(.mine){border-left:3px solid color-mix(in srgb,var(--red) 75%,white);border-radius:4px 15px 15px 15px}
+#chat.groupRoom .bubble .row small{font-weight:650}
+#chat .participants{display:block;padding:8px 0}
+#chat #composer{background:#0e0f16ee;border:1px solid #ffffff17;padding:6px;border-radius:16px}
+#composer .grow{border:none;background:none}
+.pickPeople{display:grid;overflow:auto;max-height:32dvh;gap:6px}
+.pickPeople .row{padding:9px;background:#ffffff05;cursor:pointer;border-radius:12px}
+.pickPeople .row:has(:checked){background:color-mix(in srgb,var(--red) 14%,#181922)}
+.choice,.modTools,.moreLinks{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.choice label{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px}
+input{accent-color:var(--red)}
+.danger{background:#ff485412;border-color:#ff485432;color:#ff939c}
+dialog:not(.account-card){padding:0;max-width:calc(100vw - 20px);width:490px;max-height:90dvh;border:1px solid #ffffff21;border-radius:22px;background:#16171f;box-shadow:0 30px 100px #000a;overflow:auto}
+dialog::backdrop{background:#05060ac2;backdrop-filter:blur(9px)}
+.popupTop{justify-content:space-between;position:sticky;top:0;z-index:2;padding:21px 25px 16px;background:linear-gradient(120deg,color-mix(in srgb,var(--red) 7%,#171820),#171820 70%);border-bottom:1px solid var(--line)}
+.popupTop small{color:color-mix(in srgb,var(--red) 62%,white)}
+.popupTop h2{font-size:22px;outline:none;line-height:1.25;margin-top:3px}
+.popupTop button{width:40px;height:40px;flex:none}
+.popupPane{min-width:0}
+.popupPane form.stack{margin:0;padding:22px 25px 26px;gap:17px}
+.popupPane form label{color:#e7e8ef;font-weight:550;font-size:14px;gap:8px}
+.popupPane form :is(select,input,textarea){font-weight:400}
+.popupPane form select{min-height:46px}
+.popupPane form input[type=range]{padding:0;height:20px;cursor:pointer}
+.popupPane form label:has(output){grid-template-columns:1fr auto;align-items:center}
+.popupPane label output{font-size:12px;color:#fff;background:#ffffff10;padding:3px 10px;border-radius:10px}
+.popupPane label input[type=range]{grid-column:1/-1}
+.popupPane form button{min-height:43px}
+.popupPane form input[type=file]{padding:7px;font-size:12px}
+.popupPane form input::file-selector-button{padding:8px 10px;border:0;border-radius:7px;background:#292b37;color:white;margin-right:12px}
+dialog.preferencesPanel[open]{display:grid;grid-template-columns:203px minmax(0,1fr);width:818px;height:min(745px,91dvh);overflow:hidden}
+.preferencesPanel .popupPane{overflow:auto;overscroll-behavior:contain}
+.prefSide{display:flex;flex-direction:column;background:#101118;border-right:1px solid var(--line);padding:18px 12px;gap:5px}
+.prefSide button{display:flex;align-items:center;gap:10px;padding:12px 10px;min-height:44px;text-align:left;font-size:13px;border:0;color:#c4c5cf;background:none;justify-content:flex-start}
+.prefSide button[aria-current]{color:#fff;background:color-mix(in srgb,var(--red) 15%,transparent)}
+.prefName{padding:10px 6px 20px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.prefName b{display:block;overflow:hidden;text-overflow:ellipsis;max-width:110px;white-space:nowrap}
+.preferencesPanel form [data-act=settings]{display:none}
+.preferencesPanel form>button.primary:last-of-type{position:sticky;bottom:0;z-index:1;box-shadow:0 8px 15px #14151c}
+.reward{text-align:center;padding:20px;background:radial-gradient(ellipse at top,#ff477a30,transparent 80%);border-radius:14px}
+.reward strong{font-size:34px;display:block;color:#ffbf71}
+.parcel{position:relative;width:100px;height:110px;margin:12px auto}
+.parcel i,.parcel b{display:block;position:absolute;background:linear-gradient(90deg,#e32b4d,#ff677d 41%,#ffd795 41% 59%,#ff5067 59%,#cd1738);bottom:6px;inset-inline:5px;height:58px;border-radius:5px;box-shadow:0 5px 15px #48182d77}
+.parcel b{bottom:60px;height:19px;inset-inline:0;transform:translateY(-20px) rotate(-10deg)}
+.parcel b:before,.parcel b:after{content:"";position:absolute;bottom:17px;width:26px;height:15px;border:6px solid #ffd795;border-radius:50% 50% 0 50%;left:14px;transform:rotate(16deg)}
+.parcel b:after{left:auto;right:14px;transform:scaleX(-1) rotate(16deg)}
+.parcel span{position:absolute;color:#ffda87;font-size:30px;right:-24px;top:0;text-shadow:0 0 16px gold}
+@media(prefers-reduced-motion:no-preference){
+ dialog[open]{animation:arrive .17s ease-out}
+ .parcel{animation:give .7s ease-out}.parcel b{animation:unwrap 1.1s both}.parcel span,.reward strong{animation:glint .48s .75s both}
+ @keyframes give{0%{transform:scale(.3)}55%{transform:scale(1.15) rotate(8deg)}80%{transform:rotate(-6deg)}}
+ @keyframes unwrap{0%,65%{transform:none}84%{transform:translateY(-35px) rotate(-19deg)}}
+ @keyframes glint{from{opacity:0;transform:translateY(12px) scale(.7)}}
+}
+@media(max-width:1150px){#chat .actionLabel{display:none}.chat .panel{padding:13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){
+ body{padding:0 0 78px}
+ body>header{width:100%;height:68px;position:sticky;top:0;border-bottom:1px solid var(--line)}
+ header .bar.wrap{flex-direction:row;align-items:center;padding:0 4%;gap:12px;overflow:visible}
+ header .brand{padding:0;font-size:19px}
+ header .brand img{width:30px}
+ header #user .identity{height:44px;width:auto;padding:5px 10px}
+ header #user{margin-left:auto}
+ header nav{position:fixed;inset:auto 0 0 0;flex-direction:row;height:calc(66px + env(safe-area-inset-bottom));background:#12131b;justify-content:space-evenly;padding-bottom:env(safe-area-inset-bottom);border-radius:0;border-top:1px solid var(--line);gap:0}
+ body>header{backdrop-filter:none}
+ header nav .navGroup,header nav a:nth-of-type(n+5),header nav .railEnd,.crumb{display:none}
+ header nav a,header nav button.moreMobile{display:flex;flex:1;flex-direction:column;font-size:11px;gap:4px;padding:8px 2px;min-width:0;height:62px;justify-content:center}
+ #topBar{height:54px;justify-content:flex-end}
+ #topBar .row{gap:4px}
+ .balanceChip{font-size:13px;padding:7px 12px}
+ main.wrap{padding:12px 0 25px}
+ .chat{grid-template-columns:210px minmax(0,1fr)}
+}
+@media(max-width:850px){
+ .chat{display:block}
+ body:has(.openRoom) #topBar{display:none}
+ body:has(.openRoom){padding:0}
+ .openRoom #chat{padding:10px 10px max(10px,env(safe-area-inset-bottom))}
+ #chat button#chatTitle{max-width:none;padding:0}
+ #chatTitle{font-size:16px;line-height:1.25;max-height:44px;overflow:hidden}
+ #chatTitle span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #chat .chatHead button{min-width:37px;padding:8px}
+ #chat .participants{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #composer button{padding:9px}
+}
+@media(max-width:760px){
+ dialog.preferencesPanel[open]{grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr)}
+ .prefSide{position:relative;flex-direction:row;padding:8px;overflow:auto;gap:4px;border-right:0}
+ .prefName{display:none}
+ .prefSide button{flex:none;min-height:42px;white-space:nowrap}
+ .popupPane form.stack{padding:16px;gap:14px}
+ .popupTop{padding:14px 16px}
+ .popupTop h2{font-size:19px}
+ .grid{grid-template-columns:1fr}
+ .hero{padding:25px 19px 85px}
+ .hero h1{font-size:32px}
+ .hero p{font-size:15px}
+ header .who{display:none}
+ .modTools button{padding:8px;font-size:13px}
+ footer section{gap:12px}
+}
+
+.meetBar{padding:6px 0;gap:7px;flex-wrap:wrap}.meetBar strong{margin-right:auto;font-size:13px}.meetBar button{padding:8px 11px;min-height:36px}
+#groupPhone{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#121319;color:#fff;border-radius:22px;border:1px solid #ffffff22;box-shadow:0 0 0 100vmax #03040ab8,0 30px 100px #0008;z-index:500;padding:18px;width:min(900px,96vw);max-height:95dvh;overflow:auto}
+#groupPhone.pinned{inset:auto 12px 12px auto;transform:none;width:min(96vw,380px);box-shadow:0 12px 60px #0009}
+.pinned .meetTiles{display:none}#groupPhone .row{justify-content:center;flex-wrap:wrap;gap:7px}#groupPhone button{min-height:40px;padding:9px 13px}
+.meetTiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0}
+.meetTiles article{position:relative;display:grid;place-items:center;overflow:hidden;height:clamp(160px,29dvh,340px);background:radial-gradient(ellipse at top,#33202a,#08090f);border-radius:14px}
+.meetTiles article:only-child,.meetTiles .cast{grid-column:1/-1;height:42dvh}
+.meetTiles video{position:absolute;width:100%;height:100%;object-fit:contain;background:black;inset:0}
+.meetTiles article>div:last-child{position:absolute;inset:7px 7px auto;display:flex;gap:4px;align-items:center;justify-content:space-between;font-size:12px;pointer-events:none}
+.meetTiles article>div:last-child span,#groupPhone article button{background:#08090fde;padding:6px 9px;border-radius:9px;overflow-wrap:anywhere;min-height:0}
+#groupPhone article button{pointer-events:auto;font-size:12px}.sharing{color:#62edc0;display:block;text-align:center;margin:8px auto;font-size:13px}
+#phone .callActions{flex-wrap:wrap}#phone .callActions [data-act=present]{display:flex;min-width:44px}
+#phone #remoteFeed.presenting,#phone #selfFeed.presenting{object-fit:contain;transform:none}
+@media(max-width:600px){#groupPhone{padding:11px}.meetTiles article>div:last-child{flex-direction:column;align-items:start}.meetTiles article{height:24dvh}#groupPhone button{font-size:12px}.meetBar button{padding:6px 8px}}
 </style></head>
-<body><header><div class="wrap bar"><a class="brand" href="#discover"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDAgNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZmlsbD0iI2ZmMzk0YiIgZD0iTTEwIDNINDBMMzQgMTFIMTRMMTEgMTVIMzBMMzYgMjFMMjUgMzdIMEw2IDI5SDIxTDI1IDIzSDZMMCAxN1oiLz48L3N2Zz4K" width="34" alt=""><strong>Sophos <small>Studios</small></strong></a><nav aria-label="Main navigation" style="--links: 5;"></nav><div id="user"></div></div></header>
-<main class="wrap"></main><footer class="wrap"></footer>
-<details class="wrap panel" id="setup" open="" hidden="">
+<body><a href="#mainContent" class="skip">Skip to content</a><header><div class="wrap bar"><a class="brand" href="#discover"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDAgNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZmlsbD0iI2ZmMzk0YiIgZD0iTTEwIDNINDBMMzQgMTFIMTRMMTEgMTVIMzBMMzYgMjFMMjUgMzdIMEw2IDI5SDIxTDI1IDIzSDZMMCAxN1oiLz48L3N2Zz4K" width="34" alt=""><strong>Sophos <small>Studios</small></strong></a><nav aria-label="Main navigation"></nav><div id="user"></div></div></header>
+<div class="wrap" id="topBar"></div><main tabindex="-1" id="mainContent" class="wrap"></main><footer class="wrap"></footer>
+<details class="wrap panel" id="setup" hidden open>
 
 <summary>Free Firebase &amp; GitHub Pages setup</summary>
 <section class="stack">
 <div class="eyebrow">Spark edition · no billing required</div>
 <h2>1 · Publish the Firestore rules</h2>
 <p>Back up your existing rules. In your existing Firebase project open Firestore Database → Rules. Replace the rules for this dedicated site with the entire text below and publish. If the project hosts other apps, merge their rules too.</p>
-<label>Firestore rules<textarea readonly="" id="sparkRules" spellcheck="false" onclick="this.select()">rules_version = '2';
+<label>Firestore rules<textarea readonly id="sparkRules" spellcheck="false" onclick="this.select()">rules_version = &#x27;2&#x27;;
 service cloud.firestore {
  match /databases/{database}/documents {
-  function signed() { return request.auth != null; }
+  function signed() {
+   return request.auth!=null &amp;&amp; !exists(/databases/$(database)/documents/restrictions/$(request.auth.uid));
+  }
+  function posting(){
+   return signed() &amp;&amp; !exists(/databases/$(database)/documents/mutes/$(request.auth.uid));
+  }
+  function manageable(id){
+   let p=/databases/$(database)/documents/staff/$(id);
+   return admin() &amp;&amp; id!=request.auth.uid &amp;&amp; (!exists(p) || !(get(p).data.rank in [&#x27;Founder&#x27;,&#x27;Co-Founder&#x27;,&#x27;Admin&#x27;]) || (founder() &amp;&amp; get(p).data.rank==&#x27;Admin&#x27;));
+  }
+  match /restrictions/{id}{
+   allow get: if request.auth!=null &amp;&amp; (request.auth.uid==id || admin());
+   allow list: if admin();
+   allow create,update: if manageable(id) &amp;&amp; request.resource.data.keys().hasOnly([&#x27;state&#x27;,&#x27;at&#x27;,&#x27;by&#x27;])
+    &amp;&amp; self(request.resource.data.by) &amp;&amp; request.resource.data.at==request.time
+    &amp;&amp; (resource==null || resource.data.state!=&#x27;removed&#x27;)
+    &amp;&amp; (request.resource.data.state==&#x27;suspended&#x27; || (founder() &amp;&amp; request.resource.data.state==&#x27;removed&#x27;));
+   allow delete: if manageable(id) &amp;&amp; resource.data.state==&#x27;suspended&#x27;;
+  }
+  match /wallets/{id}/opened/{tx}{
+   allow read: if self(id);
+   allow create: if self(id) &amp;&amp; request.resource.data.keys().hasOnly([&#x27;at&#x27;]) &amp;&amp; request.resource.data.at==request.time;
+  }
   function self(id) { return signed() &amp;&amp; request.auth.uid == id; }
   function moderator() {
    return signed() &amp;&amp; exists(/databases/$(database)/documents/staff/$(request.auth.uid))
-    &amp;&amp; get(/databases/$(database)/documents/staff/$(request.auth.uid)).data.rank in ['Admin','Moderator','Founder','Co-Founder'];
+    &amp;&amp; get(/databases/$(database)/documents/staff/$(request.auth.uid)).data.rank in [&#x27;Admin&#x27;,&#x27;Moderator&#x27;,&#x27;Founder&#x27;,&#x27;Co-Founder&#x27;];
   }
   function bounded(s,n) { return s is string &amp;&amp; s.size() &lt;= n; }
-  function link(s) { return bounded(s,300) &amp;&amp; (s == '' || s.matches('https://.+')); }
+  function link(s) { return bounded(s,300) &amp;&amp; (s == &#x27;&#x27; || s.matches(&#x27;https://.+&#x27;)); }
   function validProfile(p) {
-   return p.keys().hasOnly(['name','role','skills','currency','bio','projects','github','website','social','photo','available','banner','shape'])
-    &amp;&amp; p.get('shape','Circle') in ['Circle','Heart','Diamond']
+   return p.keys().hasOnly([&#x27;name&#x27;,&#x27;role&#x27;,&#x27;skills&#x27;,&#x27;currency&#x27;,&#x27;bio&#x27;,&#x27;projects&#x27;,&#x27;github&#x27;,&#x27;website&#x27;,&#x27;social&#x27;,&#x27;photo&#x27;,&#x27;available&#x27;,&#x27;banner&#x27;,&#x27;shape&#x27;])
+    &amp;&amp; p.get(&#x27;shape&#x27;,&#x27;Circle&#x27;) in [&#x27;Circle&#x27;,&#x27;Heart&#x27;,&#x27;Diamond&#x27;]
     &amp;&amp; bounded(p.name,35) &amp;&amp; p.name.size()&gt;0 &amp;&amp; bounded(p.role,45) &amp;&amp; p.role.size()&gt;0
     &amp;&amp; bounded(p.skills,160) &amp;&amp; bounded(p.currency,80) &amp;&amp; bounded(p.bio,900)
     &amp;&amp; bounded(p.projects,2500) &amp;&amp; link(p.github) &amp;&amp; link(p.website) &amp;&amp; link(p.social)
-    &amp;&amp; bounded(p.photo,380000) &amp;&amp; (p.photo=='' || p.photo.matches('data:image/(jpeg|gif);base64,[A-Za-z0-9+/=]+'))
-    &amp;&amp; (!('banner' in p) || (bounded(p.banner,610000) &amp;&amp; p.banner.matches('data:image/(gif|jpeg);base64,[A-Za-z0-9+/=]+')))
+    &amp;&amp; bounded(p.photo,380000) &amp;&amp; (p.photo==&#x27;&#x27; || p.photo.matches(&#x27;data:image/(jpeg|gif);base64,[A-Za-z0-9+/=]+&#x27;))
+    &amp;&amp; (!(&#x27;banner&#x27; in p) || (bounded(p.banner,610000) &amp;&amp; p.banner.matches(&#x27;data:image/(gif|jpeg);base64,[A-Za-z0-9+/=]+&#x27;)))
     &amp;&amp; p.available is bool;
   }
   match /profiles/{id} {
    allow read: if true;
-   allow create, update: if self(id) &amp;&amp; validProfile(request.resource.data);
+   allow create, update: if self(id) &amp;&amp; posting() &amp;&amp; validProfile(request.resource.data);
+   allow delete: if founder() &amp;&amp; manageable(id) &amp;&amp; getAfter(/databases/$(database)/documents/restrictions/$(id)).data.state==&#x27;removed&#x27;;
   }
   // Only a trusted project operator can create, update or remove staff.
   match /staff/{id} { allow read: if true; }
   function founder() {
-   return signed() &amp;&amp; exists(/databases/$(database)/documents/staff/$(request.auth.uid)) &amp;&amp; get(/databases/$(database)/documents/staff/$(request.auth.uid)).data.rank in ['Founder','Co-Founder'];
+   return signed() &amp;&amp; exists(/databases/$(database)/documents/staff/$(request.auth.uid)) &amp;&amp; get(/databases/$(database)/documents/staff/$(request.auth.uid)).data.rank in [&#x27;Founder&#x27;,&#x27;Co-Founder&#x27;];
   }
   match /preferences/{id} {
    allow read: if self(id);
-   allow create,update: if self(id) &amp;&amp; request.resource.data.keys().hasOnly(['settings','bookmarks','draft'])
+   allow create,update: if self(id) &amp;&amp; request.resource.data.keys().hasOnly([&#x27;settings&#x27;,&#x27;bookmarks&#x27;,&#x27;draft&#x27;])
     &amp;&amp; bounded(request.resource.data.settings,400000) &amp;&amp; bounded(request.resource.data.bookmarks,150000)
     &amp;&amp; bounded(request.resource.data.draft,50000);
   }
   function admin() {
    return signed() &amp;&amp; exists(/databases/$(database)/documents/staff/$(request.auth.uid))
-    &amp;&amp; get(/databases/$(database)/documents/staff/$(request.auth.uid)).data.rank in ['Founder','Co-Founder','Admin'];
+    &amp;&amp; get(/databases/$(database)/documents/staff/$(request.auth.uid)).data.rank in [&#x27;Founder&#x27;,&#x27;Co-Founder&#x27;,&#x27;Admin&#x27;];
   }
   function positive(n){return n is int &amp;&amp; n&gt;0 &amp;&amp; n&lt;=1000000;}
-  function uuid(x){return x is string &amp;&amp; x.matches('[0-9a-f-]{36}');}
+  function uuid(x){return x is string &amp;&amp; x.matches(&#x27;[0-9a-f-]{36}&#x27;);}
   function receipt(u,k){return /databases/$(database)/documents/wallets/$(u)/owned/$(k);}
   function product(k){return get(/databases/$(database)/documents/products/$(k)).data;}
   function wallet(u){return /databases/$(database)/documents/wallets/$(u);}
@@ -463,14 +668,14 @@ service cloud.firestore {
   function sale(x,k){
    let p=product(x.product);
    let r=receipt(x.by,x.product);
-   return p.format=='spark1' &amp;&amp; p.active &amp;&amp; p.price==x.amount &amp;&amp; p.seller==x.target &amp;&amp; x.by!=x.target
+   return p.format==&#x27;spark1&#x27; &amp;&amp; p.active &amp;&amp; p.price==x.amount &amp;&amp; p.seller==x.target &amp;&amp; x.by!=x.target
     &amp;&amp; !exists(r) &amp;&amp; getAfter(r).data.tx==k &amp;&amp; changed(x.by,k,0-x.amount);
   }
   function newTransfer(x,k){
-   return x.keys().hasOnly(['by','target','amount','product','at','parties']) &amp;&amp; self(x.by)
-    &amp;&amp; x.target is string &amp;&amp; x.target.matches('[^/]{1,128}') &amp;&amp; positive(x.amount)
+   return x.keys().hasOnly([&#x27;by&#x27;,&#x27;target&#x27;,&#x27;amount&#x27;,&#x27;product&#x27;,&#x27;at&#x27;,&#x27;parties&#x27;]) &amp;&amp; self(x.by)
+    &amp;&amp; x.target is string &amp;&amp; x.target.matches(&#x27;[^/]{1,128}&#x27;) &amp;&amp; positive(x.amount)
     &amp;&amp; x.at==request.time &amp;&amp; x.parties==[x.by,x.target]
-    &amp;&amp; ((x.product=='' &amp;&amp; admin() &amp;&amp; exists(/databases/$(database)/documents/profiles/$(x.target)))
+    &amp;&amp; ((x.product==&#x27;&#x27; &amp;&amp; admin() &amp;&amp; exists(/databases/$(database)/documents/profiles/$(x.target)))
       || (uuid(x.product) &amp;&amp; sale(x,k))) &amp;&amp; changed(x.target,k,x.amount);
   }
   match /transfers/{k}{
@@ -480,12 +685,12 @@ service cloud.firestore {
   function validWallet(u,d){
    let tx=transfer(d.last);
    let x=getAfter(tx).data;
-   return d.keys().hasOnly(['balance','last']) &amp;&amp; d.balance is int &amp;&amp; d.balance&gt;=0 &amp;&amp; d.balance&lt;=9007199254740991
-    &amp;&amp; uuid(d.last) &amp;&amp; !exists(tx) &amp;&amp; (u==x.target || (x.product!='' &amp;&amp; u==x.by));
+   return d.keys().hasOnly([&#x27;balance&#x27;,&#x27;last&#x27;]) &amp;&amp; d.balance is int &amp;&amp; d.balance&gt;=0 &amp;&amp; d.balance&lt;=9007199254740991
+    &amp;&amp; uuid(d.last) &amp;&amp; !exists(tx) &amp;&amp; (u==x.target || (x.product!=&#x27;&#x27; &amp;&amp; u==x.by));
   }
   function validReceipt(u,k,d){
    let x=getAfter(transfer(d.tx)).data;
-   return uuid(d.tx) &amp;&amp; !exists(transfer(d.tx)) &amp;&amp; x.by==u &amp;&amp; x.product==k &amp;&amp; d.keys().hasOnly(['tx']);
+   return uuid(d.tx) &amp;&amp; !exists(transfer(d.tx)) &amp;&amp; x.by==u &amp;&amp; x.product==k &amp;&amp; d.keys().hasOnly([&#x27;tx&#x27;]);
   }
   match /wallets/{u}{
    allow read: if self(u);
@@ -497,120 +702,168 @@ service cloud.firestore {
    match /history/{k}{allow read: if self(u);}
   }
   function validPart(d){
-   return d.keys().hasOnly(['kind','room','content','at']) &amp;&amp; d.content is bytes &amp;&amp; d.content.size()&gt;0 &amp;&amp; d.content.size()&lt;=838861
+   return d.keys().hasOnly([&#x27;kind&#x27;,&#x27;room&#x27;,&#x27;content&#x27;,&#x27;at&#x27;]) &amp;&amp; d.content is bytes &amp;&amp; d.content.size()&gt;0 &amp;&amp; d.content.size()&lt;=838861
     &amp;&amp; d.at==request.time &amp;&amp; bounded(d.room,128)
-    &amp;&amp; ((d.kind in ['settings','evidence'] &amp;&amp; d.room=='') || (d.kind=='assets' &amp;&amp; founder() &amp;&amp; d.room=='')
-    || (d.kind=='chat' &amp;&amp; d.room.matches('[^/]+') &amp;&amp; member(roomData(d.room))));
+    &amp;&amp; ((d.kind in [&#x27;settings&#x27;,&#x27;evidence&#x27;] &amp;&amp; d.room==&#x27;&#x27;) || (d.kind==&#x27;assets&#x27; &amp;&amp; founder() &amp;&amp; d.room==&#x27;&#x27;)
+    || (d.kind==&#x27;chat&#x27; &amp;&amp; d.room.matches(&#x27;[^/]+&#x27;) &amp;&amp; member(roomData(d.room))));
   }
   match /vault/{u}/files/{k}/parts/{i}{
-   allow create: if self(u) &amp;&amp; uuid(k) &amp;&amp; i.matches('([0-9]|1[0-3])') &amp;&amp; validPart(request.resource.data);
-   allow get: if self(u) || (signed() &amp;&amp; (
-    (resource.data.kind=='evidence' &amp;&amp; founder()) ||
-    (resource.data.kind=='chat' &amp;&amp; member(roomData(resource.data.room))) ||
-    (resource.data.kind=='assets' &amp;&amp; exists(receipt(request.auth.uid,k)) &amp;&amp; product(k).seller==u)));
-   allow delete: if self(u) &amp;&amp; resource.data.kind=='settings';
+   allow create: if self(u) &amp;&amp; uuid(k) &amp;&amp; i.matches(&#x27;([0-9]|1[0-3])&#x27;) &amp;&amp; (request.resource.data.kind==&#x27;settings&#x27; || posting()) &amp;&amp; validPart(request.resource.data);
+   allow get: if (self(u) &amp;&amp; resource.data.kind!=&#x27;chat&#x27;) || (signed() &amp;&amp; (
+    (resource.data.kind==&#x27;evidence&#x27; &amp;&amp; founder()) ||
+    (resource.data.kind==&#x27;chat&#x27; &amp;&amp; member(roomData(resource.data.room))) ||
+    (resource.data.kind==&#x27;assets&#x27; &amp;&amp; exists(receipt(request.auth.uid,k)) &amp;&amp; product(k).seller==u)));
+   allow delete: if self(u) &amp;&amp; resource.data.kind==&#x27;settings&#x27;;
   }
   function part(u,k,i){return get(/databases/$(database)/documents/vault/$(u)/files/$(k)/parts/$(i)).data;}
   function piece(u,k,i,n){
    let d=part(u,k,i);
-   return d.kind=='assets' &amp;&amp; d.content.size()==(n&gt;838861?838861:n);
+   return d.kind==&#x27;assets&#x27; &amp;&amp; d.content.size()==(n&gt;838861?838861:n);
   }
   function complete(u,k,n){
-   return n is int &amp;&amp; n&gt;0 &amp;&amp; n&lt;=4194304 &amp;&amp; piece(u,k,'0',n)
-    &amp;&amp; (n&lt;=838861 || piece(u,k,'1',n-838861))
-    &amp;&amp; (n&lt;=1677722 || piece(u,k,'2',n-1677722))
-    &amp;&amp; (n&lt;=2516583 || piece(u,k,'3',n-2516583))
-    &amp;&amp; (n&lt;=3355444 || piece(u,k,'4',n-3355444));
+   return n is int &amp;&amp; n&gt;0 &amp;&amp; n&lt;=4194304 &amp;&amp; piece(u,k,&#x27;0&#x27;,n)
+    &amp;&amp; (n&lt;=838861 || piece(u,k,&#x27;1&#x27;,n-838861))
+    &amp;&amp; (n&lt;=1677722 || piece(u,k,&#x27;2&#x27;,n-1677722))
+    &amp;&amp; (n&lt;=2516583 || piece(u,k,&#x27;3&#x27;,n-2516583))
+    &amp;&amp; (n&lt;=3355444 || piece(u,k,&#x27;4&#x27;,n-3355444));
   }
   function listing(p,k){
-   return p.keys().hasOnly(['format','seller','price','title','details','name','size','sha256','at','active'])
-    &amp;&amp; p.format=='spark1' &amp;&amp; self(p.seller) &amp;&amp; positive(p.price)
+   return p.keys().hasOnly([&#x27;format&#x27;,&#x27;seller&#x27;,&#x27;price&#x27;,&#x27;title&#x27;,&#x27;details&#x27;,&#x27;name&#x27;,&#x27;size&#x27;,&#x27;sha256&#x27;,&#x27;at&#x27;,&#x27;active&#x27;])
+    &amp;&amp; p.format==&#x27;spark1&#x27; &amp;&amp; self(p.seller) &amp;&amp; positive(p.price)
     &amp;&amp; p.active==true &amp;&amp; bounded(p.title,80) &amp;&amp; p.title.size()&gt;0 &amp;&amp; bounded(p.name,140)
-    &amp;&amp; bounded(p.details,2500) &amp;&amp; p.details.size()&gt;=10 &amp;&amp; p.sha256.matches('[a-f0-9]{64}')
+    &amp;&amp; bounded(p.details,2500) &amp;&amp; p.details.size()&gt;=10 &amp;&amp; p.sha256.matches(&#x27;[a-f0-9]{64}&#x27;)
     &amp;&amp; p.at==request.time &amp;&amp; complete(p.seller,k,p.size);
   }
   match /products/{k}{
    allow read: if true;
-   allow create: if founder() &amp;&amp; uuid(k) &amp;&amp; listing(request.resource.data,k);
+   allow create: if founder() &amp;&amp; posting() &amp;&amp; uuid(k) &amp;&amp; listing(request.resource.data,k);
   }
   match /mutes/{u}{
    allow read: if self(u) || moderator();
-   allow create,update: if admin() &amp;&amp; request.resource.data.keys().hasOnly(['at','by']) &amp;&amp; self(request.resource.data.by) &amp;&amp; request.resource.data.at==request.time;
-   allow delete: if admin();
+   allow create,update: if manageable(u) &amp;&amp; request.resource.data.keys().hasOnly([&#x27;at&#x27;,&#x27;by&#x27;]) &amp;&amp; self(request.resource.data.by) &amp;&amp; request.resource.data.at==request.time;
+   allow delete: if manageable(u);
   }
-  function position(k){return k in ['Developer','Moderator','Admin'];}
+  function position(k){return k in [&#x27;Developer&#x27;,&#x27;Moderator&#x27;,&#x27;Admin&#x27;];}
   match /forms/{role}{
    allow read: if signed();
-   allow create,update: if founder() &amp;&amp; position(role) &amp;&amp; request.resource.data.keys().hasOnly(['questions'])
+   allow create,update: if founder() &amp;&amp; position(role) &amp;&amp; request.resource.data.keys().hasOnly([&#x27;questions&#x27;])
     &amp;&amp; request.resource.data.questions is list &amp;&amp; request.resource.data.questions.size()&gt;0 &amp;&amp; request.resource.data.questions.size()&lt;=12;
   }
   function evidence(u,f){
-   return f is map &amp;&amp; f.keys().hasOnly(['name','size','key']) &amp;&amp; bounded(f.name,140) &amp;&amp; uuid(f.key)
-    &amp;&amp; f.size is int &amp;&amp; f.size&gt;0 &amp;&amp; f.size&lt;=4194304 &amp;&amp; part(u,f.key,'0').kind=='evidence';
+   return f is map &amp;&amp; f.keys().hasOnly([&#x27;name&#x27;,&#x27;size&#x27;,&#x27;key&#x27;]) &amp;&amp; bounded(f.name,140) &amp;&amp; uuid(f.key)
+    &amp;&amp; f.size is int &amp;&amp; f.size&gt;0 &amp;&amp; f.size&lt;=4194304 &amp;&amp; part(u,f.key,&#x27;0&#x27;).kind==&#x27;evidence&#x27;;
   }
   function formValid(a){
    let path=/databases/$(database)/documents/forms/$(a.position);
-   return exists(path)?get(path).data.questions==a.questions:a.questions.size()==(a.position=='Developer'?2:3);
+   return exists(path)?get(path).data.questions==a.questions:a.questions.size()==(a.position==&#x27;Developer&#x27;?2:3);
   }
   function application(k,a){
-   return self(a.author) &amp;&amp; position(a.position) &amp;&amp; k==a.author+'_'+a.position &amp;&amp; a.at==request.time &amp;&amp; a.state=='Pending'
-    &amp;&amp; a.keys().hasOnly(['author','position','at','state','questions','answers','files'])
+   return self(a.author) &amp;&amp; position(a.position) &amp;&amp; k==a.author+&#x27;_&#x27;+a.position &amp;&amp; a.at==request.time &amp;&amp; a.state==&#x27;Pending&#x27;
+    &amp;&amp; a.keys().hasOnly([&#x27;author&#x27;,&#x27;position&#x27;,&#x27;at&#x27;,&#x27;state&#x27;,&#x27;questions&#x27;,&#x27;answers&#x27;,&#x27;files&#x27;])
     &amp;&amp; a.questions is list &amp;&amp; formValid(a) &amp;&amp; a.answers is list &amp;&amp; a.answers.size()==a.questions.size()
-    &amp;&amp; a.answers.join('').size()&lt;=18000 &amp;&amp; !a.answers.hasAny(['']) &amp;&amp; a.files is list
-    &amp;&amp; (a.position=='Developer'?(a.files.size()==2 &amp;&amp; a.files[0].key!=a.files[1].key &amp;&amp; evidence(a.author,a.files[0]) &amp;&amp; evidence(a.author,a.files[1])):a.files.size()==0);
+    &amp;&amp; a.answers.join(&#x27;&#x27;).size()&lt;=18000 &amp;&amp; !a.answers.hasAny([&#x27;&#x27;]) &amp;&amp; a.files is list
+    &amp;&amp; (a.position==&#x27;Developer&#x27;?(a.files.size()==2 &amp;&amp; a.files[0].key!=a.files[1].key &amp;&amp; evidence(a.author,a.files[0]) &amp;&amp; evidence(a.author,a.files[1])):a.files.size()==0);
   }
   match /applications/{k}{
    allow read: if self(resource.data.author) || founder();
-   allow create: if signed() &amp;&amp; application(k,request.resource.data);
-   allow update: if (resource.data.state=='Declined' &amp;&amp; self(resource.data.author) &amp;&amp; application(k,request.resource.data))
-    || (founder() &amp;&amp; !self(resource.data.author) &amp;&amp; resource.data.state=='Pending' &amp;&amp; request.resource.data.state in ['Accepted','Declined']
-      &amp;&amp; request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state','reviewer','reviewed'])
+   allow create: if posting() &amp;&amp; application(k,request.resource.data);
+   allow update: if (resource.data.state==&#x27;Declined&#x27; &amp;&amp; posting() &amp;&amp; self(resource.data.author) &amp;&amp; application(k,request.resource.data))
+    || (founder() &amp;&amp; !self(resource.data.author) &amp;&amp; resource.data.state==&#x27;Pending&#x27; &amp;&amp; request.resource.data.state in [&#x27;Accepted&#x27;,&#x27;Declined&#x27;]
+      &amp;&amp; request.resource.data.diff(resource.data).affectedKeys().hasOnly([&#x27;state&#x27;,&#x27;reviewer&#x27;,&#x27;reviewed&#x27;])
       &amp;&amp; self(request.resource.data.reviewer) &amp;&amp; request.resource.data.reviewed==request.time);
   }
 
   match /snippets/{id} {
-   allow read: if resource.data.status=='approved' || self(resource.data.author) || moderator();
+   allow read: if resource.data.status==&#x27;approved&#x27; || self(resource.data.author) || moderator();
    allow create: if signed() &amp;&amp; !exists(/databases/$(database)/documents/mutes/$(request.auth.uid)) &amp;&amp; self(request.resource.data.author)
-    &amp;&amp; request.resource.data.keys().hasOnly(['author','title','source','language','status','feedback'])
-    &amp;&amp; request.resource.data.status=='pending' &amp;&amp; request.resource.data.feedback==''
+    &amp;&amp; request.resource.data.keys().hasOnly([&#x27;author&#x27;,&#x27;title&#x27;,&#x27;source&#x27;,&#x27;language&#x27;,&#x27;status&#x27;,&#x27;feedback&#x27;])
+    &amp;&amp; request.resource.data.status==&#x27;pending&#x27; &amp;&amp; request.resource.data.feedback==&#x27;&#x27;
     &amp;&amp; bounded(request.resource.data.title,90) &amp;&amp; bounded(request.resource.data.source,50000)
     &amp;&amp; bounded(request.resource.data.language,32);
-   allow update: if moderator() &amp;&amp; !self(resource.data.author) &amp;&amp; resource.data.status=='pending'
-    &amp;&amp; request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','feedback'])
-    &amp;&amp; request.resource.data.status in ['approved','rejected'] &amp;&amp; bounded(request.resource.data.feedback,400);
+   allow update: if moderator() &amp;&amp; !self(resource.data.author) &amp;&amp; resource.data.status==&#x27;pending&#x27;
+    &amp;&amp; request.resource.data.diff(resource.data).affectedKeys().hasOnly([&#x27;status&#x27;,&#x27;feedback&#x27;])
+    &amp;&amp; request.resource.data.status in [&#x27;approved&#x27;,&#x27;rejected&#x27;] &amp;&amp; bounded(request.resource.data.feedback,400);
    allow delete: if self(resource.data.author) || moderator();
   }
   function member(r) { return signed() &amp;&amp; request.auth.uid in r.members; }
   function roomData(id) { return get(/databases/$(database)/documents/rooms/$(id)).data; }
   function validAttachment(a) {
-   return a is map &amp;&amp; a.keys().hasOnly(['key','name','size','type'])
-    &amp;&amp; a.key.matches('[a-f0-9-]{36}') &amp;&amp; bounded(a.name,150) &amp;&amp; a.size is int &amp;&amp; a.size&gt;0 &amp;&amp; a.size&lt;=4194304
-    &amp;&amp; a.type.matches('(image/(png|jpeg|webp|gif)|video/(mp4|webm|quicktime)|audio/(mpeg|wav|ogg|webm|mp4)|application/pdf)');
+   return a is map &amp;&amp; a.keys().hasOnly([&#x27;key&#x27;,&#x27;name&#x27;,&#x27;size&#x27;,&#x27;type&#x27;])
+    &amp;&amp; a.key.matches(&#x27;[a-f0-9-]{36}&#x27;) &amp;&amp; bounded(a.name,150) &amp;&amp; a.size is int &amp;&amp; a.size&gt;0 &amp;&amp; a.size&lt;=4194304
+    &amp;&amp; a.type.matches(&#x27;(image/(png|jpeg|webp|gif)|video/(mp4|webm|quicktime)|audio/(mpeg|wav|ogg|webm|mp4)|application/pdf)&#x27;);
   }
   match /rooms/{room} {
    allow read: if member(resource.data);
-   allow create: if member(request.resource.data) &amp;&amp; self(request.resource.data.creator)
-    &amp;&amp; request.resource.data.keys().hasOnly(['creator','members','name'])
+   allow create: if posting() &amp;&amp; member(request.resource.data) &amp;&amp; self(request.resource.data.creator)
+    &amp;&amp; request.resource.data.keys().hasOnly([&#x27;creator&#x27;,&#x27;members&#x27;,&#x27;name&#x27;])
     &amp;&amp; request.resource.data.members is list &amp;&amp; request.resource.data.members.size()&gt;=2
     &amp;&amp; request.resource.data.members.size()&lt;=20
     &amp;&amp; request.resource.data.members.toSet().size()==request.resource.data.members.size()
     &amp;&amp; bounded(request.resource.data.name,60)
-    &amp;&amp; (request.resource.data.name!='' || request.resource.data.members.size()==2);
+    &amp;&amp; (request.resource.data.name!=&#x27;&#x27; || request.resource.data.members.size()==2);
+   // Keep a tombstone so another creator cannot reclaim a deleted room ID.
+   allow update: if member(resource.data) &amp;&amp; resource.data.name!=&#x27;&#x27; &amp;&amp; (
+    (self(resource.data.creator) &amp;&amp; posting() &amp;&amp; request.resource.data.diff(resource.data).affectedKeys().hasOnly([&#x27;name&#x27;])
+     &amp;&amp; bounded(request.resource.data.name,60) &amp;&amp; request.resource.data.name.matches(&#x27;.*[^ ].*&#x27;)) ||
+    (self(resource.data.creator) &amp;&amp; request.resource.data=={&#x27;members&#x27;:[], &#x27;deleted&#x27;:true}) ||
+    (!self(resource.data.creator) &amp;&amp; request.resource.data.diff(resource.data).affectedKeys().hasOnly([&#x27;members&#x27;])
+     &amp;&amp; request.resource.data.members==resource.data.members.removeAll([request.auth.uid])) ||
+    (self(resource.data.creator) &amp;&amp; resource.data.members.size()&gt;1
+     &amp;&amp; request.resource.data.diff(resource.data).affectedKeys().hasOnly([&#x27;members&#x27;,&#x27;creator&#x27;])
+     &amp;&amp; request.resource.data.members==resource.data.members.removeAll([request.auth.uid])
+     &amp;&amp; request.resource.data.creator in request.resource.data.members)
+   );
+   function inGroup(){return member(roomData(room)) &amp;&amp; roomData(room).name!=&#x27;&#x27;;}
+   function live(){return get(/databases/$(database)/documents/rooms/$(room)/conference/live).data;}
+   match /conference/live {
+    function valid(d){
+     return d.keys().hasOnly([&#x27;host&#x27;,&#x27;people&#x27;,&#x27;epoch&#x27;,&#x27;started&#x27;]) &amp;&amp; d.people is map
+      &amp;&amp; d.people.size()&lt;=4 &amp;&amp; d.host in d.people &amp;&amp; d.people.keys().hasOnly(roomData(room).members);
+    }
+    function change(a,b,u){
+     return valid(b) &amp;&amp; b.epoch==a.epoch &amp;&amp; b.started==a.started
+      &amp;&amp; b.people.diff(a.people).affectedKeys().hasOnly([u])
+      &amp;&amp; ((posting() &amp;&amp; b.host==a.host &amp;&amp; uuid(b.people[u]))
+       || (u in a.people &amp;&amp; !(u in b.people) &amp;&amp; (a.host==u || b.host==a.host)));
+    }
+    allow get: if inGroup();
+    allow create: if inGroup() &amp;&amp; posting() &amp;&amp; valid(request.resource.data)
+     &amp;&amp; self(request.resource.data.host) &amp;&amp; request.resource.data.people.size()==1
+     &amp;&amp; uuid(request.resource.data.people[request.auth.uid]) &amp;&amp; uuid(request.resource.data.epoch)
+     &amp;&amp; request.resource.data.started==request.time;
+    allow update: if inGroup() &amp;&amp; change(resource.data,request.resource.data,request.auth.uid);
+    allow delete: if inGroup() &amp;&amp; (self(resource.data.host)||self(roomData(room).creator));
+   }
+   match /signals/{key} {
+    function connected(d,c){
+     return d.epoch==c.epoch &amp;&amp; d.src!=d.dst &amp;&amp; d.src in c.people &amp;&amp; d.dst in c.people
+      &amp;&amp; key==c.people[d.src]+&#x27;_&#x27;+c.people[d.dst];
+    }
+    function party(d){return self(d.src)||self(d.dst);}
+    allow get: if inGroup() &amp;&amp; request.auth.uid in live().people &amp;&amp; (resource==null || party(resource.data));
+    allow create: if inGroup() &amp;&amp; posting() &amp;&amp; self(request.resource.data.src)
+     &amp;&amp; connected(request.resource.data,live()) &amp;&amp; request.resource.data.keys().hasOnly([&#x27;src&#x27;,&#x27;dst&#x27;,&#x27;epoch&#x27;,&#x27;offer&#x27;,&#x27;answer&#x27;])
+     &amp;&amp; bounded(request.resource.data.offer,32000) &amp;&amp; request.resource.data.answer==&#x27;&#x27;;
+    allow update: if inGroup() &amp;&amp; posting() &amp;&amp; self(resource.data.dst) &amp;&amp; connected(resource.data,live())
+     &amp;&amp; request.resource.data.diff(resource.data).affectedKeys().hasOnly([&#x27;answer&#x27;]) &amp;&amp; resource.data.answer==&#x27;&#x27;
+     &amp;&amp; bounded(request.resource.data.answer,32000);
+    allow delete: if inGroup() &amp;&amp; party(resource.data);
+   }
    match /reads/{reader} {
     allow read: if member(roomData(room));
     allow create,update: if self(reader) &amp;&amp; member(roomData(room))
-     &amp;&amp; request.resource.data.keys().hasOnly(['at','seen','delivered'])
+     &amp;&amp; request.resource.data.keys().hasOnly([&#x27;at&#x27;,&#x27;seen&#x27;,&#x27;delivered&#x27;])
      &amp;&amp; request.resource.data.delivered is timestamp &amp;&amp; request.resource.data.delivered&lt;=request.time
-     &amp;&amp; ((!('seen' in request.resource.data) &amp;&amp; !('at' in request.resource.data)) ||
+     &amp;&amp; ((!(&#x27;seen&#x27; in request.resource.data) &amp;&amp; !(&#x27;at&#x27; in request.resource.data)) ||
       (request.resource.data.seen is timestamp &amp;&amp; request.resource.data.seen&lt;=request.resource.data.delivered &amp;&amp;
        (request.resource.data.at==request.time || (resource!=null &amp;&amp; request.resource.data.seen==resource.data.seen &amp;&amp; request.resource.data.at==resource.data.at))));
    }
    match /messages/{id} {
     allow read: if member(roomData(room));
-    allow create: if member(roomData(room)) &amp;&amp; self(request.resource.data.author)
-     &amp;&amp; request.resource.data.keys().hasOnly(['author','at','text','attachment'])
-     &amp;&amp; (request.resource.data.text.size()&gt;0 || 'attachment' in request.resource.data)
-     &amp;&amp; (!('attachment' in request.resource.data) || validAttachment(request.resource.data.attachment))
+    allow create: if posting() &amp;&amp; member(roomData(room)) &amp;&amp; self(request.resource.data.author)
+     &amp;&amp; request.resource.data.keys().hasOnly([&#x27;author&#x27;,&#x27;at&#x27;,&#x27;text&#x27;,&#x27;attachment&#x27;])
+     &amp;&amp; (request.resource.data.text.size()&gt;0 || &#x27;attachment&#x27; in request.resource.data)
+     &amp;&amp; (!(&#x27;attachment&#x27; in request.resource.data) || validAttachment(request.resource.data.attachment))
      &amp;&amp; bounded(request.resource.data.text,3000) &amp;&amp; request.resource.data.at==request.time;
    }
   }
@@ -618,27 +871,27 @@ service cloud.firestore {
    allow read,delete: if self(resource.data.to) || self(resource.data.from);
    allow create: if self(request.resource.data.from) &amp;&amp; request.resource.data.to is string
     &amp;&amp; !self(request.resource.data.to) &amp;&amp; request.resource.data.at==request.time
-    &amp;&amp; request.resource.data.keys().hasOnly(['from','to','at','room','offer','answer','video']) &amp;&amp; request.resource.data.get('video',false) is bool
-    &amp;&amp; bounded(request.resource.data.offer,32000) &amp;&amp; request.resource.data.answer==''
+    &amp;&amp; request.resource.data.keys().hasOnly([&#x27;from&#x27;,&#x27;to&#x27;,&#x27;at&#x27;,&#x27;room&#x27;,&#x27;offer&#x27;,&#x27;answer&#x27;,&#x27;video&#x27;]) &amp;&amp; request.resource.data.get(&#x27;video&#x27;,false) is bool
+    &amp;&amp; bounded(request.resource.data.offer,32000) &amp;&amp; request.resource.data.answer==&#x27;&#x27;
     &amp;&amp; request.resource.data.room is string
     &amp;&amp; roomData(request.resource.data.room).members.size()==2
     &amp;&amp; member(roomData(request.resource.data.room))
     &amp;&amp; request.resource.data.to in roomData(request.resource.data.room).members;
-   allow update: if self(resource.data.to) &amp;&amp; resource.data.answer==''
-    &amp;&amp; request.resource.data.diff(resource.data).affectedKeys().hasOnly(['answer'])
+   allow update: if self(resource.data.to) &amp;&amp; resource.data.answer==&#x27;&#x27;
+    &amp;&amp; request.resource.data.diff(resource.data).affectedKeys().hasOnly([&#x27;answer&#x27;])
     &amp;&amp; bounded(request.resource.data.answer,32000);
   }
  }
 }
 
 </textarea></label>
-<button type="button" id="copyRules">Rules copied</button>
+<button type="button" id="copyRules">Copy Firestore rules</button>
 <h2>2 · Connect your existing web app</h2>
 <p>Use Authentication and the default Firestore database. No Cloud Storage bucket, billing upgrade or Functions deployment is required. Copy your public Firebase web configuration and upload the exported index.html to GitHub Pages.</p>
 <p>Uploads use your Firestore allowance. Keep chats and downloads small. Files stored by the older Storage version will need to be uploaded again. Existing sign-ins and text conversations use the same project.</p>
 </section>
 <form id="connect" class="stack">
-<label>Firebase web config<textarea id="settings-input" placeholder="Paste const firebaseConfig = { ... }; from Project settings → General → Your apps" spellcheck="false" required=""></textarea></label>
+<label>Firebase web config<textarea id="settings-input" placeholder='Paste const firebaseConfig = { ... }; from Project settings → General → Your apps' spellcheck="false" required></textarea></label>
 <label>Discord ID (only with an existing Discord backend)<input id="discord-id" placeholder="Public numeric client ID" inputmode="numeric" pattern="[0-9]{15,22}"></label>
 <p>Use only the public web configuration. Never enter a service account or private key. The downloaded file includes your settings.</p>
 <div class="row flow"><button class="primary">Download configured index.html</button><span role="status" id="result"></span></div>
@@ -650,15 +903,15 @@ service cloud.firestore {
 <li>Upload just index.html to the root of your GitHub repository. Under Settings → Pages, publish from the main branch and /(root). Add your Pages hostname to Firebase Authentication’s authorized domains.</li>
 <li>Sign up on the hosted site. To assign staff, create a Firestore document in the <code>staff</code> collection using the user’s Authentication UID as the document ID. Add a string field named <code>rank</code> with value <code>Founder</code>, <code>Co-Founder</code>, <code>Moderator</code> or <code>Admin</code>.</li>
 </ol>
-<details open=""><summary>Social sign-in and registration</summary>
+<details open><summary>Social sign-in and registration</summary>
 <ol><li>Enable Google, Apple and Facebook individually under Firebase Authentication → Sign-in method. Add your GitHub Pages hostname under Authorized domains. Use the exact callback URL shown by Firebase for each provider.</li>
 <li>Google requires a support email. For Apple, use an Apple Developer membership, Services ID, Team ID, Key ID and private key. Enter private credentials only in Firebase. For Facebook, set up Facebook Login in Meta for Developers, register the Firebase OAuth redirect URI and enter the App ID and App Secret in Firebase. Complete each provider’s publishing requirements before inviting users.</li>
 <li>The first successful login creates a Member profile with a placeholder icon. Email addresses and provider photos are not copied to the public directory. Accounts are not automatically merged by this app. Return using your original sign-in method.</li></ol></details>
 <p>Discord and the optional TURN relay require separately hosted services. Leave them disabled for the free setup.</p>
-<p>Test with two accounts before inviting members. Calls require microphone access on HTTPS. Video sharing also requires camera permission. Calls may need a TURN relay on some networks. </p>
+<p>Test with two accounts before inviting members. Calls require microphone access on HTTPS. Group calls support four people. Screen sharing requires browser support and shares video only. Keep the tab open and select Leave before closing it. Video sharing also requires camera permission. Calls may need a TURN relay on some networks. </p>
 </details>
 
-<dialog></dialog><div id="notice" role="status"></div><div id="phone" aria-label="Call controls"></div><audio id="callAudio" autoplay="" playsinline=""></audio>
+<dialog></dialog><div id="notice" role="status"></div><div id="phone" aria-label="Call controls"></div><audio id="callAudio" autoplay playsinline></audio>
 <script>
 // Each column of the skyline is drawn on a low-resolution canvas.
 function landscape(){
@@ -717,13 +970,13 @@ function setupPrivate(){
  privateSubs.push(listen(mod()?q:q.where('status','==','approved'),v=>{published=v;merge()}))
  if(uid){
  if(!mod())privateSubs.push(listen(q.where('author','==',uid),v=>{own=v;merge()}))
- privateSubs.push(listen(db.collection('rooms').where('members','array-contains',uid),v=>{rooms=v;syncAlerts();render()}))
+ privateSubs.push(listen(db.collection('rooms').where('members','array-contains',uid),v=>{rooms=v;if(meeting&&!rooms[meeting.id])cleanMeet(meeting);syncAlerts();render()}))
  }
  render()
 }
 function session(id){
  if(uid&&uid!==id)modal.close()
- stopMessages();closeCall();stopPreview();alerts.forEach(off=>off());alerts.clear();uid=id;signedInAt=Date.now();loadPrefs();startSync()
+ if(meeting)cleanMeet(meeting);stopMessages();closeCall();stopPreview();alerts.forEach(off=>off());alerts.clear();uid=id;watchAccount();signedInAt=Date.now();loadPrefs();startSync()
  setupPrivate()
  if(uid)watchCalls()
 }
@@ -762,7 +1015,7 @@ function setupScreen(message){
    const discordId=(document.getElementById('discord-id').value||'').trim()
    if(discordId&&!/^\d{15,22}$/.test(discordId))throw Error('Enter the numeric Discord application ID only.')
    copy.querySelector('#firebase-settings').textContent='window.discordClientId = '+JSON.stringify(discordId)+';'+'\nwindow.firebaseConfig = '+JSON.stringify(config,null,2)+';\n'
-   copy.querySelector('#user').replaceChildren()
+   copy.querySelector('#user').replaceChildren();copy.querySelector('body').classList.remove('setupOnly')
    copy.querySelector('main').replaceChildren()
    copy.querySelector('main').removeAttribute('style')
    copy.querySelector('#setup').hidden=true
@@ -798,6 +1051,13 @@ const $=s=>document.querySelector(s),main=$('main'),modal=$('dialog')
 const esc=v=>String(v??'').replace(/[&<>"']/g,x=>'&#'+x.charCodeAt(0)+';')
 const list=v=>String(v||'').split(',').map(x=>x.trim()).filter(Boolean)
 const paths={
+ monitor:'M3 3h18v14H3zM12 17v4M7 21h10M12 14V6M8 10l4-4 4 4',
+ wallet:'M20 8V6H5a2 2 0 0 1 0-4h13v4M3 4v15a2 2 0 0 0 2 2h15V8M21 11h-6a3 3 0 0 0 0 6h6zM16 14h.2',
+ apply:'M5 3h14v18H5zM9 8h6M9 12h6M9 16h4',
+ help:'M22 12A10 10 0 1 1 2 12a10 10 0 0 1 20 0M9 9a3 3 0 1 1 4 3q-1 0-1 2M12 17h.1',
+ more:'M5 12h.4M12 12h.4M19 12h.4M5 11v2M12 11v2M19 11v2',
+ heart:'M12 21L3 12C-3 4 7-1 12 6c5-7 15-2 9 6z',
+ group:'M15 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M3 21v-2q0-5 8-5t8 5v2M18 5q6 3 0 6M20 14q3 1 3 6',
  store:'M3 9l2-6h14l2 6M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M5 12v9h14v-9M10 21v-6h4v6',
  admin:'M12 2l9 4v6c0 5-5 8-9 10-4-2-9-5-9-10V6zM8 12l3 3 5-6',
  clip:'M21 11l-9 9a6 6 0 0 1-9-9l9-9a4 4 0 0 1 6 6l-9 9a2 2 0 0 1-3-3l8-8',
@@ -840,15 +1100,7 @@ function accountMenu(who=uid){
  <div class="row split"><a class="chip" href="#profile/${encodeURIComponent(who)}">View portfolio</a>${preview?'':btn('Edit portfolio','edit','',who)}</div>
  ${preview?'<p>Public information and menu layout only. You remain signed in as yourself.</p><div inert class="stack">'+actions+'</div>':actions}`)
 }
-function settingsHome(){
- popup('Settings',`<small>Preferences sync when you sign in. Hardware choices stay on this device.</small>
- ${menuItem('mic','Voice and Video','voiceHome','Microphone, camera and call volume')}
- ${menuItem('palette','Texts and themes','textHome','Chat size, backgrounds and appearance')}
- ${menuItem('speaker','Sounds and alerts','sounds','Messages, incoming calls and hangups')}
- ${menuItem('user','Status icon','shape','Circle, heart or diamond')}
- ${menuItem('staff','Permissions','permissions')}
- <div class="row split"><a href="#wallet" class="chip">Wallet</a><a href="#apply" class="chip">Applications</a></div>`)
-}
+function settingsHome(){edit()}
 function textHome(){
  popup('Texts and themes',btn('‹ Settings','settings','flat')+menuItem('palette','Website theme','themes')+
  `<label>Default chat text size <output id="textPx">${prefs.font||15} px</output><input type="range" name="font" min="12" max="23" value="${prefs.font||15}"></label>
@@ -891,9 +1143,7 @@ function popup(title,html,submit){
  modal.className=''
  modal.removeAttribute('aria-label')
  document.body.append($('#notice'))
- modal.innerHTML=`<div class="row split"><h2>${title}</h2>${btn(icon('x'),'close','flat','','Close')}</div><form class="stack">${html}<div class="error" role="alert"></div></form>`
- if(!modal.open)modal.showModal()
- modal.scrollTop=0
+ dialogLayout(title,html)
  $('dialog form').onsubmit=async e=>{
  e.preventDefault();let f=e.target,b=e.submitter;if(b)b.disabled=true
  try{await submit?.(Object.fromEntries(new FormData(f)),f)}catch(err){f.querySelector('.error').textContent=err.code?.startsWith('storage/')?bucketHelp(err):err.message}finally{if(b)b.disabled=false}}
@@ -951,7 +1201,7 @@ async function resize(file){
 }
 function edit(){
  let p=profiles[uid]||blank('')
- popup('Edit public portfolio',`${pic(p)}<label>Profile icon<input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif"></label><label class="row"><input type="checkbox" name="clear">Use placeholder icon</label>
+ popup('Edit profile',`${pic(p)}<label>Profile icon<input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif"></label><label class="row"><input type="checkbox" name="clear">Use placeholder icon</label>
  <label>Public profile banner · 7:2 crop<input type="file" name="cover" accept="image/png,image/jpeg,image/webp,image/gif"></label>
  <small>Pictures up to 8 MB or animated GIFs up to 450 KB. Visible to everyone. The project owner must publish the updated Firestore rules before saving a banner.</small>
  <label class="row"><input type="checkbox" name="clearCover">Remove banner</label>
@@ -974,7 +1224,7 @@ function socialButtons(){
 function permissions(){
  popup('Account permissions',`<p>Current rank · ${esc(rank(uid))}</p>
  <h3>Public viewing</h3><p>Browse portfolios, staff links and approved code. Sign in to sync bookmarks.</p>
- <h3>Member</h3><p>Edit your own public profile. Create chats, message participants, make one-to-one voice calls and submit code. View your own review results and delete your own snippets.</p>
+ <h3>Member</h3><p>Edit your own public profile. Create chats, message participants, make direct and group calls and submit code. View your own review results and delete your own snippets.</p>
  <h3>Moderator and Admin</h3><p>Both can see all submissions, review other people’s pending code and delete any snippet. Approval notes are public with approved code. Staff access does not include private conversations outside their own rooms.</p>
  <small>Only a Firebase project operator can change staff ranks.</small>`)
 }
@@ -1078,31 +1328,16 @@ function openSnippet(id){
 }
 let previous=''
 function safeDecode(key){try{return decodeURIComponent(key||'')}catch{return ''}}
-function studioBar(page,setupMode=false){
- const nav=$('nav'),user=$('#user')
- const routes={discover:'Discover',code:'Code',staff:'Staff',messages:'Chats',store:'Store'}
- if(admin())routes.admin='Admin'
- if(page==='wallet')page='store'
- nav.style.setProperty('--links',Object.keys(routes).length)
- const active=Object.hasOwn(routes,page)?page:'discover'
- const links=setupMode?'':Object.entries(routes).map(([id,label])=>
-  `<a href="#${id}" ${id===active?'class="active" aria-current="page"':''}>${icon(id)}${label}</a>`).join('')
- const themeButton=btn(icon('palette'),'themes','theme-switch','','Choose theme')
- const account=uid?btn(pic(profiles[uid],'mini')+`<span class="who"><b>${esc(profiles[uid]?.name||'Account')}</b><small>${esc(rank(uid))}</small></span>`+icon('down'),'account','identity','','Account menu'):
- btn('Sign in','login','flat')+btn('Sign up','join','primary')
- const controls=(uid?'':themeButton)+(setupMode?btn('Setup guide','guide','primary'):account)
- // Keep focus stable when live data changes elsewhere on the page.
- if(nav._links!==links){nav.innerHTML=links;nav._links=links}
- if(user._controls!==controls){user.innerHTML=controls;user._controls=controls}
-}
+function studioBar(page,setupMode=false){drawHeader(page,setupMode)}
 function render(force=false){
  const [page,key]=location.hash.slice(1).split('/')
  studioBar(page)
- $('footer').textContent='Sophos Studios'
+ footer()
  let token=uid+'|'+location.hash
- if(!force&&previous===token&&($('.editor')||$('#composer'))) {if($('#composer'))roomList();return}
+ if(!force&&previous===token&&($('.editor')||$('#composer'))) {if($('#composer'))refreshRoom();return}
  previous=token;releaseFiles();stopMessages();stopMessages=()=>{}
- if(page==='apply')jobsPage()
+ if(Object.hasOwn(docs,page))infoPage(page)
+ else if(page==='apply')jobsPage()
  else if(page==='store'||page==='wallet')storePage(page==='wallet')
  else if(page==='admin')adminPage()
  else if(page==='profile')portfolio(safeDecode(key))
@@ -1116,6 +1351,10 @@ document.addEventListener('click',async e=>{
  let b=e.target.closest('[data-act]');if(!b)return
  const {act,id}=b.dataset
  try{switch(act){
+ case 'moreMenu':moreMenu();break
+ case 'groupInfo':groupPanel(id);break
+ case 'leaveRoom':case 'eraseRoom':await exitRoom(id,act==='eraseRoom');break
+ case 'suspend':case 'resetMember':case 'removeMember':await moderate(act,id);break
  case 'guide':$('#setup').open=true;$('#setup > ol').scrollIntoView({block:'start'});break
  case 'close':modal.close();break
  case 'themes':customize();break
@@ -1151,7 +1390,7 @@ document.addEventListener('click',async e=>{
  case 'detectDevices':await detectDevices();break
  case 'shape':statusSettings();break
  case 'editQs':case 'applyJob':case 'viewJob':case 'acceptJob':case 'declineJob':case 'evidence':await jobAction(act,id);break
- case 'logout':modal.close();location.hash='discover';await auth.signOut();break
+ case 'logout':modal.close();if(meeting)await Promise.race([leaveMeeting(meeting).catch(()=>{}),new Promise(r=>setTimeout(r,1500))]);location.hash='discover';await auth.signOut();break
  case 'edit':edit();break
  case 'editor':if(uid)location.hash='code/new';else login();break
  case 'open':openSnippet(id);break
@@ -1164,6 +1403,7 @@ document.addEventListener('click',async e=>{
  }}catch(err){notice(err.message)}
 })
 modal.addEventListener('click',e=>{if(e.target.closest('a'))modal.close()})
+$('.skip').onclick=e=>{e.preventDefault();main.focus()}
 window.onhashchange=()=>{if(!db||!auth)return;modal.close();render(true);window.scrollTo(0,0)}
 
 </script><script>
@@ -1499,9 +1739,7 @@ function syncAlerts(){
 }
 
 function roomName(r){return r.name||contactName(r.members.find(m=>m!==uid))}
-function roomList(){
- $('#rooms').innerHTML=Object.entries(rooms).map(([id,r])=>`<a class="chip ${location.hash==='#messages/'+encodeURIComponent(id)?'selected':''}" href="#messages/${encodeURIComponent(id)}">${icon('messages')}${esc(roomName(r))}</a>`).join('')||'<small>No conversations yet</small>'
-}
+function roomList(){conversationList()}
 function chatPage(id){
  if(!uid){main.innerHTML=empty('Sign in to start a conversation.'+btn('Sign in','login','flat'));return}
  id=safeDecode(id);let r=Object.hasOwn(rooms,id)&&rooms[id]
@@ -1509,15 +1747,17 @@ function chatPage(id){
  roomList()
  if(!r){$('#chat').innerHTML=empty('Choose a conversation or start a new chat.');return}
  const other=r.members.find(m=>m!==uid)
- $('#chat').innerHTML=`<div class="row split chatHead"><a class="chatBack" href="#messages" aria-label="Back to conversations">‹ Chats</a><h3 id="chatTitle">${esc(roomName(r))}</h3><div class="row flow">${btn(icon('pencil')+'<span class="actionLabel">Nicknames</span>','nicknames','',id,'Nicknames')}${btn(icon('palette')+'<span class="actionLabel">Customize</span>','chat-look','',id,'Customize')}${!r.name?btn(icon('phone')+'<span class="actionLabel">Voice</span>','call','',id,'Voice call')+btn(icon('camera')+'<span class="actionLabel">Video</span>','videoCall','primary',id,'Video call'):''}</div></div>
- <small class="participants">${r.members.map(m=>esc(contactName(m))).join(', ')}</small><div id="messages"></div>
+ $('#chat').innerHTML=`<div class="row split chatHead"><a class="chatBack" href="#messages" aria-label="Back to conversations">‹ Chats</a>${r.name?`<button type="button" data-act="groupInfo" data-id="${esc(id)}" id="chatTitle" aria-label="Group details">${icon('group')}<span>${esc(r.name)}</span>${icon('down')}</button>`:`<h3 id="chatTitle">${esc(roomName(r))}</h3>`}<div class="row flow">${btn(icon('pencil')+'<span class="actionLabel">Nicknames</span>','nicknames','',id,'Nicknames')}${btn(icon('palette')+'<span class="actionLabel">Customize</span>','chat-look','',id,'Customize')}${!r.name?btn(icon('phone')+'<span class="actionLabel">Voice</span>','call','',id,'Voice call')+btn(icon('camera')+'<span class="actionLabel">Video</span>','videoCall','primary',id,'Video call'):''}</div></div>
+ <small class="participants">${r.name?esc(r.members.length+' members · '+contactName(r.creator)+' is group admin'):r.members.map(m=>esc(contactName(m))).join(', ')}</small><div id="messages"></div>
  <small id="readBar" aria-live="polite"></small><button type="button" id="pendingFile" hidden></button>
  <form id="composer" class="row"><input class="grow" autocomplete="off" placeholder="Message…" name="text" maxlength="3000"><input id="uploadChat" type="file" accept="${allowedTypes.join(',')}"><button type="button" class="attach" title="Attach media or PDF up to 4 MB" aria-label="Attach file">${icon('clip')}</button>${btn('♥','love','loveKey','','Insert <3 for a heart animation')}<button class="primary">Send</button></form>`
+ $('#chat').classList.toggle('groupRoom',!!r.name)
  $('#composer .attach').onclick=()=>$('#uploadChat').click()
  paint('chat-'+id,$('#chat'))
  const path='rooms/'+id+'/messages'
- stopMessages=trackRoom(id,path)
- bindComposer(id,path)
+ const stopTrack=trackRoom(id,path),stopMeetWatch=r.name?watchMeeting(id):()=>{}
+ stopMessages=()=>{stopTrack();stopMeetWatch()}
+ bindComposer(id,path);updateMute()
 }
 async function createRoom(ids,name=''){
  const members=[uid,...ids]
@@ -1528,10 +1768,8 @@ async function createRoom(ids,name=''){
 async function chatAction(act,id){
  if(!uid)return login()
  if(act==='dm')return createRoom([id])
- if(act==='group')popup('New conversation',field('Group name (required for groups)','name','','text','maxlength="60"')+'<p>Select one person for a DM or multiple for a group.</p>'+Object.keys(profiles).filter(k=>k!==uid).map(k=>`<label class="row"><input type="checkbox" name="people" value="${esc(k)}">${pic(profiles[k],'mini')}${esc(profiles[k].name)}</label>`).join('')+'<button class="primary">Create chat</button>',async(d,f)=>{
- let ids=new FormData(f).getAll('people')
- if(!ids.length||ids.length>19||ids.length>1&&!d.name.trim())throw Error('Choose 1–19 people and name your group.')
- await createRoom(ids,ids.length>1?d.name.trim():'')})
+ if(act==='group')return newConversation()
+ if(act==='present')return present(current)
  if(act==='flip'&&current?.camera)await nextCamera(current)
  if(act==='callWall')callWall(current)
  if(act==='callChat'&&current){
@@ -1542,9 +1780,9 @@ async function chatAction(act,id){
  if(act==='dock'&&current){current.mini=!current.mini;callBar(current.phase)}
  if(act==='camera'&&current?.started&&current.videoSender)await cameraSwitch(current,!current.camera)
  if(act==='call'||act==='videoCall'){
- if(current)return notice('End the current call first.')
+ if(current||meeting)return notice('End the current call first.')
  const room=rooms[id]
- if(!room||room.members.length!==2)return notice('Choose a direct conversation.')
+ if(!room||room.name||room.members.length!==2)return notice('Choose a direct conversation.')
  const c=callSession(db.collection('calls').doc(),room.members.find(m=>m!==uid),id)
  c.video=act==='videoCall';c.share=c.video
  await connectVoice(c)
@@ -1795,22 +2033,22 @@ function meterTick(c){
 let current=null,stopIncoming=()=>{}
 function meters(prefix){return `<div class="voiceLevels"><label>Mic<progress id="${prefix}micBar" max="100" value="0"></progress></label><label>Incoming<progress id="${prefix}inBar" max="100" value="0"></progress></label><span id="${prefix}voiceState"></span></div>`}
 function cameraStatus(c){
- if(c.signal?.readyState==='open')c.signal.send(c.camera?'on':'off')
+ if(c.signal?.readyState==='open')c.signal.send(c.display?'screen':c.camera?'on':'off')
 }
 function setupCameraStatus(c){
  const signal=c.signal=c.pc.createDataChannel('camera-state',{negotiated:true,id:4})
  signal.onopen=()=>cameraStatus(c)
- signal.onmessage=e=>{if(current!==c)return;c.peerPaused=e.data==='off';if(!c.peerPaused&&!c.video){c.video=true;callBar(c.phase)}else showFeed(c)}
+ signal.onmessage=e=>{if(current!==c)return;c.peerScreen=e.data==='screen';c.peerPaused=e.data==='off';if(!c.peerPaused&&!c.video){c.video=true;callBar(c.phase)}else showFeed(c)}
 }
 function showFeed(c){
  if(!c.video||c!==current)return
  const remote=$('#remoteFeed'),self=$('#selfFeed')
  if(!remote||!self)return
- for(const [el,stream] of [[remote,c.remoteVideo],[self,c.camera]]){
+ for(const [el,stream] of [[remote,c.remoteVideo],[self,c.display||c.camera]]){
  const t=stream?.getVideoTracks()[0]
  const visible=!!t&&t.readyState!=='ended'&&!t.muted&&!(el===remote&&c.peerPaused)
  el.hidden=!visible
- if(el===self)el.style.transform=t?.getSettings?.().facingMode==='environment'?'none':'scaleX(-1)'
+ el.classList.toggle('presenting',!!(el===self?c.display:c.peerScreen));el.title='Double click for full screen';el.ondblclick=()=>el.requestFullscreen?.().catch(()=>{});if(el===self)el.style.transform=c.display||t?.getSettings?.().facingMode==='environment'?'none':'scaleX(-1)'
  el.muted=true
  if(el.srcObject!==(stream||null))el.srcObject=stream||null
  if(visible)el.play().catch(()=>{if(el.isConnected)notice('Tap the video to start playback.')})
@@ -1824,7 +2062,7 @@ function receiveVideo(c,t){
  showFeed(c)
 }
 async function cameraSwitch(c,enable,device="",facing=""){
- if(current!==c||!c.videoSender||c.changing)return
+ if(current!==c||!c.videoSender||c.changing||c.display)return
  c.changing=true
  let fresh
  try{
@@ -1878,9 +2116,10 @@ function callBar(phase){
  ${c.video?'<video id="remoteFeed" autoplay muted playsinline hidden></video><video id="selfFeed" aria-label="Your camera" autoplay muted playsinline hidden></video>':''}
  </div>
  ${live?meters('')+'<button id="fixInput" type="button" hidden data-act="audioSettings">Fix mic</button>':''}
+ ${c.display?'<strong class="sharing">Sharing your screen</strong>':''}
  <div class="callActions">
  ${incoming?btn(icon(c.video?'camera':'phone')+(c.video?'Answer video':'Answer'),'answer','accept',id)+(c.video?btn('Audio only','answerAudio','',id):''):''}
- ${live?tool('mic',muted?'Unmute':'Mute','mute',muted?'disabledMedia':'')+ (c.videoSender?tool('camera',c.camera?'Stop video':'Start video','camera',c.camera?'':'disabledMedia')+(c.camera?tool('flip','Switch','flip'):''):'')+tool('speaker',c.deaf?'Unmute them':'Mute them','deafen',c.deaf?'disabledMedia':'')+tool('tune','Settings','audioSettings'):''}
+ ${live?tool('mic',muted?'Unmute':'Mute','mute',muted?'disabledMedia':'')+ (c.videoSender&&!c.display?tool('camera',c.camera?'Stop video':'Start video','camera',c.camera?'':'disabledMedia')+(c.camera?tool('flip','Switch','flip'):''):'')+(c.videoSender&&canPresent()?tool('monitor',c.display?'Stop sharing':'Share screen','present',c.display?'primary':''):'')+tool('speaker',c.deaf?'Unmute them':'Mute them','deafen',c.deaf?'disabledMedia':'')+tool('tune','Settings','audioSettings'):''}
  ${c.blocked?btn('Play audio','speaker','accept'):''}
  ${tool('hang',incoming?'Decline':'End','end','endCall')}</div>`
  showFeed(c);updateClock();styleCall(c).catch(()=>{})
@@ -1892,7 +2131,7 @@ function updateClock(){
 }
 function clearCall(c=current,reason=''){
  if(!c||current!==c)return
- recordEnd(c);current=null;stopRing()
+ stopMedia(c.display);recordEnd(c);current=null;stopRing()
  clearTimeout(c.timer);clearTimeout(c.lost);clearInterval(c.clock);c.stop?.()
  clearInterval(c.meters);clearInterval(c.stats)
  if(c.settings&&modal.open)modal.close()
@@ -1900,7 +2139,7 @@ function clearCall(c=current,reason=''){
  c.camera?.getTracks().forEach(t=>t.stop());c.remoteVideo?.getTracks().forEach(t=>t.stop())
  dropBoost(c.boost);c.pc?.close();c.stream?.getTracks().forEach(t=>t.stop())
  const a=$('#callAudio');a.srcObject=null;a.muted=false;$('#phone').innerHTML=''
- if(c.sent)sound('end').catch(()=>{})
+ setTimeout(openGift,600);if(c.sent)sound('end').catch(()=>{})
  if(reason)notice(reason)
 }
 function closeCall(){stopIncoming();stopIncoming=()=>{};hangup()}
@@ -1937,7 +2176,7 @@ function observeCall(c){
 function watchCalls(){
  const who=uid
  stopIncoming=db.collection('calls').where('to','==',who).onSnapshot({includeMetadataChanges:true},s=>{
- if(current||who!==uid||s.metadata.fromCache)return
+ if(current||meeting||who!==uid||s.metadata.fromCache)return
  const doc=s.docs.find(d=>!d.data().answer&&d.data().at?.toMillis()>Date.now()-60000)
  if(!doc)return
  const {from,room,offer,at,video}=doc.data()
@@ -2119,10 +2358,11 @@ function shopSubs(){
  if(!uid)return
  const w=db.collection('wallets').doc(uid)
  const watch=(query,apply)=>privateSubs.push(query.onSnapshot(s=>{apply(s);redrawShop()},e=>notice(e.message)))
- watch(w,s=>balance=s.data()?.balance||0)
+ watch(w,s=>{balance=s.data()?.balance||0;studioBar(location.hash.slice(1).split('/')[0])})
+ if(admin())watch(db.collection('restrictions'),s=>limited=Object.fromEntries(s.docs.map(d=>[d.id,d.data()])))
  watch(w.collection('owned'),s=>owned=Object.fromEntries(s.docs.map(d=>[d.id,true])))
- watch(db.collection('transfers').where('parties','array-contains',uid),s=>ledger=s.docs.map(d=>d.data()).filter(x=>x.target===uid||x.product).map(x=>({title:x.product?products[x.product]?.title||'Asset sale':'Studio grant',at:x.at,amount:x.target===uid?x.amount:-x.amount})).sort((a,b)=>b.at-a.at).slice(0,50))
- watch(db.collection('mutes').doc(uid),s=>{mineMuted=s.exists;if(location.hash.startsWith('#code'))render()})
+ watch(db.collection('transfers').where('parties','array-contains',uid),s=>{queueGifts(s);ledger=s.docs.map(d=>d.data()).filter(x=>x.target===uid||x.product).map(x=>({title:x.product?products[x.product]?.title||'Asset sale':'Studio grant',at:x.at,amount:x.target===uid?x.amount:-x.amount})).sort((a,b)=>b.at-a.at).slice(0,50)})
+ watch(db.collection('mutes').doc(uid),s=>{mineMuted=s.exists;updateMute();if(location.hash.startsWith('#code'))render()})
  if(admin())watch(db.collection('mutes'),s=>mutedUsers=Object.fromEntries(s.docs.map(d=>[d.id,true])))
 }
 function downloadBlob(blob,name){
@@ -2149,14 +2389,14 @@ function adminPage(){
  const input=$('#adminFilter');input.value=q;if(focus)input.focus()
  input.oninput=()=>{
  const match=t=>t.toLowerCase().includes(input.value.toLowerCase())
- $('#membersList').innerHTML=Object.entries(profiles).filter(([k,p])=>match(p.name+' '+k)).map(([k,p])=>`<div class="manageRow">${pic(p,'mini')}<div class="grow"><strong>${esc(p.name)}</strong><br><small>${esc(rank(k))}${mutedUsers[k]?' · Muted':''}</small></div>${btn('Manage','manage','',k)}</div>`).join('')||'<small>No members found</small>'
+ $('#membersList').innerHTML=Object.entries(profiles).filter(([k,p])=>match(p.name+' '+k)).map(([k,p])=>`<div class="manageRow">${pic(p,'mini')}<div class="grow"><strong>${esc(p.name)}</strong><br><small>${esc(rank(k))}${mutedUsers[k]?' · Muted':''}${limited[k]?' · Suspended':''}</small></div>${btn('Manage','manage','',k)}</div>`).join('')||'<small>No members found</small>'
  $('#snipList').innerHTML=Object.entries(snippets).filter(([k,s])=>match(s.title+' '+(profiles[s.author]?.name||''))).map(([k,s])=>`<div class="manageRow"><div class="grow"><strong>${esc(s.title)}</strong><br><small>${esc(profiles[s.author]?.name||'Member')} · ${esc(s.status)}</small></div>${btn('View','open','',k)}${btn('Delete','delete','flat',k)}</div>`).join('')||'<small>No snippets found</small>'
  };input.oninput()
 }
 async function shopAction(act,k,b){
  if(act==='manage'&&admin()){
  const p=profiles[k],token=crypto.randomUUID()
- popup('Manage member',`<div class="row">${pic(p)}<div><h3>${esc(p.name)}</h3><small>${esc(rank(k))} · ${esc(k)}</small></div></div><a class="chip" href="#profile/${encodeURIComponent(k)}">View public profile ↗</a>${btn('Preview account menu','previewAccount','',k)}${btn(mutedUsers[k]?'Restore snippet posting':'Mute snippet posting','mutePost','',k)}<p>Muting blocks new submissions and keeps existing work visible.</p>${field('Grant studio credits','amount','','number','min="1" max="1000000" step="1" required')}<button class="primary">Grant credits</button>`,async d=>{
+ popup('Manage member',`<div class="row">${pic(p)}<div><h3>${esc(p.name)}</h3><small>${esc(rank(k))} · ${esc(k)}</small></div></div><a class="chip" href="#profile/${encodeURIComponent(k)}">View public profile ↗</a>${btn('Preview account menu','previewAccount','',k)}${moderationButtons(k)}${field('Gift Studio Credits','amount','','number','min="1" max="1000000" step="1" required')}<button class="primary">Send gift</button>`,async d=>{
  if(!confirm('Grant '+credits(d.amount)+' to '+p.name+' ('+k+')?'))return
  await rpc('grant',k,{amount:+d.amount,token});modal.close();notice('Credits added.')
  })
@@ -2235,7 +2475,7 @@ function startSync(){
  if($('#composer')){
  const key=safeDecode(location.hash.split('/')[1]),r=rooms[key]
  paint('chat-'+key,$('#chat'));roomList()
- if(r)$('#chatTitle').textContent=roomName(r)
+ if(r)($('#chatTitle span')||$('#chatTitle')).textContent=roomName(r)
  }else if(!$('.editor'))render()
  if(current)callBar(current.phase)
  if(JSON.stringify(packed())!==lastCloud)syncNow()
@@ -2302,6 +2542,12 @@ async function loadAttachment(k,b){
  el.onloadedmetadata=el.onload=()=>el.scrollIntoView({block:'nearest'})
  }finally{b.disabled=false}
 }
+function updateMute(){
+ const form=$('#composer')
+ if(!form)return
+ form.querySelectorAll('input,button').forEach(x=>x.disabled=mineMuted)
+ form.elements.text.placeholder=mineMuted?'Posting is muted':'Message…'
+}
 function bindComposer(id,path){
  const form=$('#composer'),picker=$('#uploadChat'),label=$('#pendingFile')
  picker.onchange=()=>{label.hidden=!picker.files.length;label.textContent=picker.files.length?'×  '+picker.files[0].name+' · '+bytesLabel(picker.files[0].size):''}
@@ -2309,7 +2555,7 @@ function bindComposer(id,path){
  form.onsubmit=async e=>{
  e.preventDefault()
  const input=form.elements.text,file=picker.files[0],text=input.value.trim(),author=uid,send=form.querySelector('.primary')
- if(send.disabled||(!file&&!text))return
+ if(mineMuted||send.disabled||(!file&&!text))return
  const msg={author,text,at:firebase.firestore.FieldValue.serverTimestamp()}
  try{
  send.disabled=input.disabled=picker.disabled=label.disabled=true
@@ -2466,6 +2712,408 @@ function recordEnd(c){
  db.runTransaction(async t=>{
  if(!(await t.get(ref)).exists)t.set(ref,{author,text,at:firebase.firestore.FieldValue.serverTimestamp()})
  }).catch(()=>notice('Could not save call duration.'))
+}
+
+const tabs=[
+ ['edit','user','Edit profile',['Edit profile']],
+ ['voiceHome','mic','Voice and Video',['Voice and Video','Call background','Call settings']],
+ ['textHome','messages','Texts and themes',['Texts and themes','Chat appearance']],
+ ['themes','palette','Theme',['Studio appearance']],
+ ['sounds','speaker','Sounds',['Sounds & alerts']],
+ ['shape','heart','Status icon',['Status icon']],
+ ['permissions','staff','Permissions',['Account permissions']]
+]
+function dialogLayout(title,html){
+ const t=tabs.find(x=>x[3].includes(title))
+ const settings=uid&&t
+ modal.className=settings?'preferencesPanel':''
+ modal.setAttribute('aria-labelledby','popupTitle')
+ const top=`<div class="popupTop"><div><small>${settings?'Settings':'Sophos Studios'}</small><h2 tabindex="-1" id="popupTitle">${title}</h2></div>${btn(icon('x'),'close','flat','','Close')}</div>`
+ const side=settings?`<aside class="prefSide"><div class="prefName">${pic(profiles[uid],'mini')}<div><b>${esc(profiles[uid]?.name||'My account')}</b><small>${esc(rank(uid))}</small></div></div>${tabs.map(([key,symbol,name])=>`<button type="button" data-act="${key}" ${key===t[0]?'aria-current="page"':''}>${icon(symbol)}${name}</button>`).join('')}</aside>`:''
+ modal.innerHTML=side+'<section class="popupPane">'+top+'<form class="stack">'+html+'<div class="error" role="alert"></div></form></section>'
+ if(!modal.open)modal.showModal()
+ modal.scrollTop=0
+ $('#popupTitle').focus({preventScroll:true})
+ const active=$('.prefSide [aria-current]')
+ if(active&&innerWidth<=760)active.parentNode.scrollLeft=active.offsetLeft-16
+}
+function drawHeader(page,setup){
+ const nav=$('nav'),user=$('#user'),bar=$('#topBar')
+ const entries=[['discover','Discover'],['messages','Chats'],['code','Code library'],['store','Store'],['wallet','Wallet'],['staff','Staff'],['apply','Applications']]
+ if(admin())entries.push(['admin','Admin'])
+ const label=entries.find(([k])=>k===page)?.[1]||({profile:'Portfolio',terms:'Terms of service',privacy:'Privacy policy',guidelines:'Guidelines',help:'Help center'})[page]||'Discover'
+ const links=entries.map(([key,name],i)=>(i===4?'<small class="navGroup">Community</small>':'')+`<a href="#${key}" ${name===label?'class="active" aria-current="page"':''}>${icon(key)}<span>${name}</span></a>`).join('')
+ const controls=uid?btn(pic(profiles[uid],'mini')+`<span class="who"><b>${esc(profiles[uid]?.name||'Account')}</b><small>${esc(rank(uid))}</small></span>`+icon('down'),'account','identity','','Account menu'):btn('Sign in','login','flat')+btn('Sign up','join','primary')
+ const content=setup?'':'<small class="navGroup">Workspace</small>'+links+'<div class="railEnd">'+btn(icon('tune')+'Settings',uid?'settings':'themes','flat')+'<a href="#help">'+icon('help')+'Help center</a></div>'+btn(icon('more')+'More','moreMenu','flat moreMobile')
+ if(nav._links!==content){nav.innerHTML=content;nav._links=content}
+ const html=setup?btn('Setup guide','guide','primary'):controls
+ if(user._controls!==html){user.innerHTML=html;user._controls=html}
+ const top=setup?'':`<span class="crumb">Studio ${icon('next')} <b>${esc(label)}</b></span><div class="row">${uid?'<a href="#wallet" class="balanceChip" title="Open wallet">'+icon('wallet')+'<span>'+credits(balance)+'</span></a>':''}${btn(icon('tune'),uid?'settings':'themes','flat','','Settings')}</div>`
+ if(bar._html!==top){bar.innerHTML=top;bar._html=top}
+ document.title=label+' · Sophos Studios'
+ document.body.classList.toggle('setupOnly',setup)
+}
+function moreMenu(){
+ popup('Explore',`<div class="moreLinks">${['wallet','staff','apply',...(admin()?['admin']:[]),'help','privacy','terms'].map((key,i)=>`<a class="chip" href="#${key}">${icon(paths[key]?key:'help')}${({wallet:'Wallet · '+credits(balance),staff:'Staff',apply:'Applications',admin:'Admin',help:'Help center',terms:'Terms of service',privacy:'Privacy policy'})[key]}</a>`).join('')}</div>`+menuItem('tune','Settings',uid?'settings':'themes'))
+}
+function footer(){
+ if($('footer').children.length)return
+ $('footer').innerHTML=`<section><strong>Sophos Studios</strong><small>Developer community</small></section><section><a href="#help">Help</a><a href="#guidelines">Guidelines</a><a href="#terms">Terms</a><a href="#privacy">Privacy</a></section>`
+}
+const docs={
+ terms:['Terms of service',['Using the studio','Use your own account. Keep sign-in details private. Follow the community guidelines when sharing code, chatting or making calls.'],['Your work','Share only material you have permission to publish. You keep your rights and allow Sophos Studios to host and display what you share. Respect the license listed with each asset.'],['Store and credits','Studio Credits (SC) are in-site points with no cash value. Purchases deduct the displayed price and credit the seller. Download purchases from Wallet. File checks cannot verify quality or safety. Contact staff if a download fails or differs from its description.'],['Moderation','Staff can restrict posting or suspend access. A founder may remove an account. You can ask staff to review a decision. Access may pause if service quotas are reached.']],
+ privacy:['Privacy policy',['Public information','Visitors can see public profiles, availability, linked socials, staff ranks, approved snippets and store listings. Keep personal details out of public fields.'],['Account and communication','Firebase Authentication handles sign-in. Firestore stores preferences, uploads, messages, read acknowledgements, call setup data, applications and wallet records. Room members can see messages, attachments and call duration entries. Messages are not end-to-end encrypted. Project operators can access stored records.'],['Voice and video','Calls use WebRTC. Your network address may be visible to other participants or a relay. Your shared screen is visible to everyone in the call, including later arrivals. This site does not record your call audio, screen or video. Participants can still make their own recordings.'],['Devices and hosting','Your browser caches preferences and media locally. Hosting and Firebase providers process network requests.'],['Retention and requests','Leaving a group ends your access. Deleting a group removes it for all members. Stored messages, files, purchases and moderation records can remain until a project operator removes them. Ask staff to correct or remove data.']],
+ guidelines:['Community guidelines',['Respect people','No harassment, impersonation, threats, unwanted calls or sharing another person’s private information.'],['Share responsibly','Do not post passwords, private keys, malicious files or work you do not have permission to share. Review code before running it.'],['Trade fairly','Describe each asset, license and required tools accurately. Report broken downloads or misleading listings to staff.']],
+ help:['Help center',['My account','Choose your profile and open Settings to edit your portfolio, sound, appearance and call devices. Use Forgot password on the sign-in screen to request a reset link.'],['Group chats','In Chats, select New chat and choose Group. Open the group header to see members. The creator can rename it, transfer ownership by leaving, or delete it for everyone.'],['Group calls','Choose Voice or Video in a group, or Join when a call is live. Up to four people can join. Select Leave before closing your tab. The host or group admin can end the call for everyone and clear disconnected participants by ending a stale call.'],['Sharing your screen','On a supported browser, choose Share screen during a call. Select a tab, window or screen. Everyone in the call can see it, including new arrivals. Microphone audio continues. Stop sharing to restore your previous video.'],['Credits and gifts','Open Wallet to see your Studio Credits, recent gifts and purchased files. A gift is already credited when you receive it.'],['Review and support','Open Staff, choose a staff member and select Message. Include the page name and what happened. If you cannot sign in, use a staff member’s public contact link. Never send passwords or codes.']]
+}
+function infoPage(page){
+ const [title,...sections]=docs[page]
+ main.innerHTML=`<article class="reading"><div class="eyebrow">Sophos Studios</div><h1>${title}</h1>${sections.map(([h,p])=>`<section><h2>${h}</h2><p>${p}</p></section>`).join('')}<a class="chip" href="#staff">Contact staff →</a></article>`
+}
+function conversationList(){
+ $('#rooms').innerHTML=[true,false].map(group=>{
+ const list=Object.entries(rooms).filter(([id,r])=>!!r.name===group)
+ return list.length?`<small class="listLabel">${group?'Groups':'Direct messages'} · ${list.length}</small>`+list.map(([id,r])=>`<a class="roomLink ${location.hash==='#messages/'+encodeURIComponent(id)?'here':''}" href="#messages/${encodeURIComponent(id)}">${group?'<i class="groupIcon">'+icon('group')+'</i>':pic(profiles[r.members.find(x=>x!==uid)],'mini')}<span>${esc(roomName(r))}${group?'<small>'+r.members.length+' members</small>':''}</span></a>`).join(''):''
+ }).join('')||'<small>No chats yet. Choose New chat to begin.</small>'
+}
+function newConversation(){
+ const people=Object.keys(profiles).filter(k=>k!==uid)
+ popup('New chat',`<div class="choice"><label><input type="radio" name="mode" value="dm" checked>Direct</label><label><input type="radio" name="mode" value="group">Group</label></div><label id="groupName" hidden>Group name<input name="name" maxlength="60" placeholder="Studio team"></label><input id="findContact" aria-label="Search members" placeholder="Search members"><div class="pickPeople">${people.map(k=>`<label class="row"><input type="checkbox" name="people" value="${esc(k)}">${pic(profiles[k],'mini')}${esc(profiles[k].name)}</label>`).join('')||'<p>No other members yet.</p>'}</div><button class="primary">Start chat</button>`,async(d,f)=>{
+ const ids=new FormData(f).getAll('people')
+ if(!ids.length||ids.length>19)throw Error('Select 1–19 people.')
+ if(d.mode==='group'&&!d.name.trim())throw Error('Give your group a name.')
+ if(d.mode==='dm'&&ids.length!==1)throw Error('Select one person for a direct message.')
+ await createRoom(ids,d.mode==='group'?d.name.trim():'')
+ })
+ const f=$('dialog form')
+ f.onchange=()=>{
+ if(f.querySelectorAll('[name=people]:checked').length>1)f.elements.mode.value='group'
+ $('#groupName').hidden=f.elements.mode.value!=='group'
+ }
+ $('#findContact').oninput=e=>{for(const el of f.querySelectorAll('.pickPeople label'))el.hidden=!el.textContent.toLowerCase().includes(e.target.value.toLowerCase())}
+}
+function groupPanel(id){
+ const r=rooms[id];if(!r?.name)return
+ const owner=r.creator===uid
+ popup('Group details',`<div class="groupIntro">${icon('group')} <strong>${esc(r.name)}</strong></div>${owner?field('Group name','name',r.name,'text','required maxlength="60"')+'<button class="primary">Save name</button>':''}<div class="listLabel">${r.members.length} members</div><div class="pickPeople">${r.members.map(m=>`<a class="row" href="#profile/${encodeURIComponent(m)}">${pic(profiles[m],'mini')}${esc(contactName(m))}${m===r.creator?'<small>Group admin</small>':''}</a>`).join('')}</div>${owner&&r.members.length>1?'<label>Transfer ownership when leaving<select id="successor">'+r.members.filter(x=>x!==uid).map(x=>'<option value="'+esc(x)+'">'+esc(contactName(x))+'</option>').join('')+'</select></label>':''}${r.members.length>1?btn('Leave group','leaveRoom','danger',id):''}${owner?btn('Delete group for everyone','eraseRoom','danger',id):''}`,async d=>{
+ if(!owner||!d.name.trim())throw Error('Enter a group name.')
+ await db.collection('rooms').doc(id).update({name:d.name.trim()});modal.close()
+ })
+}
+async function exitRoom(id,erase){
+ const room=rooms[id],next=$('#successor')?.value
+ if(!room?.name)return
+ if(!confirm(erase?'Remove this group and its history from everyone’s chat list? Stored data may remain in Firebase.':'Leave '+room.name+'? You will lose access to the messages.'+(next?' The selected member will become group admin.':'')))return
+ if(meeting?.id===id)await leaveMeeting(meeting)
+ else {const live=(await liveRef(id).get()).data();if(live?.people[uid])await exitMeet(id,false,live.epoch,live.people[uid])}
+ const ref=db.collection('rooms').doc(id)
+ if(erase)await ref.set({members:[],deleted:true})
+ else await ref.update({members:firebase.firestore.FieldValue.arrayRemove(uid),...(room.creator===uid?{creator:next}:{})})
+ modal.close();location.hash='messages'
+}
+function refreshRoom(){
+ const id=safeDecode(location.hash.split('/')[1]),r=rooms[id]
+ if(!r){modal.close();location.hash='messages';return}
+ conversationList();($('#chatTitle span')||$('#chatTitle')).textContent=roomName(r)
+ const list=$('#chat .participants')
+ if(list)list.textContent=r.name?r.members.length+' members · '+contactName(r.creator)+' is group admin':r.members.map(contactName).join(', ')
+}
+
+
+let limited={},stopRestriction=()=>{},giftSeen=new Set(),gifts=[],showingGift=false
+function permitted(k){return admin()&&uid!==k&&!['Founder','Co-Founder'].includes(rank(k))&&(rank(k)!=='Admin'||founder())}
+function watchAccount(){
+ stopRestriction();limited={};gifts=[];giftSeen.clear();showingGift=false
+ if(!uid)return
+ const me=uid
+ stopRestriction=db.collection('restrictions').doc(uid).onSnapshot(s=>{
+ if(s.exists&&uid===me){
+ const message=s.data().state==='removed'?'This studio account has been removed.':'Your account is suspended. Contact staff to appeal.'
+ modal.close();auth.signOut().finally(()=>{location.hash='help';notice(message)})
+ }
+ },e=>notice(e.message))
+}
+function moderationButtons(k){
+ if(!permitted(k))return '<small>Protected account</small>'
+ return `<div class="modTools">${btn(mutedUsers[k]?'Restore posting':'Mute posting','mutePost','',k)}${btn(limited[k]?'Resume account':'Suspend account','suspend','',k)}${btn('Send password reset','resetMember','',k)}${founder()&&rank(uid)==='Founder'?btn('Remove studio account','removeMember','danger',k):''}</div>
+ <small>Mute stops new posts, messages, applications and profile edits. Suspension blocks signed-in studio access.</small>${rank(uid)==='Founder'?'<small>IP blocking is unavailable on GitHub Pages. You can remove the studio profile and restrict its UID here.</small>':''}`
+}
+async function moderate(action,k){
+ if(!permitted(k))throw Error('Protected account.')
+ const ref=db.collection('restrictions').doc(k),name=profiles[k]?.name||k
+ if(action==='suspend'){
+ if(!confirm((limited[k]?'Resume access for ':'Suspend studio access for ')+name+'?'))return
+ if(limited[k])await ref.delete()
+ else await ref.set({state:'suspended',at:stamp(),by:uid})
+ modal.close();return
+ }
+ if(action==='resetMember'){
+ popup('Send reset email',`<p>Enter the verified email supplied by ${esc(name)}. Firebase sends a recovery link to the address entered. This site cannot look it up or confirm it belongs to this member.</p>`+field('Account email','email','','email','required autocomplete="off"')+'<button class="primary">Send recovery link</button>',async d=>{
+ await auth.sendPasswordResetEmail(d.email.trim());modal.close();notice('If registered, this address will receive a link.')
+ })
+ return
+ }
+ if(rank(uid)!=='Founder')throw Error('Founder access required.')
+ if(action==='removeMember'){
+ popup('Remove studio account',`<p>Remove ${esc(name)}’s public profile and permanently block this UID. Messages, files and transaction records may remain.</p><p>${'The Firebase login remains. To delete it, locate this UID under Firebase Authentication → Users.'}</p><code>${esc(k)}</code>`+field('Type DELETE to confirm','confirmText','','text','required pattern="DELETE"')+'<button class="danger">Confirm removal</button>',async d=>{
+ if(d.confirmText!=='DELETE')return
+ const batch=db.batch()
+ batch.set(ref,{state:'removed',at:stamp(),by:uid});batch.delete(db.collection('profiles').doc(k))
+ await batch.commit()
+ modal.close();notice('Account removed.')
+ })
+ return
+ }
+}
+function queueGifts(s){
+ const me=uid
+ for(const doc of s.docs){
+ const x=doc.data()
+ if(x.product||x.target!==me||!x.at||giftSeen.has(doc.id)||x.at.toMillis()<Date.now()-7*86400000)continue
+ giftSeen.add(doc.id)
+ const ref=db.collection('wallets').doc(me).collection('opened').doc(doc.id)
+ ref.get().then(r=>{
+ if(!r.exists&&me===uid){gifts.push({ref,x,me});openGift()}
+ }).catch(()=>{})
+ }
+}
+function openGift(){
+ if(!gifts.length||showingGift||modal.open||current||meeting||document.hidden)return
+ const {ref,x,me}=gifts.shift();if(uid!==me)return
+ showingGift=true
+ popup('A gift for you',`<div class="reward"><div class="parcel" aria-hidden="true"><i></i><b></b><span>✦</span></div><strong>+${credits(x.amount)}</strong><p>${esc(profiles[x.by]?.name||'Studio staff')} sent you a gift.</p><small>Already added to your wallet</small></div><a class="primary chip" href="#wallet">View wallet →</a>`)
+ modal.addEventListener('close',()=>{showingGift=false;setTimeout(openGift,500)},{once:true})
+ ref.set({at:stamp()}).catch(()=>{})
+}
+modal.addEventListener('close',()=>setTimeout(openGift,350))
+document.addEventListener('visibilitychange',openGift)
+
+
+let meeting=null
+const liveRef=id=>db.doc('rooms/'+id+'/conference/live')
+const stopMedia=s=>s?.getTracks().forEach(t=>t.stop())
+const gcButton=(a,t,cls='')=>'<button type="button" data-gc="'+a+'" class="'+cls+'">'+t+'</button>'
+const canPresent=()=>!!navigator.mediaDevices?.getDisplayMedia && window.isSecureContext
+function watchMeeting(id){
+ const bar=document.createElement('div')
+ bar.className='meetBar row'
+ $('#messages').before(bar)
+ return liveRef(id).onSnapshot(s=>{
+ const l=s.data(),n=Object.keys(l?.people||{}).length
+ bar.innerHTML='<strong>'+ (l?'Live · '+n+'/4':'Group call')+'</strong>'+
+ (meeting?.id===id?gcButton('show','Open call','primary'):gcButton('join',icon('phone')+(l?'Join':'Voice'),'primary')+gcButton('video',icon('camera')+'Video'))+
+ (l&&meeting?.id!==id&&(l.host===uid||rooms[id]?.creator===uid)?gcButton('end','End','danger'):'')
+ bar.onclick=e=>{const k=e.target.closest('[data-gc]')?.dataset.gc
+ if(k==='end'&&confirm('End this call for everyone?'))exitMeet(id,true,l.epoch).catch(e=>notice(e.message))
+ if(k==='show'&&!meeting){render(true);return}
+ if(k==='show'&&meeting){meeting.small=false;paintMeet(meeting)}
+ if(['join','video'].includes(k))startMeet(id,k==='video',l?.epoch)
+ }
+ },()=>bar.textContent='Group calls unavailable. Check Firestore rules.')
+}
+function callNote(id,text){return db.collection('rooms/'+id+'/messages').add({text,author:uid,at:stamp()}).catch(()=>{})}
+async function startMeet(id,video,expected){
+ if(current||meeting)return notice('Leave your current call first.')
+ if(mineMuted)return notice('Posting is muted.')
+ const m=meeting={id,me:uid,key:crypto.randomUUID(),peers:new Map(),box:document.createElement('section')}
+ m.box.id='groupPhone';m.box.setAttribute('aria-label','Group call')
+ try{
+ try{audioEngine()}catch{}
+ const stream=await micRequest(prefs.inputId)
+ if(meeting!==m)return stopMedia(stream)
+ m.stream=stream
+ try{m.boost=boostBus(stream,prefs.sensitivity||100)}catch{}
+ m.servers=await voiceServers()
+ if(meeting!==m)return
+ const ref=liveRef(id)
+ const created=await db.runTransaction(async tx=>{
+ const data=(await tx.get(ref)).data()
+ if(meeting!==m||uid!==m.me)throw Error('Call canceled.')
+ if(data?.epoch!==expected)throw Error('Call changed. Please join again.')
+ if(data&&!data.people[uid]&&Object.keys(data.people).length>=4)throw Error('All four places are taken.')
+ m.epoch=data?.epoch||crypto.randomUUID()
+ if(data)tx.update(ref,{people:{...data.people,[uid]:m.key}})
+ else tx.set(ref,{host:uid,people:{[uid]:m.key},epoch:m.epoch,started:stamp()})
+ return !data
+ })
+ if(meeting!==m)return
+ if(created)callNote(id,'Group call started · Join from this chat')
+ document.body.append(m.box)
+ m.box.onclick=e=>meetClick(m,e.target.closest('[data-gc]')?.dataset.gc).catch(e=>notice(e.message))
+ m.off=ref.onSnapshot(s=>{
+ const d=s.data()
+ if(meeting!==m)return
+ if(!d||d.epoch!==m.epoch||d.people[uid]!==m.key)return cleanMeet(m)
+ if(Object.keys(d.people).some(u=>!rooms[id]?.members.includes(u))){cleanMeet(m);return notice('Group membership changed. Ask the group admin to end the old call.')}
+ m.data=d
+ for(const [u,p] of m.peers)if(d.people[u]!==p.key)dropPeer(m,u)
+ for(const [u,key] of Object.entries(d.people))if(u!==uid&&!m.peers.has(u))addPeer(m,u,key)
+ paintMeet(m)
+ },()=>cleanMeet(m))
+ if(video)await toggleMeetVideo(m)
+ }catch(e){cleanMeet(m);notice(e.message)}
+}
+function dropPeer(m,u){
+ const p=m.peers.get(u)
+ if(!p)return
+ m.peers.delete(u);p.off?.();p.pc.close();p.audio.srcObject=null
+ p.ref.delete().catch(()=>{})
+}
+function cleanMeet(m){
+ if(meeting!==m)return
+ meeting=null;m.off?.();m.box.remove()
+ for(const u of m.peers.keys())dropPeer(m,u)
+ stopMedia(m.display);stopMedia(m.camera);stopMedia(m.stream);dropBoost(m.boost)
+ setTimeout(openGift,500)
+}
+async function exitMeet(id,end,epoch,key){
+ const ref=liveRef(id),me=uid
+ const m=meeting
+ if(m?.id===id&&m.epoch===epoch)cleanMeet(m)
+ const start=await db.runTransaction(async tx=>{
+ const d=(await tx.get(ref)).data()
+ if(!d||d.epoch!==epoch||key&&d.people[me]!==key)return
+ const people={...d.people};delete people[me]
+ if(end||!Object.keys(people).length){tx.delete(ref);return d.started?.toMillis()}
+ tx.update(ref,{people,host:d.host===me?Object.keys(people)[0]:d.host})
+ })
+ if(start){
+ const t=Math.max(0,Math.round((Date.now()-start)/1000))
+ callNote(id,'Group call ended · '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0'))
+ }
+}
+function leaveMeeting(m){return exitMeet(m.id,false,m.epoch,m.key)}
+window.addEventListener('pagehide',()=>{if(meeting)leaveMeeting(meeting).catch(()=>{});if(current?.display)stopPresent(current)})
+function signalMeet(m,p){
+ if(p.channel.readyState==='open')p.channel.send(m.display?'screen':m.camera?'on':'off')
+}
+function addPeer(m,u,key){
+ const first=m.me<u,pc=new RTCPeerConnection({iceServers:m.servers})
+ const ref=db.doc('rooms/'+m.id+'/signals/'+(first?m.key+'_'+key:key+'_'+m.key))
+ const p={pc,key,ref,audio:new Audio(),state:'Connecting',channel:pc.createDataChannel('video',{negotiated:true,id:4})}
+ m.peers.set(u,p)
+ const alive=()=>meeting===m&&m.peers.get(u)===p
+ const fail=e=>{if(alive()){p.state='Reconnect by rejoining';paintMeet(m);console.warn(e.message)}}
+ p.channel.onopen=()=>signalMeet(m,p)
+ p.channel.onmessage=e=>{p.mode=e.data;paintMeet(m)}
+ pc.onconnectionstatechange=()=>{p.state=pc.connectionState;paintMeet(m)}
+ pc.ontrack=({track})=>{
+ if(track.kind==='audio'){
+ p.audio.volume=prefs.volume??1;p.audio.srcObject=new MediaStream([track])
+ if(prefs.outputId&&p.audio.setSinkId)p.audio.setSinkId(prefs.outputId).catch(()=>{})
+ p.audio.play().catch(()=>{p.blocked=true;paintMeet(m)})
+ }else{p.feed=new MediaStream([track]);track.onmute=track.onunmute=()=>paintMeet(m);paintMeet(m)}
+ }
+ async function send(offer){
+ const mic=m.boost?.track||m.stream.getAudioTracks()[0]
+ pc.addTrack(mic,m.stream)
+ const v=pc.getTransceivers().find(t=>t.receiver.track.kind==='video')||pc.addTransceiver('video')
+ v.direction='sendrecv';p.sender=v.sender
+ await v.sender.replaceTrack((m.display||m.camera)?.getVideoTracks()[0]||null)
+ await pc.setLocalDescription(offer?await pc.createOffer():await pc.createAnswer())
+ await gather(pc)
+ if(!alive())return
+ const sdp=pc.localDescription.sdp
+ if(offer)await ref.set({src:m.me,dst:u,epoch:m.epoch,offer:sdp,answer:''})
+ else await ref.update({answer:sdp})
+ }
+ p.off=ref.onSnapshot(async s=>{
+ const d=s.data()
+ if(!d||!alive()||p.done||d.epoch!==m.epoch||first&&!d.answer)return
+ p.done=true
+ try{
+ await pc.setRemoteDescription(first?{type:'answer',sdp:d.answer}:{type:'offer',sdp:d.offer})
+ if(!first&&alive())await send(false)
+ }catch(e){fail(e)}
+ },fail)
+ if(first)send(true).catch(fail)
+}
+async function useVideo(c,stream){
+ const track=stream?.getVideoTracks()[0]||null
+ const senders=c.peers?[...c.peers.values()].map(p=>p.sender).filter(Boolean):[c.videoSender]
+ await Promise.all(senders.map(s=>s.replaceTrack(track)))
+}
+function updateLive(c){
+ if(c===current){c.video=true;cameraStatus(c);callBar(c.phase)}
+ if(c===meeting){for(const p of c.peers.values())signalMeet(c,p);paintMeet(c)}
+}
+async function toggleMeetVideo(m){
+ if(m.changing||m.display)return
+ m.changing=true
+ let stream
+ try{
+ stream=m.camera?null:await navigator.mediaDevices.getUserMedia({video:prefs.cameraId?{deviceId:{ideal:prefs.cameraId}}:true})
+ if(meeting!==m)return stopMedia(stream)
+ await useVideo(m,stream)
+ if(meeting!==m)return stopMedia(stream)
+ stopMedia(m.camera);m.camera=stream
+ if(stream)stream.getVideoTracks()[0].onended=()=>{if(m===meeting&&m.camera===stream){m.camera=null;updateLive(m)}}
+ updateLive(m)
+ }catch{stopMedia(stream);notice('Camera unavailable. You can still use voice.')}
+ finally{m.changing=false}
+}
+async function stopPresent(c){
+ const stream=c.display
+ if(!stream)return
+ c.display=null;stopMedia(stream)
+ if(c!==current&&c!==meeting)return
+ if(c.camera)c.camera.getVideoTracks()[0].enabled=true
+ try{await useVideo(c,c.camera)}catch{stopMedia(c.camera);c.camera=null;notice('Camera could not resume.')}
+ updateLive(c)
+}
+async function present(c){
+ if(!c||c.changing)return
+ if(c.display)return stopPresent(c)
+ if(!canPresent())return notice('Screen sharing requires a supported browser over HTTPS.')
+ if(c.peers&&!confirm('Everyone in the call, including members who join later, will see your shared screen. Continue?'))return
+ c.changing=true
+ let stream
+ try{
+ stream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:15,max:30}},audio:false})
+ if(c!==current&&c!==meeting)return stopMedia(stream)
+ c.display=stream;if(c.camera)c.camera.getVideoTracks()[0].enabled=false
+ const t=stream.getVideoTracks()[0]
+ t.onended=()=>{if(c.display===stream)stopPresent(c)}
+ await useVideo(c,stream)
+ if(t.readyState==='ended')await stopPresent(c)
+ else updateLive(c)
+ }catch(e){stopMedia(stream);if(stream&&c.display===stream)await stopPresent(c);if(e.name!=='NotAllowedError'&&e.name!=='AbortError')notice('Screen sharing unavailable. Try sharing a window.')}
+ finally{c.changing=false}
+}
+function paintMeet(m){
+ if(m!==meeting||!m.data)return
+ const people=[m.me,...m.peers.keys()]
+ const button=gcButton
+ m.box.className=m.small?'pinned':''
+ m.box.innerHTML='<div class="row"><strong class="grow">'+esc(rooms[m.id]?.name||'Group call')+' · '+people.length+'/4</strong>'+button('size',m.small?'Expand':'Minimize')+'</div>'+
+ (m.display?'<strong class="sharing">Sharing your screen with this group</strong>':'')+
+ '<div class="meetTiles">'+people.map((u,i)=>{
+ const p=m.peers.get(u)
+ return '<article class="'+((p?p.mode==='screen':m.display)?'cast':'')+'">'+pic(profiles[u],'large')+'<video autoplay playsinline muted hidden></video><div><span>'+esc(p?contactName(u):'You')+' · '+esc(p?(p.mode==='screen'?'Sharing':p.state):m.stream.getAudioTracks()[0].enabled?'Mic on':'Muted')+'</span>'+(p?button('audio'+i,p.blocked?'Play audio':p.audio.muted?'Unmute':'Mute'):'')+'</div></article>'
+ }).join('')+'</div><div class="row flow">'+button('mic',icon('mic')+(m.stream.getAudioTracks()[0].enabled?'Mute':'Unmute'))+
+ (!m.display?button('cam',icon('camera')+(m.camera?'Stop video':'Video')):'')+
+ (canPresent()?button('share',icon('monitor')+(m.display?'Stop sharing':'Share screen'),m.display?'primary':''):'')+
+ button('leave','Leave','danger')+([m.data.host,rooms[m.id]?.creator].includes(uid)?button('end','End for all','danger'):'')+'</div>'
+ m.box.querySelectorAll('video').forEach((v,i)=>{
+ const p=m.peers.get(people[i]),s=p?p.feed:m.display||m.camera
+ if(!s||p?.mode==='off'||s.getVideoTracks()[0].muted)return
+ v.hidden=false;v.muted=true;v.srcObject=s;v.play().catch(()=>{})
+ v.title='Open full screen';v.controls=true
+ })
+}
+async function meetClick(m,k){
+ if(!k)return
+ if(k==='size')m.small=!m.small
+ if(k==='mic'){const t=m.stream.getAudioTracks()[0];t.enabled=!t.enabled;if(m.boost)m.boost.track.enabled=t.enabled}
+ if(k==='cam')return toggleMeetVideo(m)
+ if(k==='share')return present(m)
+ if(k==='leave')return leaveMeeting(m)
+ if(k==='end'&&confirm('End the group call for everyone?'))return exitMeet(m.id,true,m.epoch,m.key)
+ if(k.startsWith('audio')){
+ const p=[...m.peers.values()][Number(k.slice(5))-1]
+ if(p.blocked){await p.audio.play();p.blocked=false}else p.audio.muted=!p.audio.muted
+ }
+ paintMeet(m)
 }
 
 start()
