@@ -11,9 +11,11 @@ window.firebaseConfig = {
   messagingSenderId: "150560066754",
   appId: "1:150560066754:web:38638f2029e38fa991ff5b",
   measurementId: "G-5G9JBZF4CH"
+
 };
 </script>
 <script>
+window.useVoiceRelay = false; // Enable after deploying voiceRelay.
 window.iceServers = [{urls:"stun:stun.l.google.com:19302"}];
 </script>
 <style>*{box-sizing:border-box}
@@ -188,6 +190,37 @@ dialog.account-card::backdrop{background:#05050a99;backdrop-filter:blur(8px)}
 .account-inside button[data-act=close]{border-radius:100%}
 .account-photo{position:absolute;aspect-ratio:1;object-fit:cover;border-radius:50%}
 @media(prefers-reduced-motion:no-preference){dialog.account-card[open]{animation:arrive .18s ease-out}@keyframes arrive{from{transform:translateY(9px);opacity:0}}}
+body{background-size:cover;background-position:center;background-attachment:fixed}
+body.wallpaper :is(.panel,.card,.tools>*){background-color:#14151cef;backdrop-filter:blur(12px)}
+body.wallpaper .hero canvas{opacity:.16}
+body.wallpaper .hero{background:transparent}
+body.wallpaper footer{color:white}
+.swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.swatches label{position:relative;cursor:pointer}
+.swatches input{position:absolute;opacity:0;width:1px}
+.swatches span{padding:9px 4px;text-align:center;border:1px solid var(--line);border-radius:10px;font-size:13px;background:#101116}
+.swatches span:before{content:'';display:inline-block;background:var(--sample);width:10px;height:10px;border-radius:50%;margin-right:6px}
+.swatches input:checked+span,.swatches input:focus-visible+span{border-color:var(--sample);color:white}
+input[type=color]{height:36px;padding:2px}input[type=range]{padding:4px;accent-color:var(--red)}
+.wall-demo{border-radius:12px;border:2px solid var(--red);display:grid;padding:24px;background:#11121a center/cover;text-shadow:0 1px 4px black}
+.wall-demo span{font-size:12px}
+.sound-block{border-top:1px solid var(--line);display:grid;gap:6px;grid-template-columns:minmax(0,1fr);padding-top:6px}
+.sound-block input{font-size:12px}
+#chat{background-position:center;background-size:cover}
+#chat .bubble{font-size:var(--chat-size,15px);background:#181921ed;box-shadow:0 2px 8px #0002}
+#chat .mine{background:color-mix(in srgb,var(--red) 19%,#13151e);border-color:color-mix(in srgb,var(--red) 50%,transparent)}
+#chat small{color:#d4d5e2;text-shadow:0 1px 3px #000}
+#rooms a{padding:11px;gap:10px;font-size:14px}
+#rooms .selected{border-color:var(--red);color:white}
+#phone:not(:empty){width:min(94vw,560px);background:#181922;top:auto;bottom:18px;border:1px solid #ffffff23;flex-wrap:wrap;box-shadow:0 8px 40px #000b}
+#phone .grow{min-width:110px;overflow-wrap:anywhere;font-size:14px}
+#phone button{padding:10px}
+#phone .accept{background:#147b54}
+body:has(#phone:not(:empty)){padding-bottom:150px}
+#notice:not(:empty){z-index:10}
+@media(max-width:560px){dialog:not(.account-card){padding:17px}#phone:not(:empty){gap:6px;padding:10px}#phone button{font-size:12px}}
+.primary{color:var(--button-ink,white)}
+#chat .bubble{overflow-wrap:anywhere}
 </style><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDAgNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZmlsbD0iI2ZmMzk0YiIgZD0iTTEwIDNINDBMMzQgMTFIMTRMMTEgMTVIMzBMMzYgMjFMMjUgMzdIMEw2IDI5SDIxTDI1IDIzSDZMMCAxN1oiLz48L3N2Zz4K"></head>
 <body><header><div class="wrap bar"><a class="brand" href="#discover"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDAgNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZmlsbD0iI2ZmMzk0YiIgZD0iTTEwIDNINDBMMzQgMTFIMTRMMTEgMTVIMzBMMzYgMjFMMjUgMzdIMEw2IDI5SDIxTDI1IDIzSDZMMCAxN1oiLz48L3N2Zz4K" width="34" alt=""><strong>Sophos <small>Studios</small></strong></a><nav aria-label="Main navigation"></nav><div id="user"></div></div></header>
 <main class="wrap"></main><footer class="wrap"></footer>
@@ -268,6 +301,43 @@ exports.discordLogin = onRequest({
   }
 });
 </textarea></label></details>
+<details><summary>Voice calls • optional TURN relay</summary>
+<p>Use the HTTPS site in two signed-in browsers. Both people must keep the site open, interact once for sound, and allow the microphone. Direct calls can fail on restrictive networks. For relay support, create a Cloudflare TURN key and deploy the Firebase function below using Node 22 and the Blaze plan. Relay usage and functions can incur charges. Apply quotas and monitoring before public launch.</p>
+<ol><li>Run firebase init functions in a new project folder. Choose your Firebase project, JavaScript, no ESLint, and install dependencies. Copy the code below into functions/index.js. If you already have Discord, save this as functions/relay.js instead, omit initializeApp() and append exports.voiceRelay = require('./relay').voiceRelay to the existing functions/index.js.</li>
+<li>Run firebase functions:secrets:set TURN_KEY_API_TOKEN with your Cloudflare TURN token, then firebase deploy --only functions:voiceRelay. Supply TURN_KEY_ID and VOICE_ORIGIN when prompted. Use only your HTTPS origin such as https://yourname.github.io without a trailing slash or repository path.</li>
+<li>Set window.useVoiceRelay = true at the top of the HTML and publish. Keep the token on the server. Check a call across two networks. The relay returns temporary credentials to signed-in accounts.</li></ol>
+<textarea readonly onclick="this.select()" aria-label="Voice relay function">// Standalone functions/index.js. If combining with discordLogin, initialize the Admin SDK only once.
+const {onRequest}=require(&quot;firebase-functions/v2/https&quot;);
+const {defineSecret,defineString}=require(&quot;firebase-functions/params&quot;);
+const {initializeApp}=require(&quot;firebase-admin/app&quot;);
+const {getAuth}=require(&quot;firebase-admin/auth&quot;);
+initializeApp();
+const token=defineSecret(&quot;TURN_KEY_API_TOKEN&quot;);
+const key=defineString(&quot;TURN_KEY_ID&quot;);
+const origin=defineString(&quot;VOICE_ORIGIN&quot;);
+exports.voiceRelay=onRequest({region:&quot;us-central1&quot;,secrets:[token],maxInstances:3},async(req,res)=&gt;{
+ res.set(&quot;Cache-Control&quot;,&quot;no-store&quot;);
+ if(req.get(&quot;origin&quot;)!==origin.value())return res.status(403).end();
+ res.set(&quot;Access-Control-Allow-Origin&quot;,origin.value());
+ res.set(&quot;Access-Control-Allow-Headers&quot;,&quot;Authorization&quot;);
+ res.set(&quot;Access-Control-Allow-Methods&quot;,&quot;POST, OPTIONS&quot;);
+ if(req.method===&quot;OPTIONS&quot;)return res.status(204).end();
+ if(req.method!==&quot;POST&quot;)return res.status(405).end();
+ try{
+ const match=/^Bearer (.+)$/.exec(req.get(&quot;authorization&quot;)||&quot;&quot;);
+ if(!match)return res.status(401).end();
+ await getAuth().verifyIdToken(match[1],true);
+ }catch{return res.status(401).end()}
+ try{
+ const upstream=await fetch(&quot;https://rtc.live.cloudflare.com/v1/turn/keys/&quot;+key.value()+&quot;/credentials/generate-ice-servers&quot;,{
+ method:&quot;POST&quot;,headers:{Authorization:&quot;Bearer &quot;+token.value(),&quot;Content-Type&quot;:&quot;application/json&quot;},
+ body:JSON.stringify({ttl:7200}),signal:AbortSignal.timeout(7000)});
+ if(!upstream.ok)return res.status(502).end();
+ const {iceServers}=await upstream.json();
+ return res.json({iceServers});
+ }catch{return res.status(502).end()}
+});
+</textarea></details>
 <p>Test with two accounts before inviting members. Voice calls require microphone access on HTTPS and may need a TURN relay on some networks. </p>
 <label class="stack">Firestore rules<textarea readonly spellcheck="false" onclick="this.select()">rules_version = &#x27;2&#x27;;
 service cloud.firestore {
@@ -343,7 +413,7 @@ service cloud.firestore {
 </textarea></label>
 </details>
 
-<dialog></dialog><div id="notice" role="status"></div><div id="phone"></div><audio autoplay></audio>
+<dialog></dialog><div id="notice" role="status"></div><div id="phone" aria-label="Voice call"></div><audio autoplay playsinline></audio>
 <script>
 // Each column of the skyline is drawn on a low-resolution canvas.
 function landscape(){
@@ -402,13 +472,13 @@ function setupPrivate(){
  privateSubs.push(listen(mod()?q:q.where('status','==','approved'),v=>{published=v;merge()}))
  if(uid){
  if(!mod())privateSubs.push(listen(q.where('author','==',uid),v=>{own=v;merge()}))
- privateSubs.push(listen(db.collection('rooms').where('members','array-contains',uid),v=>{rooms=v;render()}))
+ privateSubs.push(listen(db.collection('rooms').where('members','array-contains',uid),v=>{rooms=v;syncAlerts();render()}))
  }
  render()
 }
 function session(id){
  if(uid&&uid!==id)modal.close()
- stopMessages();closeCall();uid=id
+ stopMessages();closeCall();stopPreview();alerts.forEach(off=>off());alerts.clear();uid=id;signedInAt=Date.now();loadPrefs()
  setupPrivate()
  if(uid)watchCalls()
 }
@@ -814,7 +884,20 @@ document.addEventListener('click',async e=>{
  try{switch(act){
  case 'guide':$('#setup').open=true;$('#setup > ol').scrollIntoView({block:'start'});break
  case 'close':modal.close();break
- case 'themes':popup('Choose theme',Object.keys(themes).map(t=>btn((localStorage.theme===t?'✓ ':'')+t,'theme','',t)).join(''));break
+ case 'themes':customize();break
+ case 'chat-look':customize('chat-'+id);break
+ case 'sounds':soundSettings();break
+ case 'listen':{
+ const f=$('dialog form').elements
+ stopPreview()
+ const clip=f[id].value==='Upload'?await asset(f['clip_'+id],'audio'):null
+ await sound(id,'preview',f[id].value,+f.volume.value,clip);break}
+ case 'reset-look':{
+ delete prefs[id];savePrefs()
+ if(id==='studio')theme('Crimson')
+ await paint(id,id==='studio'?document.body:$('#chat'))
+ modal.close();media('wall-'+id,null).catch(()=>{});break}
+
  case 'theme':theme(id);modal.close();break
  case 'saved':filter.saved=!filter.saved;directory();break
  case 'save':{let a=saved();localStorage['saved-'+(uid||'guest')]=JSON.stringify(a.includes(id)?a.filter(x=>x!==id):[...a,id]);results();break}
@@ -838,20 +921,215 @@ modal.addEventListener('click',e=>{if(e.target.closest('a'))modal.close()})
 window.onhashchange=()=>{if(!db||!auth)return;modal.close();render(true);window.scrollTo(0,0)}
 
 </script><script>
+const walls={
+ Default:'none',
+ Aurora:'radial-gradient(ellipse at 15% 5%,#068879,transparent 62%),radial-gradient(ellipse at 85% 85%,#573495,transparent 65%),#0f1225',
+ Ember:'radial-gradient(ellipse at top right,#fa6533,transparent 45%),linear-gradient(130deg,#200c21,#ad163e)',
+ Glacier:'linear-gradient(125deg,#12224e,#167889 47%,#111938)',
+ Dusk:'radial-gradient(circle at 75% 40%,#ff9866 0 7%,transparent 7.2%),linear-gradient(#1c1347,#b14685 55%,#321230)',
+ Graphite:'repeating-linear-gradient(135deg,#272933 0 2px,#191a22 2px 18px)',
+ Nebula:'radial-gradient(ellipse at 80% 20%,#6b46e0,transparent 60%),linear-gradient(50deg,#09142a,#8c205c)'
+}
+const events={message:'New message',outgoing:'Calling someone',incoming:'Incoming call',end:'Call ended'}
+const notes={Glass:[880,1320],Bloom:[660,880,1109],Pulse:[440,440,659],Orbit:[494,740,988,740],Fade:[660,494,330]}
+const defaults={message:'Glass',outgoing:'Pulse',incoming:'Orbit',end:'Fade'}
+let signedInAt=Date.now(),prefs={},mediaDB,context,ringSource,previewSource,ringTimer,ringKind,paintId=0
+const scope=()=>firebaseConfig.projectId+'|'+(uid||'guest')+'|'
+function loadPrefs(){
+ try{prefs=JSON.parse(localStorage[scope()+'preferences']||'{}')}catch{prefs={}}
+ theme(prefs.studio?.theme||(!uid&&localStorage.theme in themes?localStorage.theme:'Crimson'))
+ paint()
+}
+function savePrefs(){localStorage[scope()+'preferences']=JSON.stringify(prefs)}
+async function media(key,value){
+ const path=scope()+key
+ if(!mediaDB)mediaDB=new Promise((resolve,reject)=>{
+ const req=indexedDB.open('sophos-media',1)
+ req.onupgradeneeded=()=>req.result.createObjectStore('files')
+ req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})
+ const dbMedia=await mediaDB
+ return new Promise((ok,fail)=>{
+ const tx=dbMedia.transaction('files',value===undefined?'readonly':'readwrite'),store=tx.objectStore('files')
+ const req=value===undefined?store.get(path):value===null?store.delete(path):store.put(value,path)
+ tx.oncomplete=()=>ok(req.result);tx.onabort=()=>fail(tx.error)
+ })
+}
+async function asset(input,type){
+ const file=input.files[0]
+ if(!file)return
+ if(!file.type.startsWith(type+'/')||file.size>8*1024*1024)throw Error('Choose a valid '+type+' file up to 8 MB.')
+ if(type==='audio'){
+ const data=await file.arrayBuffer()
+ const decoded=await audioEngine().decodeAudioData(data.slice(0))
+ if(decoded.duration>15)throw Error('Choose a clip up to 15 seconds long.')
+ return data
+ }
+ const img=await createImageBitmap(file),canvas=document.createElement('canvas'),scale=Math.min(1,1920/Math.max(img.width,img.height))
+ canvas.width=Math.max(1,img.width*scale);canvas.height=Math.max(1,img.height*scale)
+ canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);img.close()
+ return canvas.toDataURL('image/jpeg',.85)
+}
+function tint(t){return t==='Crimson'?'#ff4052':'hsl('+(themes[t]-6)+' 74% 59%)'}
+async function paint(key='studio',el=document.body){
+ const p=prefs[key]||{},global=key==='studio'
+ const n=++paintId;el.paintId=n
+ if(global)theme(p.theme||localStorage.theme||'Crimson')
+ const color=p.accent||(p.theme&&p.theme!=='Inherit'?tint(p.theme):'')
+ if(global&&color)document.documentElement.style.setProperty('--red',color)
+ const style=global?document.documentElement.style:el.style
+ if(p.accent){
+ const rgb=p.accent.slice(1).match(/../g).map(x=>parseInt(x,16))
+ style.setProperty('--button-ink',rgb[0]*.299+rgb[1]*.587+rgb[2]*.114>148?'#101116':'#fff')
+ }else style.setProperty('--button-ink',global||color?'white':'inherit')
+ if(!global){el.style.setProperty('--red',color||'inherit');el.style.setProperty('--chat-size',(p.size||15)+'px')}
+ let layer=walls[p.wall]||'none'
+ if(p.wall==='Upload'){
+ const data=await media('wall-'+key).catch(()=>null)
+ if(el.paintId!==n)return
+ if(data)layer='url("'+data+'")'
+ }
+ const shade=(p.dim??(global?55:42))/100
+ const overlay='rgba(6,7,13,'+shade+')'
+ el.style.backgroundImage=layer==='none'?'none':'linear-gradient('+overlay+','+overlay+'),'+layer
+ if(global)el.classList.toggle('wallpaper',layer!=='none')
+}
+function customize(key='studio'){
+ const global=key==='studio',p=prefs[key]||{}
+ const selected=p.theme||(global?localStorage.theme:'Inherit')
+ popup(global?'Studio appearance':'Chat appearance',`
+ <div class="row split"><small>${global?'Your workspace':'Only this conversation'} · This browser</small>${btn('Sounds','sounds','flat')}</div>
+ <div class="swatches">${(global?[]:['Inherit']).concat(Object.keys(themes)).map(t=>`<label><input type="radio" name="theme" value="${t}" ${selected===t?'checked':''}><span style="--sample:${t==='Inherit'?'var(--red)':tint(t)}">${t}</span></label>`).join('')}</div>
+ <div class="row split"><label class="row"><input name="custom" type="checkbox" ${p.accent?'checked':''}>Custom accent</label><input aria-label="Accent color" type="color" name="accent" value="${p.accent||'#ff4052'}"></div>
+ <div class="wall-demo"><strong>${global?'Sophos Studios':'Private chat'}</strong><span>Background preview</span></div>
+ <label>Background<select name="wall">${options([...Object.keys(walls),'Upload'],p.wall||'Default')}</select></label>
+ <label>Use your own picture<input type="file" name="picture" accept="image/png,image/jpeg,image/webp"></label>
+ <label>Darken background<input name="dim" type="range" min="0" max="90" value="${p.dim??(global?55:42)}"></label>
+ ${global?'':`<label>Message size<input type="range" name="size" min="12" max="23" value="${p.size||15}"></label><label class="row"><input type="checkbox" name="quiet" ${p.quiet?'checked':''}>Mute message sounds in this chat</label>`}
+ <div class="row split">${btn('Reset','reset-look','flat',key)}<button class="primary">Save appearance</button></div>`,async(d,f)=>{
+ let photo=await asset(f.elements.picture,'image')
+ if(d.wall==='Upload'&&!photo&&!await media('wall-'+key))throw Error('Choose a picture first.')
+ if(photo&&d.wall==='Upload')await media('wall-'+key,photo)
+ if(p.wall==='Upload'&&d.wall!=='Upload')await media('wall-'+key,null)
+ prefs[key]={theme:d.theme,wall:d.wall,dim:+d.dim,accent:d.custom?d.accent:'',size:+d.size||15,quiet:!!d.quiet}
+ savePrefs();await paint(key,global?document.body:$('#chat'));modal.close()
+ })
+ const f=$('dialog form').elements,view=$('.wall-demo')
+ let url
+ function preview(){
+ const layer=f.wall.value==='Upload'?(url?'url("'+url+'")':'none'):walls[f.wall.value]
+ view.style.backgroundImage=layer
+ view.style.boxShadow='inset 0 0 0 200px rgba(6,7,13,'+f.dim.value/100+')'
+ view.style.borderColor=f.custom.checked?f.accent.value:f.theme.value==='Inherit'?'var(--red)':tint(f.theme.value)
+ }
+ f.picture.onchange=()=>{if(f.picture.files[0]){if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f.picture.files[0]);f.wall.value='Upload';preview()}}
+ f.accent.oninput=()=>f.custom.checked=true
+ $('dialog form').oninput=preview
+ modal.addEventListener('close',()=>{if(url)URL.revokeObjectURL(url)},{once:true})
+ preview()
+ if(p.wall==='Upload')media('wall-'+key).then(data=>{if(!url){url=data;preview()}}).catch(()=>{})
+}
+function audioEngine(){
+ if(!context)context=new AudioContext()
+ if(context.state==='suspended')context.resume().catch(()=>{})
+ return context
+}
+for(const event of ['pointerdown','keydown'])document.addEventListener(event,()=>{
+ try{if(!context||context.state==='suspended'){const ac=audioEngine();if(ringKind)ac.resume().then(()=>{if(ringKind)ring(ringKind)}).catch(()=>{})}}catch{}
+},{capture:true})
+let ringVersion=0,previewVersion=0
+function stopRing(){ringVersion++;clearInterval(ringTimer);ringSource?.stop();ringSource=null;ringKind=''}
+function stopPreview(){previewVersion++;previewSource?.stop();previewSource=null}
+async function sound(kind,mode='once',choice=prefs.audio?.[kind]||defaults[kind],volume=prefs.audio?.volume??55,clip){
+ if(choice==='Off'||!volume)return
+ const version=mode==='ring'?ringVersion:previewVersion
+ const ac=audioEngine()
+ if(ac.state!=='running'&&mode!=='preview')return
+ const gain=ac.createGain();gain.gain.value=volume/100;gain.connect(ac.destination)
+ let source
+ if(choice==='Upload'){
+ const bytes=clip||await media('sound-'+kind)
+ if(!bytes)throw Error('Choose an audio clip first.')
+ source=ac.createBufferSource();source.buffer=await ac.decodeAudioData(bytes)
+ source.connect(gain)
+ }else{
+ const seq=notes[choice]
+ source=ac.createOscillator()
+ const envelope=ac.createGain();source.connect(envelope);envelope.connect(gain)
+ seq.forEach((freq,i)=>{
+ const t=ac.currentTime+i*.16
+ source.frequency.setValueAtTime(freq,t)
+ envelope.gain.setValueAtTime(.0001,t);envelope.gain.linearRampToValueAtTime(.25,t+.012);envelope.gain.exponentialRampToValueAtTime(.0001,t+.155)
+ })
+ }
+ if(mode==='ring'){if(version!==ringVersion)return;ringSource?.stop();ringSource=source}
+ if(mode==='preview'){if(version!==previewVersion)return;previewSource=source}
+ source.start()
+ if(choice!=='Upload')source.stop(ac.currentTime+notes[choice].length*.16)
+}
+function ring(kind){
+ stopRing();ringKind=kind
+ const play=()=>sound(kind,'ring').catch(()=>{})
+ play();ringTimer=setInterval(play,4000)
+}
+function soundSettings(){
+ const p=prefs.audio||{}
+ popup('Sounds & alerts',`<p>Personal settings on this browser. Click or tap the site to enable audio.</p>
+ <label>Alert volume<input type="range" name="volume" min="0" max="100" value="${p.volume??55}"></label>
+ ${Object.entries(events).map(([k,title])=>`<section class="sound-block"><div class="row split"><strong>${title}</strong>${btn('▶ Test','listen','flat',k)}</div>
+ <select aria-label="${title}" name="${k}">${options([...Object.keys(notes),'Off','Upload'],p[k]||defaults[k])}</select>
+ <input aria-label="Upload ${title}" type="file" name="clip_${k}" accept="audio/*"></section>`).join('')}
+ <small>Up to 15 seconds and 8 MB per clip. Ringtones restart every four seconds. Switching away from Upload removes the saved clip.</small>
+ <button class="primary">Save sounds</button>`,async(d,f)=>{
+ const next={volume:+d.volume},changes=[]
+ for(const k of Object.keys(events)){
+ next[k]=d[k]
+ if(d[k]==='Upload'){
+ const bytes=await asset(f.elements['clip_'+k],'audio')
+ if(bytes)changes.push([k,bytes])
+ else if(!await media('sound-'+k))throw Error('Select a clip for '+events[k])
+ }else if(p[k]==='Upload')changes.push([k,null])
+ }
+ for(const [k,data] of changes)await media('sound-'+k,data)
+ prefs.audio=next;savePrefs();modal.close();if(ringKind)ring(ringKind)
+ })
+ for(const k of Object.keys(events)){
+ const f=$('dialog form').elements
+ f['clip_'+k].onchange=()=>{if(f['clip_'+k].files.length)f[k].value='Upload'}
+ }
+ modal.addEventListener('close',stopPreview,{once:true})
+}
+const alerts=new Map()
+function syncAlerts(){
+ for(const [id,off] of alerts)if(!rooms[id]){off();alerts.delete(id)}
+ for(const id of Object.keys(rooms)){
+ if(alerts.has(id))continue
+ const user=uid
+ let first=true,last=''
+ const off=db.collection('rooms/'+id+'/messages').orderBy('at','desc').limit(1).onSnapshot({includeMetadataChanges:true},s=>{
+ if(user!==uid||s.metadata.fromCache)return
+ const doc=s.docs[0]
+ if(doc&&(!first||doc.data().at?.toMillis?.()>signedInAt)&&doc.id!==last&&doc.data().author!==uid&&!prefs['chat-'+id]?.quiet)sound('message').catch(()=>{})
+ first=false;last=doc?.id
+ },()=>{})
+ alerts.set(id,off)
+ }
+}
+
 function roomName(r){return r.name||profiles[r.members.find(m=>m!==uid)]?.name||'Direct message'}
 function roomList(){
- $('#rooms').innerHTML=Object.entries(rooms).map(([id,r])=>`<a class="chip" href="#messages/${encodeURIComponent(id)}">${icon('messages')}${esc(roomName(r))}</a>`).join('')||'<small>No conversations yet</small>'
+ $('#rooms').innerHTML=Object.entries(rooms).map(([id,r])=>`<a class="chip ${location.hash==='#messages/'+encodeURIComponent(id)?'selected':''}" href="#messages/${encodeURIComponent(id)}">${icon('messages')}${esc(roomName(r))}</a>`).join('')||'<small>No conversations yet</small>'
 }
 function chatPage(id){
  if(!uid){main.innerHTML=empty('Sign in to start a conversation.'+btn('Sign in','login','flat'));return}
  id=safeDecode(id);let r=Object.hasOwn(rooms,id)&&rooms[id]
- main.innerHTML=`<div class="row split"><h2>Messages</h2>${btn(icon('plus')+'New chat','group','primary')}</div><div class="chat"><div class="panel"><h3>Conversations</h3><div id="rooms" class="stack"></div></div><div class="panel" id="chat"></div></div>`
+ main.innerHTML=`<div class="row split"><h2>Messages</h2><div class="row">${btn('Sounds','sounds')}${btn(icon('plus')+'New chat','group','primary')}</div></div><div class="chat"><div class="panel"><h3>Conversations</h3><div id="rooms" class="stack"></div></div><div class="panel" id="chat"></div></div>`
  roomList()
  if(!r){$('#chat').innerHTML=empty('Choose a conversation or start a new chat.');return}
  const other=r.members.find(m=>m!==uid)
- $('#chat').innerHTML=`<div class="row split"><h3>${esc(roomName(r))}</h3>${!r.name?btn(icon('phone')+'Voice call','call','',id):''}</div>
+ $('#chat').innerHTML=`<div class="row split"><h3>${esc(roomName(r))}</h3><div class="row flow">${btn(icon('palette')+' Customize','chat-look','',id)}${!r.name?btn(icon('phone')+'Voice call','call','primary',id):''}</div></div>
  <small>${r.members.map(m=>esc(profiles[m]?.name||'Member')).join(', ')}</small><div id="messages"></div>
  <form id="composer" class="row"><input class="grow" required autocomplete="off" placeholder="Write a message…" name="text" maxlength="3000"><button class="primary">Send</button></form>`
+ paint('chat-'+id,$('#chat'))
  const path='rooms/'+id+'/messages'
  function show(data){
  let box=$('#messages');if(!box)return
@@ -878,69 +1156,155 @@ async function chatAction(act,id){
  await createRoom(ids,ids.length>1?d.name.trim():'')})
  if(act==='call'){
  if(current)return notice('End the current call first.')
- await startCall(db.collection('calls').doc(),rooms[id].members.find(x=>x!==uid),id)
+ const room=rooms[id]
+ if(!room||room.members.length!==2)return notice('Choose a direct conversation.')
+ const c=callSession(db.collection('calls').doc(),room.members.find(m=>m!==uid),id)
+ await connectVoice(c)
  }
- if(act==='answer'&&current?.ref.id===id)await startCall(current.ref,current.peer,current.room,current.offer)
- if(act==='end')await hangup()
- if(act==='mute'&&current?.stream){let t=current.stream.getAudioTracks()[0];t.enabled=!t.enabled;callBar(t.enabled?'Connected':'Muted',true)}
+ if(act==='answer'&&current?.ref.id===id&&current.phase==='Incoming call')await connectVoice(current)
+ if(act==='end')hangup()
+ if(act==='mute'&&current?.stream){const t=current.stream.getAudioTracks()[0];t.enabled=!t.enabled;callBar(current.phase)}
+ if(act==='speaker'&&current){await $('audio').play();current.blocked=false;callBar(current.phase)}
+ if(act==='deafen'&&current){$('audio').muted=!$('audio').muted;callBar(current.phase)}
 }
 let current=null,stopIncoming=()=>{}
-function callBar(status,live=false,incoming=false){
- $('#phone').innerHTML=`<strong>${esc(profiles[current.peer]?.name||'Member')}</strong> ${esc(status)}${incoming?btn('Answer','answer','primary',current.ref.id):''}${live?btn(status==='Muted'?'Unmute':'Mute','mute'):''}${btn(incoming?'Decline':'End','end','primary')}`
+function callBar(phase){
+ const c=current;if(!c)return
+ c.phase=phase
+ const incoming=phase==='Incoming call',live=!!c.started
+ const name=profiles[c.peer]?.name||'Member'
+ $('#phone').innerHTML=`${pic(profiles[c.peer],'mini')}<div class="grow"><strong>${esc(name)}</strong><div class="sub">${esc(phase)} <span id="elapsed"></span></div></div>
+ ${incoming?btn('Answer','answer','accept',c.ref.id):''}
+ ${live?btn(c.stream.getAudioTracks()[0].enabled?'Mute':'Unmute','mute')+btn($('audio').muted?'Unmute audio':'Deafen','deafen'):''}
+ ${c.blocked?btn('Play audio','speaker','accept'):''}
+ ${btn(incoming?'Decline':'End','end','primary')}`
+ updateClock()
 }
-function clearCall(){
- let c=current;current=null
- if(c){clearTimeout(c.timer);c.stop?.();c.pc?.close();c.stream?.getTracks().forEach(t=>t.stop())}
- $('audio').srcObject=null;$('#phone').innerHTML=''
+function updateClock(){
+ if(!current?.started||!$('#elapsed'))return
+ const elapsed=Math.floor((Date.now()-current.started)/1000)
+ $('#elapsed').textContent=Math.floor(elapsed/60)+':'+String(elapsed%60).padStart(2,'0')
 }
-function closeCall(){stopIncoming();if(current)hangup().catch(()=>clearCall())}
-async function hangup(){let c=current;clearCall();if(c?.sent)await c.ref.delete()}
+function clearCall(c=current,reason=''){
+ if(!c||current!==c)return
+ current=null;stopRing()
+ clearTimeout(c.timer);clearTimeout(c.lost);clearInterval(c.clock);c.stop?.()
+ c.pc?.close();c.stream?.getTracks().forEach(t=>t.stop())
+ const a=$('audio');a.srcObject=null;a.muted=false;$('#phone').innerHTML=''
+ if(c.sent)sound('end').catch(()=>{})
+ if(reason)notice(reason)
+}
+function closeCall(){stopIncoming();stopIncoming=()=>{};hangup()}
+function hangup(reason=''){
+ const c=current;if(!c)return
+ clearCall(c,reason)
+ if(c.sent)c.ref.delete().catch(()=>{})
+}
+function expire(c,ms,message){
+ clearTimeout(c.timer)
+ c.timer=setTimeout(()=>{if(c===current&&!c.started)hangup(message)},ms)
+}
+function callSession(ref,peer,room,offer=''){
+ const c=current={ref,peer,room,offer,sent:!!offer}
+ expire(c,60000,'Call timed out.')
+ return c
+}
+function observeCall(c){
+ c.stop=c.ref.onSnapshot(async snap=>{
+ if(c!==current)return
+ if(!snap.exists)return clearCall(c,'Call ended.')
+ const answer=snap.data().answer
+ if(!answer)return
+ if(c.offer){
+ if(!c.answering&&!c.started)clearCall(c,'Answered on another device.')
+ return
+ }
+ if(c.applying)return
+ c.applying=true;stopRing();callBar('Connecting');expire(c,30000,'Could not connect. Check your TURN relay.')
+ try{await c.pc.setRemoteDescription({type:'answer',sdp:answer})}
+ catch{if(current===c)hangup('Could not open the voice connection.')}
+ },()=>clearCall(c,'Call ended or access was lost.'))
+}
 function watchCalls(){
- stopIncoming=db.collection('calls').where('to','==',uid).onSnapshot(s=>{
- if(current)return
- const d=s.docs.find(x=>!x.data().answer&&x.data().at?.toMillis()>Date.now()-60000)
- if(!d)return
- let {from,room,offer}=d.data()
- let c=current={ref:d.ref,peer:from,room,offer,sent:true}
- callBar('Incoming voice call',false,true)
- c.stop=d.ref.onSnapshot(doc=>{if(current===c&&!doc.exists)clearCall()},()=>{if(current===c)clearCall()})
- c.timer=setTimeout(()=>hangup().catch(()=>{}),60000)
- },e=>notice(e.message))
+ const who=uid
+ stopIncoming=db.collection('calls').where('to','==',who).onSnapshot({includeMetadataChanges:true},s=>{
+ if(current||who!==uid||s.metadata.fromCache)return
+ const doc=s.docs.find(d=>!d.data().answer&&d.data().at?.toMillis()>Date.now()-60000)
+ if(!doc)return
+ const {from,room,offer,at}=doc.data()
+ if(!offer)return
+ const c=callSession(doc.ref,from,room,offer)
+ if(modal.open)modal.close()
+ callBar('Incoming call');ring('incoming');observeCall(c)
+ expire(c,Math.max(1000,Math.min(60000,60000+at.toMillis()-Date.now())),'Missed call')
+ },err=>notice('Incoming calls unavailable. '+err.message))
 }
-async function startCall(ref,peer,room,offer){
- let c=current||{ref,peer,room};current=c;callBar('Connecting…')
+async function voiceServers(){
+ if(!window.useVoiceRelay)return window.iceServers
+ const token=await auth.currentUser.getIdToken()
+ const res=await fetch('https://us-central1-'+firebaseConfig.projectId+'.cloudfunctions.net/voiceRelay',{method:'POST',headers:{Authorization:'Bearer '+token},redirect:'error',signal:AbortSignal.timeout(10000)})
+ if(!res.ok)throw Error('Voice relay unavailable. Check the deployed voiceRelay function.')
+ const data=await res.json()
+ if(!Array.isArray(data.iceServers))throw Error('Invalid voice relay response.')
+ return data.iceServers
+}
+function gather(pc){
+ if(pc.iceGatheringState==='complete')return Promise.resolve()
+ return new Promise((resolve,reject)=>{
+ function done(error){clearTimeout(limit);pc.onicegatheringstatechange=null;error?reject(error):resolve()}
+ const limit=setTimeout(()=>done(pc.localDescription?.sdp.includes('a=candidate:')?null:Error('No network route found. Configure TURN.')),18000)
+ pc.onicegatheringstatechange=()=>{if(pc.iceGatheringState==='complete')done()}
+ })
+}
+async function connectVoice(c){
+ stopRing();callBar('Requesting microphone')
  try{
- let stream=await navigator.mediaDevices.getUserMedia({audio:true})
- if(c!==current){stream.getTracks().forEach(t=>t.stop());return}
- c.stream=stream
- const pc=c.pc=new RTCPeerConnection({iceServers})
- stream.getTracks().forEach(t=>pc.addTrack(t,stream))
- pc.ontrack=e=>{if(current===c){$('audio').srcObject=e.streams[0];$('audio').play().catch(()=>notice('Allow audio playback in your browser.'))}}
+ if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia)throw Error('Open the site over HTTPS to allow microphone access.')
+ if(!window.RTCPeerConnection)throw Error('This browser does not support WebRTC.')
+ const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})
+ if(current!==c){stream.getTracks().forEach(t=>t.stop());return}
+ c.stream=stream;callBar('Finding a connection')
+ const servers=await voiceServers()
+ if(current!==c)return
+ const pc=c.pc=new RTCPeerConnection({iceServers:servers})
+ stream.getAudioTracks().forEach(t=>pc.addTrack(t,stream))
+ pc.ontrack=e=>{
+ if(current!==c)return
+ const a=$('audio');a.srcObject=e.streams[0]||new MediaStream([e.track])
+ a.play().catch(()=>{if(current===c){c.blocked=true;callBar(c.phase)}})
+ }
  pc.onconnectionstatechange=()=>{
  if(current!==c)return
- if(pc.connectionState==='connected'){clearTimeout(c.timer);callBar('Connected',true)}
- if(['failed','closed'].includes(pc.connectionState)){hangup().catch(()=>{});notice('Call disconnected.')}} 
- if(offer)await pc.setRemoteDescription({type:'offer',sdp:offer})
- await pc.setLocalDescription(offer?await pc.createAnswer():await pc.createOffer())
- if(pc.iceGatheringState!=='complete')await new Promise(resolve=>{pc.onicegatheringstatechange=()=>{if(pc.iceGatheringState==='complete')resolve()};setTimeout(resolve,6000)})
- if(c!==current)return
- let sdp=pc.localDescription.sdp
- c.sent=true
- if(offer)await ref.update({answer:sdp})
- else{
- await ref.set({from:uid,to:peer,room,offer:sdp,answer:'',at:firebase.firestore.FieldValue.serverTimestamp()})
- if(c!==current)return
- callBar('Ringing…')
- c.stop=ref.onSnapshot(async d=>{
- if(current!==c)return
- if(!d.exists)return clearCall()
- if(d.data().answer&&!pc.remoteDescription)try{await pc.setRemoteDescription({type:'answer',sdp:d.data().answer})}catch{await hangup()}
- },()=>{if(current===c)clearCall()})
+ if(pc.connectionState==='connected'){
+ clearTimeout(c.timer);clearTimeout(c.lost);stopRing()
+ if(!c.started){c.started=Date.now();c.clock=setInterval(updateClock,1000)}
+ callBar('Connected')
+ }else if(pc.connectionState==='disconnected'){
+ callBar('Reconnecting');clearTimeout(c.lost);c.lost=setTimeout(()=>{if(current===c)hangup('Connection lost.')},12000)
+ }else if(['failed','closed'].includes(pc.connectionState))hangup('Call failed. A TURN relay may be needed on this network.')
  }
- if(current===c){clearTimeout(c.timer);c.timer=setTimeout(()=>{if(current===c&&pc.connectionState!=='connected')hangup().catch(()=>{})},60000)}
- }catch(err){if(current===c)await hangup().catch(()=>{});throw err}
+ if(c.offer)await pc.setRemoteDescription({type:'offer',sdp:c.offer})
+ await pc.setLocalDescription(c.offer?await pc.createAnswer():await pc.createOffer())
+ await gather(pc)
+ if(c!==current)return
+ const sdp=pc.localDescription.sdp
+ if(c.offer){
+ c.answering=true;callBar('Connecting');expire(c,30000,'Connection timed out. Check your TURN relay.')
+ try{await c.ref.update({answer:sdp})}
+ catch(err){if(err.code==='permission-denied'||err.code==='not-found')c.sent=false;throw err}
+ }else{
+ c.sent=true
+ await c.ref.set({from:uid,to:c.peer,room:c.room,offer:sdp,answer:'',at:firebase.firestore.FieldValue.serverTimestamp()})
+ if(current!==c){c.ref.delete().catch(()=>{});return}
+ callBar('Ringing');ring('outgoing');expire(c,60000,'No answer.');observeCall(c)
+ }
+ }catch(err){
+ if(current!==c)return
+ const msg={NotAllowedError:'Allow microphone access in site settings, then retry.',NotFoundError:'No microphone detected.',NotReadableError:'Microphone busy. Close other voice apps and retry.'}
+ hangup(msg[err.name]||err.message)
+ }
 }
-window.addEventListener('pagehide',()=>{if(current)hangup().catch(()=>{})})
+window.addEventListener('pagehide',()=>hangup())
 start()
 
 </script>
