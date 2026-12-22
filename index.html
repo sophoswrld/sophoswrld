@@ -779,6 +779,21 @@ body.lite .card,body.lite .panel{box-shadow:none}
 #moreDevelopers{grid-column:1/-1;justify-self:center}
 @media(max-width:480px){.popupPane form .rxBar button{padding:6px 8px;min-width:37px}.rxBar{gap:4px}.popupPane form .comment .rxBar button{padding:4px;min-width:31px}}
 
+</style><link rel="manifest" href="./app.webmanifest"><meta name="theme-color" content="#101117"><link rel="icon" href="./studio-192.png"><link rel="apple-touch-icon" href="./studio-192.png">
+<style>
+@media (hover:hover) and (pointer:fine){
+ #chat .bubble .replyBtn{opacity:0;pointer-events:none;transition:opacity 90ms ease-out}
+ #chat .bubble:hover .replyBtn,#chat .bubble:focus-within .replyBtn{opacity:1;pointer-events:auto}
+}
+@media (any-pointer:coarse){#chat .bubble .replyBtn{opacity:1;pointer-events:auto}}
+#chat .replyBtn:focus-visible{outline:2px solid var(--red)}
+body.lite #chat .bubble .replyBtn{transition:none}
+.pcCover{display:flex;align-items:center;gap:15px;border:1px solid #ffffff14;background:linear-gradient(120deg,#341620,#17171e);border-radius:16px;padding:17px}
+.pcCover img{width:54px;border-radius:14px}.pcCover h3{margin:0 0 4px}
+.pcLink{justify-content:center;min-height:44px}
+#desktopInstall{color:#ff7682}
+body[data-layout=focus] header nav .railEnd button[data-act="downloadApp"]{font-size:0}
+@media(display-mode:standalone){#desktopInstall,header nav [data-act="downloadApp"]{display:none}}
 </style></head>
 <body class=""><a href="#mainContent" class="skip">Skip to content</a><header><div class="wrap bar"><a class="brand" aria-label="Sophos Studios" href="#discover"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDAgNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZmlsbD0iI2ZmMzk0YiIgZD0iTTEwIDNINDBMMzQgMTFIMTRMMTEgMTVIMzBMMzYgMjFMMjUgMzdIMEw2IDI5SDIxTDI1IDIzSDZMMCAxN1oiLz48L3N2Zz4K" width="34" alt=""><strong>Sophos <small>Studios</small></strong></a><nav aria-label="Main navigation"></nav><div id="user"></div></div></header>
 <div class="wrap" id="topBar"></div><main tabindex="-1" id="mainContent" class="wrap"></main><footer class="wrap"></footer>
@@ -789,7 +804,7 @@ body.lite .card,body.lite .panel{box-shadow:none}
 <div class="eyebrow">Spark edition · no billing required</div>
 <h2>1 · Publish the Firestore rules</h2>
 <p>Back up your existing rules. In your existing Firebase project open Firestore Database → Rules. Replace the rules for this dedicated site with the entire text below and publish. If the project hosts other apps, merge their rules too.</p>
-<label>Firestore rules<textarea readonly="" id="sparkRules" spellcheck="false" onclick="this.select()">rules_version = '2';
+<label>Firestore rules<textarea readonly="" id="sparkRules" spellcheck="false" onclick="this.select()">rules_version = &#x27;2&#x27;;
 service cloud.firestore {
  match /databases/{database}/documents {
   function signed() {
@@ -800,113 +815,124 @@ service cloud.firestore {
   }
   function manageable(id){
    let p=/databases/$(database)/documents/staff/$(id);
-   return admin() &amp;&amp; id!=request.auth.uid &amp;&amp; (!exists(p) || !(get(p).data.rank in ['Founder','Co-Founder','Admin']) || (founder() &amp;&amp; get(p).data.rank=='Admin'));
+   return admin() &amp;&amp; id!=request.auth.uid &amp;&amp; (!exists(p) || !(get(p).data.rank in [&#x27;Founder&#x27;,&#x27;Co-Founder&#x27;,&#x27;Admin&#x27;]) || (founder() &amp;&amp; get(p).data.rank==&#x27;Admin&#x27;));
   }
   match /restrictions/{id}{
    allow get: if request.auth!=null &amp;&amp; (request.auth.uid==id || admin());
    allow list: if admin();
-   allow create,update: if manageable(id) &amp;&amp; request.resource.data.keys().hasOnly(['state','at','by'])
+   allow create,update: if manageable(id) &amp;&amp; request.resource.data.keys().hasOnly([&#x27;state&#x27;,&#x27;at&#x27;,&#x27;by&#x27;])
     &amp;&amp; self(request.resource.data.by) &amp;&amp; request.resource.data.at==request.time
-    &amp;&amp; (resource==null || resource.data.state!='removed')
-    &amp;&amp; (request.resource.data.state=='suspended' || (founder() &amp;&amp; request.resource.data.state=='removed'));
-   allow delete: if manageable(id) &amp;&amp; resource.data.state=='suspended';
+    &amp;&amp; (resource==null || resource.data.state!=&#x27;removed&#x27;)
+    &amp;&amp; (request.resource.data.state==&#x27;suspended&#x27; || (founder() &amp;&amp; request.resource.data.state==&#x27;removed&#x27;));
+   allow delete: if manageable(id) &amp;&amp; resource.data.state==&#x27;suspended&#x27;;
   }
   match /wallets/{id}/opened/{tx}{
    allow read: if self(id);
-   allow create: if self(id) &amp;&amp; request.resource.data.keys().hasOnly(['at']) &amp;&amp; request.resource.data.at==request.time;
+   allow create: if self(id) &amp;&amp; request.resource.data.keys().hasOnly([&#x27;at&#x27;]) &amp;&amp; request.resource.data.at==request.time;
   }
   function self(id) { return signed() &amp;&amp; request.auth.uid == id; }
   function moderator() {
    return signed() &amp;&amp; exists(/databases/$(database)/documents/staff/$(request.auth.uid))
-    &amp;&amp; get(/databases/$(database)/documents/staff/$(request.auth.uid)).data.rank in ['Admin','Moderator','Founder','Co-Founder'] || capability('review');
+    &amp;&amp; get(/databases/$(database)/documents/staff/$(request.auth.uid)).data.rank in [&#x27;Admin&#x27;,&#x27;Moderator&#x27;,&#x27;Founder&#x27;,&#x27;Co-Founder&#x27;] || capability(&#x27;review&#x27;);
   }
   function bounded(s,n) { return s is string &amp;&amp; s.size() &lt;= n; }
-  function link(s) { return bounded(s,300) &amp;&amp; (s == '' || s.matches('https://.+')); }
+  function link(s) { return bounded(s,300) &amp;&amp; (s == &#x27;&#x27; || s.matches(&#x27;https://.+&#x27;)); }
   function validProfile(p) {
-   return p.keys().hasOnly(['name','role','skills','currency','bio','projects','github','website','social','photo','available','banner','shape','pronouns'])
-    &amp;&amp; bounded(p.get('pronouns',''),40) &amp;&amp; (p.get('shape','Circle') in ['Circle','Heart','Diamond','Eye'] || (p.shape.matches('[A-Za-z]{2,16}') &amp;&amp; exists(/databases/$(database)/documents/shapes/$(p.shape))))
+   return p.keys().hasOnly([&#x27;name&#x27;,&#x27;role&#x27;,&#x27;skills&#x27;,&#x27;currency&#x27;,&#x27;bio&#x27;,&#x27;projects&#x27;,&#x27;github&#x27;,&#x27;website&#x27;,&#x27;social&#x27;,&#x27;photo&#x27;,&#x27;available&#x27;,&#x27;banner&#x27;,&#x27;shape&#x27;,&#x27;pronouns&#x27;])
+    &amp;&amp; bounded(p.get(&#x27;pronouns&#x27;,&#x27;&#x27;),40) &amp;&amp; (p.get(&#x27;shape&#x27;,&#x27;Circle&#x27;) in [&#x27;Circle&#x27;,&#x27;Heart&#x27;,&#x27;Diamond&#x27;,&#x27;Eye&#x27;] || (p.shape.matches(&#x27;[A-Za-z]{2,16}&#x27;) &amp;&amp; exists(/databases/$(database)/documents/shapes/$(p.shape))))
     &amp;&amp; bounded(p.name,35) &amp;&amp; p.name.size()&gt;0 &amp;&amp; bounded(p.role,45) &amp;&amp; p.role.size()&gt;0
     &amp;&amp; bounded(p.skills,160) &amp;&amp; bounded(p.currency,80) &amp;&amp; bounded(p.bio,900)
     &amp;&amp; bounded(p.projects,2500) &amp;&amp; link(p.github) &amp;&amp; link(p.website) &amp;&amp; link(p.social)
-    &amp;&amp; bounded(p.photo,380000) &amp;&amp; (p.photo=='' || p.photo.matches('data:image/(jpeg|gif);base64,[A-Za-z0-9+/=]+'))
-    &amp;&amp; (!('banner' in p) || (bounded(p.banner,610000) &amp;&amp; p.banner.matches('data:image/(gif|jpeg);base64,[A-Za-z0-9+/=]+')))
+    &amp;&amp; bounded(p.photo,380000) &amp;&amp; (p.photo==&#x27;&#x27; || p.photo.matches(&#x27;data:image/(jpeg|gif);base64,[A-Za-z0-9+/=]+&#x27;))
+    &amp;&amp; (!(&#x27;banner&#x27; in p) || (bounded(p.banner,610000) &amp;&amp; p.banner.matches(&#x27;data:image/(gif|jpeg);base64,[A-Za-z0-9+/=]+&#x27;)))
     &amp;&amp; p.available is bool;
   }
   match /profiles/{id} {
    allow read: if true;
    allow create, update: if self(id) &amp;&amp; posting() &amp;&amp; validProfile(request.resource.data);
-   allow delete: if founder() &amp;&amp; manageable(id) &amp;&amp; getAfter(/databases/$(database)/documents/restrictions/$(id)).data.state=='removed';
+   allow delete: if founder() &amp;&amp; manageable(id) &amp;&amp; getAfter(/databases/$(database)/documents/restrictions/$(id)).data.state==&#x27;removed&#x27;;
   }
   function capability(key){
    let path=/databases/$(database)/documents/staff/$(request.auth.uid);
    return signed() &amp;&amp; exists(path) &amp;&amp; exists(/databases/$(database)/documents/ranks/$(get(path).data.rank))
     &amp;&amp; key in get(/databases/$(database)/documents/ranks/$(get(path).data.rank)).data.permissions;
   }
-  function broadcaster(){return admin() || capability('stage');}
+  function broadcaster(){return admin() || capability(&#x27;stage&#x27;);}
   match /ranks/{r}{
    allow read: if true;
-   allow create,update: if founder() &amp;&amp; r.matches('[A-Za-z][A-Za-z0-9 _-]{1,23}') &amp;&amp; !(r.lower() in ['member','admin','founder','co-founder','moderator','developer'])
-    &amp;&amp; request.resource.data.keys().hasOnly(['permissions']) &amp;&amp; request.resource.data.permissions is list
-    &amp;&amp; request.resource.data.permissions.hasOnly(['review','stage','announce']);
+   allow create,update: if founder() &amp;&amp; r.matches(&#x27;[A-Za-z][A-Za-z0-9 _-]{1,23}&#x27;) &amp;&amp; !(r.lower() in [&#x27;member&#x27;,&#x27;admin&#x27;,&#x27;founder&#x27;,&#x27;co-founder&#x27;,&#x27;moderator&#x27;,&#x27;developer&#x27;])
+    &amp;&amp; request.resource.data.keys().hasOnly([&#x27;permissions&#x27;]) &amp;&amp; request.resource.data.permissions is list
+    &amp;&amp; request.resource.data.permissions.hasOnly([&#x27;review&#x27;,&#x27;stage&#x27;,&#x27;announce&#x27;]);
   }
   match /staff/{id}{
    function eligible(){
     return admin() &amp;&amp; !self(id) &amp;&amp; exists(/databases/$(database)/documents/profiles/$(id))
-     &amp;&amp; (resource==null || (!(resource.data.rank in ['Founder','Co-Founder']) &amp;&amp; (founder() || resource.data.rank!='Admin')));
+     &amp;&amp; (resource==null || (!(resource.data.rank in [&#x27;Founder&#x27;,&#x27;Co-Founder&#x27;]) &amp;&amp; (founder() || resource.data.rank!=&#x27;Admin&#x27;)));
    }
    allow read: if true;
    allow delete: if eligible();
-   allow create,update: if eligible() &amp;&amp; request.resource.data.keys().hasOnly(['rank']) &amp;&amp;
-    (request.resource.data.rank in ['Moderator','Developer'] || (founder() &amp;&amp; request.resource.data.rank=='Admin') ||
-    (request.resource.data.rank.matches('[A-Za-z][A-Za-z0-9 _-]{1,23}') &amp;&amp; !(request.resource.data.rank in ['Founder','Co-Founder','Admin']) &amp;&amp; exists(/databases/$(database)/documents/ranks/$(request.resource.data.rank))));
+   allow create,update: if eligible() &amp;&amp; request.resource.data.keys().hasOnly([&#x27;rank&#x27;]) &amp;&amp;
+    (request.resource.data.rank in [&#x27;Moderator&#x27;,&#x27;Developer&#x27;] || (founder() &amp;&amp; request.resource.data.rank==&#x27;Admin&#x27;) ||
+    (request.resource.data.rank.matches(&#x27;[A-Za-z][A-Za-z0-9 _-]{1,23}&#x27;) &amp;&amp; !(request.resource.data.rank in [&#x27;Founder&#x27;,&#x27;Co-Founder&#x27;,&#x27;Admin&#x27;]) &amp;&amp; exists(/databases/$(database)/documents/ranks/$(request.resource.data.rank))));
   }
   match /shapes/{id}{
    allow read: if true;
-   allow create,update: if founder() &amp;&amp; id.matches('[A-Za-z]{2,16}') &amp;&amp; !(id in ['Eye','Heart','Diamond','Circle']) &amp;&amp;
-    request.resource.data.keys().hasOnly(['symbol']) &amp;&amp; bounded(request.resource.data.symbol,8) &amp;&amp; request.resource.data.symbol.size()&gt;0;
+   allow create,update: if founder() &amp;&amp; id.matches(&#x27;[A-Za-z]{2,16}&#x27;) &amp;&amp; !(id in [&#x27;Eye&#x27;,&#x27;Heart&#x27;,&#x27;Diamond&#x27;,&#x27;Circle&#x27;]) &amp;&amp;
+    request.resource.data.keys().hasOnly([&#x27;symbol&#x27;]) &amp;&amp; bounded(request.resource.data.symbol,8) &amp;&amp; request.resource.data.symbol.size()&gt;0;
   }
   match /announcement/live{
    allow read: if true;
-   allow create,update: if posting() &amp;&amp; (admin()||capability('announce')) &amp;&amp; request.resource.data.keys().hasOnly(['text','by']) &amp;&amp; self(request.resource.data.by) &amp;&amp; bounded(request.resource.data.text,300);
+   allow create,update: if posting() &amp;&amp; (admin()||capability(&#x27;announce&#x27;)) &amp;&amp; request.resource.data.keys().hasOnly([&#x27;text&#x27;,&#x27;by&#x27;]) &amp;&amp; self(request.resource.data.by) &amp;&amp; bounded(request.resource.data.text,300);
   }
   match /activity/{id}{
    allow read: if signed();
-   allow create,update: if selfId() &amp;&amp; request.resource.data.keys().hasOnly(['by','at']) &amp;&amp; request.resource.data.at==request.time;
-   function selfId(){return self(request.resource.data.by) &amp;&amp; id.matches('[a-f0-9-]{36}') &amp;&amp; (resource==null || self(resource.data.by));}
+   allow create,update: if selfId() &amp;&amp; request.resource.data.keys().hasOnly([&#x27;by&#x27;,&#x27;at&#x27;]) &amp;&amp; request.resource.data.at==request.time;
+   function selfId(){return self(request.resource.data.by) &amp;&amp; id.matches(&#x27;[a-f0-9-]{36}&#x27;) &amp;&amp; (resource==null || self(resource.data.by));}
    allow delete: if self(resource.data.by);
   }
   match /theater/live{
    function host(){return self(resource.data.host);}
-   function fresh(){return broadcaster() &amp;&amp; posting() &amp;&amp; self(request.resource.data.host) &amp;&amp; request.resource.data.keys().hasOnly(['host','title','epoch','at']) &amp;&amp; uuid(request.resource.data.epoch) &amp;&amp; bounded(request.resource.data.title,80) &amp;&amp; request.resource.data.at==request.time;}
+   function fresh(){return broadcaster() &amp;&amp; posting() &amp;&amp; self(request.resource.data.host) &amp;&amp; request.resource.data.keys().hasOnly([&#x27;host&#x27;,&#x27;title&#x27;,&#x27;epoch&#x27;,&#x27;at&#x27;]) &amp;&amp; uuid(request.resource.data.epoch) &amp;&amp; bounded(request.resource.data.title,80) &amp;&amp; request.resource.data.at==request.time;}
    allow get: if signed();
    allow create: if fresh();
-   allow update: if fresh() &amp;&amp; (host() || resource.data.at&lt;request.time-duration.value(120,'s'));
+   allow update: if fresh() &amp;&amp; (host() || resource.data.at&lt;request.time-duration.value(120,&#x27;s&#x27;));
    allow delete: if host() || admin();
    match /seats/{viewer}{
     function show(){return get(/databases/$(database)/documents/theater/live).data;}
     function valid(d){return d.epoch==show().epoch &amp;&amp; d.host==show().host;}
     allow get: if self(viewer) || self(show().host);
     allow list: if self(show().host) &amp;&amp; resource.data.epoch==show().epoch;
-    allow create,update: if self(viewer) &amp;&amp; valid(request.resource.data) &amp;&amp; request.resource.data.keys().hasOnly(['host','epoch','token','offer','answer']) &amp;&amp; uuid(request.resource.data.token) &amp;&amp; bounded(request.resource.data.offer,32000) &amp;&amp; request.resource.data.answer=='';
-    allow update: if self(show().host) &amp;&amp; valid(resource.data) &amp;&amp; request.resource.data.diff(resource.data).affectedKeys().hasOnly(['answer']) &amp;&amp; bounded(request.resource.data.answer,32000);
+    allow create,update: if self(viewer) &amp;&amp; valid(request.resource.data) &amp;&amp; request.resource.data.keys().hasOnly([&#x27;host&#x27;,&#x27;epoch&#x27;,&#x27;token&#x27;,&#x27;offer&#x27;,&#x27;answer&#x27;]) &amp;&amp; uuid(request.resource.data.token) &amp;&amp; bounded(request.resource.data.offer,32000) &amp;&amp; request.resource.data.answer==&#x27;&#x27;;
+    allow update: if self(show().host) &amp;&amp; valid(resource.data) &amp;&amp; request.resource.data.diff(resource.data).affectedKeys().hasOnly([&#x27;answer&#x27;]) &amp;&amp; bounded(request.resource.data.answer,32000);
     allow delete: if self(viewer)||self(resource.data.host);
    }
   }
   function founder() {
-   return signed() &amp;&amp; exists(/databases/$(database)/documents/staff/$(request.auth.uid)) &amp;&amp; get(/databases/$(database)/documents/staff/$(request.auth.uid)).data.rank in ['Founder','Co-Founder'];
+   return signed() &amp;&amp; exists(/databases/$(database)/documents/staff/$(request.auth.uid)) &amp;&amp; get(/databases/$(database)/documents/staff/$(request.auth.uid)).data.rank in [&#x27;Founder&#x27;,&#x27;Co-Founder&#x27;];
   }
+  match /pushSettings/web {
+   allow get: if signed();
+  }
+  match /pushClients/{owner}/devices/{device} {
+   allow get,delete: if request.auth != null &amp;&amp; request.auth.uid == owner;
+   allow create,update: if self(owner) &amp;&amp; uuid(device)
+    &amp;&amp; request.resource.data.keys().hasOnly([&#x27;token&#x27;,&#x27;at&#x27;])
+    &amp;&amp; bounded(request.resource.data.token,4096) &amp;&amp; request.resource.data.token.size()&gt;=20
+    &amp;&amp; request.resource.data.at==request.time;
+  }
+
   match /preferences/{id} {
    allow read: if self(id);
-   allow create,update: if self(id) &amp;&amp; request.resource.data.keys().hasOnly(['settings','bookmarks','draft'])
+   allow create,update: if self(id) &amp;&amp; request.resource.data.keys().hasOnly([&#x27;settings&#x27;,&#x27;bookmarks&#x27;,&#x27;draft&#x27;])
     &amp;&amp; bounded(request.resource.data.settings,400000) &amp;&amp; bounded(request.resource.data.bookmarks,150000)
     &amp;&amp; bounded(request.resource.data.draft,50000);
   }
   function admin() {
    return signed() &amp;&amp; exists(/databases/$(database)/documents/staff/$(request.auth.uid))
-    &amp;&amp; get(/databases/$(database)/documents/staff/$(request.auth.uid)).data.rank in ['Founder','Co-Founder','Admin'];
+    &amp;&amp; get(/databases/$(database)/documents/staff/$(request.auth.uid)).data.rank in [&#x27;Founder&#x27;,&#x27;Co-Founder&#x27;,&#x27;Admin&#x27;];
   }
   function positive(n){return n is int &amp;&amp; n&gt;0 &amp;&amp; n&lt;=1000000;}
-  function uuid(x){return x is string &amp;&amp; x.matches('[0-9a-f-]{36}');}
+  function uuid(x){return x is string &amp;&amp; x.matches(&#x27;[0-9a-f-]{36}&#x27;);}
   function receipt(u,k){return /databases/$(database)/documents/wallets/$(u)/owned/$(k);}
   function product(k){return get(/databases/$(database)/documents/products/$(k)).data;}
   function wallet(u){return /databases/$(database)/documents/wallets/$(u);}
@@ -919,14 +945,14 @@ service cloud.firestore {
   function sale(x,k){
    let p=product(x.product);
    let r=receipt(x.by,x.product);
-   return p.format=='spark1' &amp;&amp; p.active &amp;&amp; p.price==x.amount &amp;&amp; p.seller==x.target &amp;&amp; x.by!=x.target
+   return p.format==&#x27;spark1&#x27; &amp;&amp; p.active &amp;&amp; p.price==x.amount &amp;&amp; p.seller==x.target &amp;&amp; x.by!=x.target
     &amp;&amp; !exists(r) &amp;&amp; getAfter(r).data.tx==k &amp;&amp; changed(x.by,k,0-x.amount);
   }
   function newTransfer(x,k){
-   return x.keys().hasOnly(['by','target','amount','product','at','parties']) &amp;&amp; self(x.by)
-    &amp;&amp; x.target is string &amp;&amp; x.target.matches('[^/]{1,128}') &amp;&amp; positive(x.amount)
+   return x.keys().hasOnly([&#x27;by&#x27;,&#x27;target&#x27;,&#x27;amount&#x27;,&#x27;product&#x27;,&#x27;at&#x27;,&#x27;parties&#x27;]) &amp;&amp; self(x.by)
+    &amp;&amp; x.target is string &amp;&amp; x.target.matches(&#x27;[^/]{1,128}&#x27;) &amp;&amp; positive(x.amount)
     &amp;&amp; x.at==request.time &amp;&amp; x.parties==[x.by,x.target]
-    &amp;&amp; ((x.product=='' &amp;&amp; admin() &amp;&amp; exists(/databases/$(database)/documents/profiles/$(x.target)))
+    &amp;&amp; ((x.product==&#x27;&#x27; &amp;&amp; admin() &amp;&amp; exists(/databases/$(database)/documents/profiles/$(x.target)))
       || (uuid(x.product) &amp;&amp; sale(x,k))) &amp;&amp; changed(x.target,k,x.amount);
   }
   match /transfers/{k}{
@@ -936,12 +962,12 @@ service cloud.firestore {
   function validWallet(u,d){
    let tx=transfer(d.last);
    let x=getAfter(tx).data;
-   return d.keys().hasOnly(['balance','last']) &amp;&amp; d.balance is int &amp;&amp; d.balance&gt;=0 &amp;&amp; d.balance&lt;=9007199254740991
-    &amp;&amp; uuid(d.last) &amp;&amp; !exists(tx) &amp;&amp; (u==x.target || (x.product!='' &amp;&amp; u==x.by));
+   return d.keys().hasOnly([&#x27;balance&#x27;,&#x27;last&#x27;]) &amp;&amp; d.balance is int &amp;&amp; d.balance&gt;=0 &amp;&amp; d.balance&lt;=9007199254740991
+    &amp;&amp; uuid(d.last) &amp;&amp; !exists(tx) &amp;&amp; (u==x.target || (x.product!=&#x27;&#x27; &amp;&amp; u==x.by));
   }
   function validReceipt(u,k,d){
    let x=getAfter(transfer(d.tx)).data;
-   return uuid(d.tx) &amp;&amp; !exists(transfer(d.tx)) &amp;&amp; x.by==u &amp;&amp; x.product==k &amp;&amp; d.keys().hasOnly(['tx']);
+   return uuid(d.tx) &amp;&amp; !exists(transfer(d.tx)) &amp;&amp; x.by==u &amp;&amp; x.product==k &amp;&amp; d.keys().hasOnly([&#x27;tx&#x27;]);
   }
   match /wallets/{u}{
    allow read: if self(u);
@@ -953,36 +979,36 @@ service cloud.firestore {
    match /history/{k}{allow read: if self(u);}
   }
   function validPart(d){
-   return d.keys().hasOnly(['kind','room','content','at']) &amp;&amp; d.content is bytes &amp;&amp; d.content.size()&gt;0 &amp;&amp; d.content.size()&lt;=838861
+   return d.keys().hasOnly([&#x27;kind&#x27;,&#x27;room&#x27;,&#x27;content&#x27;,&#x27;at&#x27;]) &amp;&amp; d.content is bytes &amp;&amp; d.content.size()&gt;0 &amp;&amp; d.content.size()&lt;=838861
     &amp;&amp; d.at==request.time &amp;&amp; bounded(d.room,128)
-    &amp;&amp; ((d.kind in ['settings','evidence'] &amp;&amp; d.room=='') || (d.kind=='assets' &amp;&amp; founder() &amp;&amp; d.room=='')
-    || (d.kind=='chat' &amp;&amp; d.room.matches('[^/]+') &amp;&amp; member(roomData(d.room))));
+    &amp;&amp; ((d.kind in [&#x27;settings&#x27;,&#x27;evidence&#x27;] &amp;&amp; d.room==&#x27;&#x27;) || (d.kind==&#x27;assets&#x27; &amp;&amp; founder() &amp;&amp; d.room==&#x27;&#x27;)
+    || (d.kind==&#x27;chat&#x27; &amp;&amp; d.room.matches(&#x27;[^/]+&#x27;) &amp;&amp; member(roomData(d.room))));
   }
   match /vault/{u}/files/{k}/parts/{i}{
-   allow create: if self(u) &amp;&amp; uuid(k) &amp;&amp; i.matches('([0-9]|1[0-3])') &amp;&amp; (request.resource.data.kind=='settings' || posting()) &amp;&amp; validPart(request.resource.data);
-   allow get: if (self(u) &amp;&amp; resource.data.kind!='chat') || (signed() &amp;&amp; (
-    (resource.data.kind=='evidence' &amp;&amp; founder()) ||
-    (resource.data.kind=='chat' &amp;&amp; member(roomData(resource.data.room))) ||
-    (resource.data.kind=='assets' &amp;&amp; exists(receipt(request.auth.uid,k)) &amp;&amp; product(k).seller==u)));
-   allow delete: if self(u) &amp;&amp; resource.data.kind=='settings';
+   allow create: if self(u) &amp;&amp; uuid(k) &amp;&amp; i.matches(&#x27;([0-9]|1[0-3])&#x27;) &amp;&amp; (request.resource.data.kind==&#x27;settings&#x27; || posting()) &amp;&amp; validPart(request.resource.data);
+   allow get: if (self(u) &amp;&amp; resource.data.kind!=&#x27;chat&#x27;) || (signed() &amp;&amp; (
+    (resource.data.kind==&#x27;evidence&#x27; &amp;&amp; founder()) ||
+    (resource.data.kind==&#x27;chat&#x27; &amp;&amp; member(roomData(resource.data.room))) ||
+    (resource.data.kind==&#x27;assets&#x27; &amp;&amp; exists(receipt(request.auth.uid,k)) &amp;&amp; product(k).seller==u)));
+   allow delete: if self(u) &amp;&amp; resource.data.kind==&#x27;settings&#x27;;
   }
   function part(u,k,i){return get(/databases/$(database)/documents/vault/$(u)/files/$(k)/parts/$(i)).data;}
   function piece(u,k,i,n){
    let d=part(u,k,i);
-   return d.kind=='assets' &amp;&amp; d.content.size()==(n&gt;838861?838861:n);
+   return d.kind==&#x27;assets&#x27; &amp;&amp; d.content.size()==(n&gt;838861?838861:n);
   }
   function complete(u,k,n){
-   return n is int &amp;&amp; n&gt;0 &amp;&amp; n&lt;=4194304 &amp;&amp; piece(u,k,'0',n)
-    &amp;&amp; (n&lt;=838861 || piece(u,k,'1',n-838861))
-    &amp;&amp; (n&lt;=1677722 || piece(u,k,'2',n-1677722))
-    &amp;&amp; (n&lt;=2516583 || piece(u,k,'3',n-2516583))
-    &amp;&amp; (n&lt;=3355444 || piece(u,k,'4',n-3355444));
+   return n is int &amp;&amp; n&gt;0 &amp;&amp; n&lt;=4194304 &amp;&amp; piece(u,k,&#x27;0&#x27;,n)
+    &amp;&amp; (n&lt;=838861 || piece(u,k,&#x27;1&#x27;,n-838861))
+    &amp;&amp; (n&lt;=1677722 || piece(u,k,&#x27;2&#x27;,n-1677722))
+    &amp;&amp; (n&lt;=2516583 || piece(u,k,&#x27;3&#x27;,n-2516583))
+    &amp;&amp; (n&lt;=3355444 || piece(u,k,&#x27;4&#x27;,n-3355444));
   }
   function listing(p,k){
-   return p.keys().hasOnly(['format','seller','price','title','details','name','size','sha256','at','active'])
-    &amp;&amp; p.format=='spark1' &amp;&amp; self(p.seller) &amp;&amp; positive(p.price)
+   return p.keys().hasOnly([&#x27;format&#x27;,&#x27;seller&#x27;,&#x27;price&#x27;,&#x27;title&#x27;,&#x27;details&#x27;,&#x27;name&#x27;,&#x27;size&#x27;,&#x27;sha256&#x27;,&#x27;at&#x27;,&#x27;active&#x27;])
+    &amp;&amp; p.format==&#x27;spark1&#x27; &amp;&amp; self(p.seller) &amp;&amp; positive(p.price)
     &amp;&amp; p.active==true &amp;&amp; bounded(p.title,80) &amp;&amp; p.title.size()&gt;0 &amp;&amp; bounded(p.name,140)
-    &amp;&amp; bounded(p.details,2500) &amp;&amp; p.details.size()&gt;=10 &amp;&amp; p.sha256.matches('[a-f0-9]{64}')
+    &amp;&amp; bounded(p.details,2500) &amp;&amp; p.details.size()&gt;=10 &amp;&amp; p.sha256.matches(&#x27;[a-f0-9]{64}&#x27;)
     &amp;&amp; p.at==request.time &amp;&amp; complete(p.seller,k,p.size);
   }
   match /products/{k}{
@@ -991,45 +1017,45 @@ service cloud.firestore {
   }
   match /mutes/{u}{
    allow read: if self(u) || moderator();
-   allow create,update: if manageable(u) &amp;&amp; request.resource.data.keys().hasOnly(['at','by']) &amp;&amp; self(request.resource.data.by) &amp;&amp; request.resource.data.at==request.time;
+   allow create,update: if manageable(u) &amp;&amp; request.resource.data.keys().hasOnly([&#x27;at&#x27;,&#x27;by&#x27;]) &amp;&amp; self(request.resource.data.by) &amp;&amp; request.resource.data.at==request.time;
    allow delete: if manageable(u);
   }
-  function position(k){return k in ['Developer','Moderator','Admin'];}
+  function position(k){return k in [&#x27;Developer&#x27;,&#x27;Moderator&#x27;,&#x27;Admin&#x27;];}
   match /forms/{role}{
    allow read: if signed();
-   allow create,update: if founder() &amp;&amp; position(role) &amp;&amp; request.resource.data.keys().hasOnly(['questions'])
+   allow create,update: if founder() &amp;&amp; position(role) &amp;&amp; request.resource.data.keys().hasOnly([&#x27;questions&#x27;])
     &amp;&amp; request.resource.data.questions is list &amp;&amp; request.resource.data.questions.size()&gt;0 &amp;&amp; request.resource.data.questions.size()&lt;=12;
   }
   function evidence(u,f){
-   return f is map &amp;&amp; f.keys().hasOnly(['name','size','key']) &amp;&amp; bounded(f.name,140) &amp;&amp; uuid(f.key)
-    &amp;&amp; f.size is int &amp;&amp; f.size&gt;0 &amp;&amp; f.size&lt;=4194304 &amp;&amp; part(u,f.key,'0').kind=='evidence';
+   return f is map &amp;&amp; f.keys().hasOnly([&#x27;name&#x27;,&#x27;size&#x27;,&#x27;key&#x27;]) &amp;&amp; bounded(f.name,140) &amp;&amp; uuid(f.key)
+    &amp;&amp; f.size is int &amp;&amp; f.size&gt;0 &amp;&amp; f.size&lt;=4194304 &amp;&amp; part(u,f.key,&#x27;0&#x27;).kind==&#x27;evidence&#x27;;
   }
   function formValid(a){
    let path=/databases/$(database)/documents/forms/$(a.position);
-   return exists(path)?get(path).data.questions==a.questions:a.questions.size()==(a.position=='Developer'?2:3);
+   return exists(path)?get(path).data.questions==a.questions:a.questions.size()==(a.position==&#x27;Developer&#x27;?2:3);
   }
   function application(k,a){
-   return self(a.author) &amp;&amp; position(a.position) &amp;&amp; k==a.author+'_'+a.position &amp;&amp; a.at==request.time &amp;&amp; a.state=='Pending'
-    &amp;&amp; a.keys().hasOnly(['author','position','at','state','questions','answers','files'])
+   return self(a.author) &amp;&amp; position(a.position) &amp;&amp; k==a.author+&#x27;_&#x27;+a.position &amp;&amp; a.at==request.time &amp;&amp; a.state==&#x27;Pending&#x27;
+    &amp;&amp; a.keys().hasOnly([&#x27;author&#x27;,&#x27;position&#x27;,&#x27;at&#x27;,&#x27;state&#x27;,&#x27;questions&#x27;,&#x27;answers&#x27;,&#x27;files&#x27;])
     &amp;&amp; a.questions is list &amp;&amp; formValid(a) &amp;&amp; a.answers is list &amp;&amp; a.answers.size()==a.questions.size()
-    &amp;&amp; a.answers.join('').size()&lt;=18000 &amp;&amp; !a.answers.hasAny(['']) &amp;&amp; a.files is list
-    &amp;&amp; (a.position=='Developer'?(a.files.size()==2 &amp;&amp; a.files[0].key!=a.files[1].key &amp;&amp; evidence(a.author,a.files[0]) &amp;&amp; evidence(a.author,a.files[1])):a.files.size()==0);
+    &amp;&amp; a.answers.join(&#x27;&#x27;).size()&lt;=18000 &amp;&amp; !a.answers.hasAny([&#x27;&#x27;]) &amp;&amp; a.files is list
+    &amp;&amp; (a.position==&#x27;Developer&#x27;?(a.files.size()==2 &amp;&amp; a.files[0].key!=a.files[1].key &amp;&amp; evidence(a.author,a.files[0]) &amp;&amp; evidence(a.author,a.files[1])):a.files.size()==0);
   }
   match /applications/{k}{
    allow read: if self(resource.data.author) || founder();
    allow create: if posting() &amp;&amp; application(k,request.resource.data);
-   allow update: if (resource.data.state=='Declined' &amp;&amp; posting() &amp;&amp; self(resource.data.author) &amp;&amp; application(k,request.resource.data))
-    || (founder() &amp;&amp; !self(resource.data.author) &amp;&amp; resource.data.state=='Pending' &amp;&amp; request.resource.data.state in ['Accepted','Declined']
-      &amp;&amp; request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state','reviewer','reviewed'])
+   allow update: if (resource.data.state==&#x27;Declined&#x27; &amp;&amp; posting() &amp;&amp; self(resource.data.author) &amp;&amp; application(k,request.resource.data))
+    || (founder() &amp;&amp; !self(resource.data.author) &amp;&amp; resource.data.state==&#x27;Pending&#x27; &amp;&amp; request.resource.data.state in [&#x27;Accepted&#x27;,&#x27;Declined&#x27;]
+      &amp;&amp; request.resource.data.diff(resource.data).affectedKeys().hasOnly([&#x27;state&#x27;,&#x27;reviewer&#x27;,&#x27;reviewed&#x27;])
       &amp;&amp; self(request.resource.data.reviewer) &amp;&amp; request.resource.data.reviewed==request.time);
   }
 
   match /snippets/{snippet}/reactions/{key} {
-   function visible(){return get(/databases/$(database)/documents/snippets/$(snippet)).data.status=='approved';}
+   function visible(){return get(/databases/$(database)/documents/snippets/$(snippet)).data.status==&#x27;approved&#x27;;}
    function validReaction(d){
-    return d.keys().hasOnly(['by','target','kind']) &amp;&amp; self(d.by) &amp;&amp; d.target is string
-     &amp;&amp; key==d.target+'~'+request.auth.uid &amp;&amp; d.kind in ['like','love','useful','celebrate','fire']
-     &amp;&amp; (d.target=='post' || (d.target.matches('[A-Za-z0-9_-]{1,128}') &amp;&amp;
+    return d.keys().hasOnly([&#x27;by&#x27;,&#x27;target&#x27;,&#x27;kind&#x27;]) &amp;&amp; self(d.by) &amp;&amp; d.target is string
+     &amp;&amp; key==d.target+&#x27;~&#x27;+request.auth.uid &amp;&amp; d.kind in [&#x27;like&#x27;,&#x27;love&#x27;,&#x27;useful&#x27;,&#x27;celebrate&#x27;,&#x27;fire&#x27;]
+     &amp;&amp; (d.target==&#x27;post&#x27; || (d.target.matches(&#x27;[A-Za-z0-9_-]{1,128}&#x27;) &amp;&amp;
          exists(/databases/$(database)/documents/snippets/$(snippet)/comments/$(d.target))));
    }
    allow read: if visible();
@@ -1039,70 +1065,70 @@ service cloud.firestore {
   }
   match /snippets/{id}/comments/{cid} {
    function published(){
-    return get(/databases/$(database)/documents/snippets/$(id)).data.status=='approved';
+    return get(/databases/$(database)/documents/snippets/$(id)).data.status==&#x27;approved&#x27;;
    }
    allow read: if published();
    allow create: if posting() &amp;&amp; published()
-    &amp;&amp; request.resource.data.keys().hasOnly(['author','text','at'])
+    &amp;&amp; request.resource.data.keys().hasOnly([&#x27;author&#x27;,&#x27;text&#x27;,&#x27;at&#x27;])
     &amp;&amp; self(request.resource.data.author) &amp;&amp; request.resource.data.at==request.time
-    &amp;&amp; bounded(request.resource.data.text,1500) &amp;&amp; request.resource.data.text.matches('(?s).*\\S.*');
+    &amp;&amp; bounded(request.resource.data.text,1500) &amp;&amp; request.resource.data.text.matches(&#x27;(?s).*\\S.*&#x27;);
    allow delete: if self(resource.data.author) || moderator();
   }
   match /snippets/{id} {
-   allow read: if resource.data.status=='approved' || self(resource.data.author) || moderator();
+   allow read: if resource.data.status==&#x27;approved&#x27; || self(resource.data.author) || moderator();
    allow create: if signed() &amp;&amp; !exists(/databases/$(database)/documents/mutes/$(request.auth.uid)) &amp;&amp; self(request.resource.data.author)
-    &amp;&amp; request.resource.data.keys().hasOnly(['author','title','source','language','status','feedback'])
-    &amp;&amp; request.resource.data.status=='pending' &amp;&amp; request.resource.data.feedback==''
+    &amp;&amp; request.resource.data.keys().hasOnly([&#x27;author&#x27;,&#x27;title&#x27;,&#x27;source&#x27;,&#x27;language&#x27;,&#x27;status&#x27;,&#x27;feedback&#x27;])
+    &amp;&amp; request.resource.data.status==&#x27;pending&#x27; &amp;&amp; request.resource.data.feedback==&#x27;&#x27;
     &amp;&amp; bounded(request.resource.data.title,90) &amp;&amp; bounded(request.resource.data.source,50000)
     &amp;&amp; bounded(request.resource.data.language,32);
-   allow update: if moderator() &amp;&amp; !self(resource.data.author) &amp;&amp; resource.data.status=='pending'
-    &amp;&amp; request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','feedback'])
-    &amp;&amp; request.resource.data.status in ['approved','rejected'] &amp;&amp; bounded(request.resource.data.feedback,400);
+   allow update: if moderator() &amp;&amp; !self(resource.data.author) &amp;&amp; resource.data.status==&#x27;pending&#x27;
+    &amp;&amp; request.resource.data.diff(resource.data).affectedKeys().hasOnly([&#x27;status&#x27;,&#x27;feedback&#x27;])
+    &amp;&amp; request.resource.data.status in [&#x27;approved&#x27;,&#x27;rejected&#x27;] &amp;&amp; bounded(request.resource.data.feedback,400);
    allow delete: if self(resource.data.author) || moderator();
   }
   function member(r) { return signed() &amp;&amp; request.auth.uid in r.members; }
   function roomData(id) { return get(/databases/$(database)/documents/rooms/$(id)).data; }
   function validAttachment(a) {
-   return a is map &amp;&amp; a.keys().hasOnly(['key','name','size','type'])
-    &amp;&amp; a.key.matches('[a-f0-9-]{36}') &amp;&amp; bounded(a.name,150) &amp;&amp; a.size is int &amp;&amp; a.size&gt;0 &amp;&amp; a.size&lt;=4194304
-    &amp;&amp; a.type.matches('(image/(png|jpeg|webp|gif)|video/(mp4|webm|quicktime)|audio/(mpeg|wav|ogg|webm|mp4)|application/(pdf|octet-stream))');
+   return a is map &amp;&amp; a.keys().hasOnly([&#x27;key&#x27;,&#x27;name&#x27;,&#x27;size&#x27;,&#x27;type&#x27;])
+    &amp;&amp; a.key.matches(&#x27;[a-f0-9-]{36}&#x27;) &amp;&amp; bounded(a.name,150) &amp;&amp; a.size is int &amp;&amp; a.size&gt;0 &amp;&amp; a.size&lt;=4194304
+    &amp;&amp; a.type.matches(&#x27;(image/(png|jpeg|webp|gif)|video/(mp4|webm|quicktime)|audio/(mpeg|wav|ogg|webm|mp4)|application/(pdf|octet-stream))&#x27;);
   }
   match /rooms/{room} {
    allow read: if member(resource.data);
    allow create: if posting() &amp;&amp; member(request.resource.data) &amp;&amp; self(request.resource.data.creator)
-    &amp;&amp; request.resource.data.keys().hasOnly(['creator','members','name'])
+    &amp;&amp; request.resource.data.keys().hasOnly([&#x27;creator&#x27;,&#x27;members&#x27;,&#x27;name&#x27;])
     &amp;&amp; request.resource.data.members is list &amp;&amp; request.resource.data.members.size()&gt;=2
     &amp;&amp; request.resource.data.members.size()&lt;=20
     &amp;&amp; request.resource.data.members.toSet().size()==request.resource.data.members.size()
     &amp;&amp; bounded(request.resource.data.name,60)
-    &amp;&amp; (request.resource.data.name!='' || request.resource.data.members.size()==2);
+    &amp;&amp; (request.resource.data.name!=&#x27;&#x27; || request.resource.data.members.size()==2);
    match /typing/{who}{
     allow read: if member(roomData(room));
-    allow create,update: if self(who) &amp;&amp; posting() &amp;&amp; member(roomData(room)) &amp;&amp; request.resource.data.keys().hasOnly(['at']) &amp;&amp; request.resource.data.at==request.time;
+    allow create,update: if self(who) &amp;&amp; posting() &amp;&amp; member(roomData(room)) &amp;&amp; request.resource.data.keys().hasOnly([&#x27;at&#x27;]) &amp;&amp; request.resource.data.at==request.time;
     allow delete: if self(who);
    }
-   allow update: if self(resource.data.creator) &amp;&amp; resource.data.name!='' &amp;&amp; posting()
-    &amp;&amp; request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members'])
+   allow update: if self(resource.data.creator) &amp;&amp; resource.data.name!=&#x27;&#x27; &amp;&amp; posting()
+    &amp;&amp; request.resource.data.diff(resource.data).affectedKeys().hasOnly([&#x27;members&#x27;])
     &amp;&amp; request.resource.data.members is list &amp;&amp; member(request.resource.data)
     &amp;&amp; request.resource.data.members.size()&lt;=20 &amp;&amp; request.resource.data.members.size()==request.resource.data.members.toSet().size()
     &amp;&amp; (!exists(/databases/$(database)/documents/rooms/$(room)/conference/live) || request.resource.data.members.hasAll(live().people.keys()));
    // Keep a tombstone so another creator cannot reclaim a deleted room ID.
-   allow update: if member(resource.data) &amp;&amp; resource.data.name!='' &amp;&amp; (
-    (self(resource.data.creator) &amp;&amp; posting() &amp;&amp; request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name'])
-     &amp;&amp; bounded(request.resource.data.name,60) &amp;&amp; request.resource.data.name.matches('.*[^ ].*')) ||
-    (self(resource.data.creator) &amp;&amp; request.resource.data=={'members':[], 'deleted':true}) ||
-    (!self(resource.data.creator) &amp;&amp; request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members'])
+   allow update: if member(resource.data) &amp;&amp; resource.data.name!=&#x27;&#x27; &amp;&amp; (
+    (self(resource.data.creator) &amp;&amp; posting() &amp;&amp; request.resource.data.diff(resource.data).affectedKeys().hasOnly([&#x27;name&#x27;])
+     &amp;&amp; bounded(request.resource.data.name,60) &amp;&amp; request.resource.data.name.matches(&#x27;.*[^ ].*&#x27;)) ||
+    (self(resource.data.creator) &amp;&amp; request.resource.data=={&#x27;members&#x27;:[], &#x27;deleted&#x27;:true}) ||
+    (!self(resource.data.creator) &amp;&amp; request.resource.data.diff(resource.data).affectedKeys().hasOnly([&#x27;members&#x27;])
      &amp;&amp; request.resource.data.members==resource.data.members.removeAll([request.auth.uid])) ||
     (self(resource.data.creator) &amp;&amp; resource.data.members.size()&gt;1
-     &amp;&amp; request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members','creator'])
+     &amp;&amp; request.resource.data.diff(resource.data).affectedKeys().hasOnly([&#x27;members&#x27;,&#x27;creator&#x27;])
      &amp;&amp; request.resource.data.members==resource.data.members.removeAll([request.auth.uid])
      &amp;&amp; request.resource.data.creator in request.resource.data.members)
    );
-   function inGroup(){return member(roomData(room)) &amp;&amp; roomData(room).name!='';}
+   function inGroup(){return member(roomData(room)) &amp;&amp; roomData(room).name!=&#x27;&#x27;;}
    function live(){return get(/databases/$(database)/documents/rooms/$(room)/conference/live).data;}
    match /conference/live {
     function valid(d){
-     return d.keys().hasOnly(['host','people','epoch','started']) &amp;&amp; d.people is map
+     return d.keys().hasOnly([&#x27;host&#x27;,&#x27;people&#x27;,&#x27;epoch&#x27;,&#x27;started&#x27;]) &amp;&amp; d.people is map
       &amp;&amp; d.people.size()&lt;=4 &amp;&amp; d.host in d.people &amp;&amp; d.people.keys().hasOnly(roomData(room).members);
     }
     function change(a,b,u){
@@ -1122,65 +1148,65 @@ service cloud.firestore {
    match /signals/{key} {
     function connected(d,c){
      return d.epoch==c.epoch &amp;&amp; d.src!=d.dst &amp;&amp; d.src in c.people &amp;&amp; d.dst in c.people
-      &amp;&amp; key==c.people[d.src]+'_'+c.people[d.dst];
+      &amp;&amp; key==c.people[d.src]+&#x27;_&#x27;+c.people[d.dst];
     }
     function party(d){return self(d.src)||self(d.dst);}
     allow get: if inGroup() &amp;&amp; request.auth.uid in live().people &amp;&amp; (resource==null || party(resource.data));
     allow create: if inGroup() &amp;&amp; posting() &amp;&amp; self(request.resource.data.src)
-     &amp;&amp; connected(request.resource.data,live()) &amp;&amp; request.resource.data.keys().hasOnly(['src','dst','epoch','offer','answer'])
-     &amp;&amp; bounded(request.resource.data.offer,32000) &amp;&amp; request.resource.data.answer=='';
+     &amp;&amp; connected(request.resource.data,live()) &amp;&amp; request.resource.data.keys().hasOnly([&#x27;src&#x27;,&#x27;dst&#x27;,&#x27;epoch&#x27;,&#x27;offer&#x27;,&#x27;answer&#x27;])
+     &amp;&amp; bounded(request.resource.data.offer,32000) &amp;&amp; request.resource.data.answer==&#x27;&#x27;;
     allow update: if inGroup() &amp;&amp; posting() &amp;&amp; self(resource.data.dst) &amp;&amp; connected(resource.data,live())
-     &amp;&amp; request.resource.data.diff(resource.data).affectedKeys().hasOnly(['answer']) &amp;&amp; resource.data.answer==''
+     &amp;&amp; request.resource.data.diff(resource.data).affectedKeys().hasOnly([&#x27;answer&#x27;]) &amp;&amp; resource.data.answer==&#x27;&#x27;
      &amp;&amp; bounded(request.resource.data.answer,32000);
     allow delete: if inGroup() &amp;&amp; party(resource.data);
    }
    match /reads/{reader} {
     allow read: if member(roomData(room));
     allow create,update: if self(reader) &amp;&amp; member(roomData(room))
-     &amp;&amp; request.resource.data.keys().hasOnly(['at','seen','delivered'])
+     &amp;&amp; request.resource.data.keys().hasOnly([&#x27;at&#x27;,&#x27;seen&#x27;,&#x27;delivered&#x27;])
      &amp;&amp; request.resource.data.delivered is timestamp &amp;&amp; request.resource.data.delivered&lt;=request.time
-     &amp;&amp; ((!('seen' in request.resource.data) &amp;&amp; !('at' in request.resource.data)) ||
+     &amp;&amp; ((!(&#x27;seen&#x27; in request.resource.data) &amp;&amp; !(&#x27;at&#x27; in request.resource.data)) ||
       (request.resource.data.seen is timestamp &amp;&amp; request.resource.data.seen&lt;=request.resource.data.delivered &amp;&amp;
        (request.resource.data.at==request.time || (resource!=null &amp;&amp; request.resource.data.seen==resource.data.seen &amp;&amp; request.resource.data.at==resource.data.at))));
    }
    match /messages/{id} {
     allow read: if member(roomData(room));
     allow create: if posting() &amp;&amp; member(roomData(room)) &amp;&amp; self(request.resource.data.author)
-     &amp;&amp; request.resource.data.keys().hasOnly(['author','at','text','attachment','replyTo'])
-     &amp;&amp; (!('replyTo' in request.resource.data) ||
-      (request.resource.data.replyTo is string &amp;&amp; request.resource.data.replyTo.matches('[A-Za-z0-9_-]{1,128}')
+     &amp;&amp; request.resource.data.keys().hasOnly([&#x27;author&#x27;,&#x27;at&#x27;,&#x27;text&#x27;,&#x27;attachment&#x27;,&#x27;replyTo&#x27;])
+     &amp;&amp; (!(&#x27;replyTo&#x27; in request.resource.data) ||
+      (request.resource.data.replyTo is string &amp;&amp; request.resource.data.replyTo.matches(&#x27;[A-Za-z0-9_-]{1,128}&#x27;)
        &amp;&amp; exists(/databases/$(database)/documents/rooms/$(room)/messages/$(request.resource.data.replyTo))))
-     &amp;&amp; (request.resource.data.text.size()&gt;0 || 'attachment' in request.resource.data)
-     &amp;&amp; (!('attachment' in request.resource.data) || validAttachment(request.resource.data.attachment))
+     &amp;&amp; (request.resource.data.text.size()&gt;0 || &#x27;attachment&#x27; in request.resource.data)
+     &amp;&amp; (!(&#x27;attachment&#x27; in request.resource.data) || validAttachment(request.resource.data.attachment))
      &amp;&amp; bounded(request.resource.data.text,3000) &amp;&amp; request.resource.data.at==request.time;
    }
   }
   match /calls/{id} {
    allow read,delete: if self(resource.data.to) || self(resource.data.from);
-   allow update: if posting() &amp;&amp; self(request.resource.data.from) &amp;&amp; resource.data.answer!=''
+   allow update: if posting() &amp;&amp; self(request.resource.data.from) &amp;&amp; resource.data.answer!=&#x27;&#x27;
     &amp;&amp; (self(resource.data.from)||self(resource.data.to)) &amp;&amp; request.resource.data.to==(self(resource.data.from)?resource.data.to:resource.data.from)
-    &amp;&amp; request.resource.data.room==resource.data.room &amp;&amp; request.resource.data.at==request.time &amp;&amp; request.resource.data.answer==''
-    &amp;&amp; request.resource.data.keys().hasOnly(['from','to','room','at','answer','offer','video','moved','origin'])
+    &amp;&amp; request.resource.data.room==resource.data.room &amp;&amp; request.resource.data.at==request.time &amp;&amp; request.resource.data.answer==&#x27;&#x27;
+    &amp;&amp; request.resource.data.keys().hasOnly([&#x27;from&#x27;,&#x27;to&#x27;,&#x27;room&#x27;,&#x27;at&#x27;,&#x27;answer&#x27;,&#x27;offer&#x27;,&#x27;video&#x27;,&#x27;moved&#x27;,&#x27;origin&#x27;])
     &amp;&amp; request.resource.data.moved==true &amp;&amp; request.resource.data.video==false
-    &amp;&amp; request.resource.data.origin==resource.data.get('origin',resource.data.at)
+    &amp;&amp; request.resource.data.origin==resource.data.get(&#x27;origin&#x27;,resource.data.at)
     &amp;&amp; bounded(request.resource.data.offer,32000);
    allow create: if posting() &amp;&amp; self(request.resource.data.from) &amp;&amp; request.resource.data.to is string
     &amp;&amp; !self(request.resource.data.to) &amp;&amp; request.resource.data.at==request.time
-    &amp;&amp; request.resource.data.keys().hasOnly(['from','to','at','room','offer','answer','video']) &amp;&amp; request.resource.data.get('video',false) is bool
-    &amp;&amp; bounded(request.resource.data.offer,32000) &amp;&amp; request.resource.data.answer==''
+    &amp;&amp; request.resource.data.keys().hasOnly([&#x27;from&#x27;,&#x27;to&#x27;,&#x27;at&#x27;,&#x27;room&#x27;,&#x27;offer&#x27;,&#x27;answer&#x27;,&#x27;video&#x27;]) &amp;&amp; request.resource.data.get(&#x27;video&#x27;,false) is bool
+    &amp;&amp; bounded(request.resource.data.offer,32000) &amp;&amp; request.resource.data.answer==&#x27;&#x27;
     &amp;&amp; request.resource.data.room is string
     &amp;&amp; roomData(request.resource.data.room).members.size()==2
     &amp;&amp; member(roomData(request.resource.data.room))
     &amp;&amp; request.resource.data.to in roomData(request.resource.data.room).members;
-   allow update: if self(resource.data.to) &amp;&amp; resource.data.answer==''
-    &amp;&amp; request.resource.data.diff(resource.data).affectedKeys().hasOnly(['answer'])
+   allow update: if self(resource.data.to) &amp;&amp; resource.data.answer==&#x27;&#x27;
+    &amp;&amp; request.resource.data.diff(resource.data).affectedKeys().hasOnly([&#x27;answer&#x27;])
     &amp;&amp; bounded(request.resource.data.answer,32000);
   }
  }
 }
 
 </textarea></label>
-<button type="button" id="copyRules">Rules copied</button>
+<button type="button" id="copyRules">Copy Firestore rules</button>
 <h2>2 · Connect your existing web app</h2>
 <p>Use Authentication and the default Firestore database. No Cloud Storage bucket, billing upgrade or Functions deployment is required. Copy your public Firebase web configuration and upload the exported index.html to GitHub Pages.</p>
 <p>Uploads use your Firestore allowance. Keep chats and downloads small. Files stored by the older Storage version will need to be uploaded again. Existing sign-ins and text conversations use the same project.</p>
@@ -1195,7 +1221,7 @@ service cloud.firestore {
 <li>Select your Sophos project in the <a class="accent" href="https://console.firebase.google.com/" target="_blank" rel="noopener">Firebase console</a>. Register a web app and enable Email/Password under Authentication.</li>
 <li>Create the default Cloud Firestore database. Paste the rules below into its Rules tab and publish them. Merge rules first if this project hosts other apps.</li>
 <li>Paste your public Firebase web configuration above and download the configured file. You can also fill in the fields at the top of the HTML with a text editor.</li>
-<li>Upload just index.html to the root of your GitHub repository. Under Settings → Pages, publish from the main branch and /(root). Add your Pages hostname to Firebase Authentication’s authorized domains.</li>
+<li>Upload index.html and the desktop install files together to the root of your GitHub repository. Under Settings → Pages, publish from the main branch and /(root). Add your Pages hostname to Firebase Authentication’s authorized domains.</li>
 <li>Sign up on the hosted site. To assign staff, create a Firestore document in the <code>staff</code> collection using the user’s Authentication UID as the document ID. Add a string field named <code>rank</code> with value <code>Founder</code>, <code>Co-Founder</code>, <code>Moderator</code> or <code>Admin</code>.</li>
 </ol>
 <details open=""><summary>Social sign-in and registration</summary>
@@ -1274,7 +1300,7 @@ function setupPrivate(){
 }
 function session(id){
  if(uid&&uid!==id)modal.close()
- if(meeting)cleanMeet(meeting);stopMessages();closeCall();stopPreview();alerts.forEach(off=>off());alerts.clear();uid=id;beginSocial();watchAccount();signedInAt=Date.now();loadPrefs();startSync()
+ if(meeting)cleanMeet(meeting);stopMessages();closeCall();stopPreview();alerts.forEach(off=>off());alerts.clear();uid=id;syncDevice(id);beginSocial();watchAccount();signedInAt=Date.now();loadPrefs();startSync()
  setupPrivate()
  if(uid)watchCalls()
 }
@@ -1678,6 +1704,9 @@ document.addEventListener('click',async e=>{
  const {act,id}=b.dataset
  try{switch(act){
  case 'moveCall':await moveHere(id);break
+ case 'downloadApp':downloadPanel();break
+ case 'installStudio':await installStudio();break
+ case 'disableAlerts':localStorage['studioNotify:'+uid]='no';await endPush();alertsPanel();break
  case 'notify':alertsPanel();break
  case 'editGroup':editMembers(id);break
  case 'saveFile':await saveAttachment(b);break
@@ -1731,7 +1760,7 @@ document.addEventListener('click',async e=>{
  case 'detectDevices':await detectDevices();break
  case 'shape':statusSettings();break
  case 'editQs':case 'applyJob':case 'viewJob':case 'acceptJob':case 'declineJob':case 'evidence':await jobAction(act,id);break
- case 'logout':modal.close();if(meeting)await Promise.race([leaveMeeting(meeting).catch(()=>{}),new Promise(r=>setTimeout(r,1500))]);location.hash='discover';await auth.signOut();break
+ case 'logout':modal.close();await endPush();if(meeting)await Promise.race([leaveMeeting(meeting).catch(()=>{}),new Promise(r=>setTimeout(r,1500))]);location.hash='discover';await auth.signOut();break
  case 'edit':edit();break
  case 'editor':if(uid)location.hash='code/new';else login();break
  case 'comments':openSnippet(id,true);break
@@ -2100,7 +2129,7 @@ function chatPage(id){
  $('#chat').innerHTML=`<div class="row split chatHead"><a class="chatBack" href="#messages" aria-label="Back to conversations">‹ Chats</a>${r.name?`<button type="button" data-act="groupInfo" data-id="${esc(id)}" id="chatTitle" aria-label="Group details">${icon('group')}<span>${esc(r.name)}</span>${icon('down')}</button>`:`<h3 id="chatTitle">${esc(roomName(r))}</h3>`}<div class="row flow">${btn(icon('pencil')+'<span class="actionLabel">Nicknames</span>','nicknames','',id,'Nicknames')}${btn(icon('palette')+'<span class="actionLabel">Customize</span>','chat-look','',id,'Customize')}${!r.name?btn(icon('phone')+'<span class="actionLabel">Voice</span>','call','',id,'Voice call')+btn(icon('camera')+'<span class="actionLabel">Video</span>','videoCall','primary',id,'Video call'):''}</div></div>
  <small class="participants">${r.name?esc(r.members.length+' members · '+contactName(r.creator)+' is group admin'):r.members.map(m=>esc(contactName(m))).join(', ')}</small><div id="messages"></div>
  <small id="readBar" aria-live="polite"></small><button type="button" id="pendingFile" hidden></button>
- <form id="composer" class="row"><input class="grow" autocomplete="off" placeholder="Message…" aria-keyshortcuts="/ t" aria-label="Message" title="Press / or T to type" name="text" maxlength="3000"><input id="uploadChat" type="file" accept="${allowedTypes.join(',')},.zip,.txt,.lua,.luau,.json,.md,.rbxm,.rbxl,.glb"><button type="button" class="attach" title="Attach media, GIFs, PDF, ZIP, text or project files up to 4 MB" aria-label="Attach file">${icon('clip')}</button>${btn(icon('more'),'love','loveKey','','Message effects')}<button class="primary">Send</button></form>`
+ <form id="composer" class="row"><input class="grow" autocomplete="off" placeholder="T or / to start typing.." aria-keyshortcuts="/ t" aria-label="Message" title="Press / or T to type" name="text" maxlength="3000"><input id="uploadChat" type="file" accept="${allowedTypes.join(',')},.zip,.txt,.lua,.luau,.json,.md,.rbxm,.rbxl,.glb"><button type="button" class="attach" title="Attach media, GIFs, PDF, ZIP, text or project files up to 4 MB" aria-label="Attach file">${icon('clip')}</button>${btn(icon('more'),'love','loveKey','','Message effects')}<button class="primary">Send</button></form>`
  $('#chat').classList.toggle('groupRoom',!!r.name)
  $('#composer .attach').onclick=()=>$('#uploadChat').click()
  paint('chat-'+id,$('#chat'))
@@ -2911,7 +2940,7 @@ function updateMute(){
  const form=$('#composer')
  if(!form)return
  form.querySelectorAll('input,button').forEach(x=>x.disabled=mineMuted)
- form.elements.text.placeholder=mineMuted?'Posting is muted':matchMedia('(pointer:fine)').matches&&innerWidth>850?'Message…    / or T to focus':'Message…'
+ form.elements.text.placeholder=mineMuted?'Posting is muted':matchMedia('(pointer:fine)').matches?'T or / to start typing..':'Message…'
 }
 function bindComposer(id,path){
  const form=$('#composer'),picker=$('#uploadChat'),label=$('#pendingFile')
@@ -3116,7 +3145,7 @@ function drawHeader(page,setup){
  const label=entries.find(([k])=>k===page)?.[1]||({profile:'Portfolio',terms:'Terms of service',privacy:'Privacy policy',guidelines:'Guidelines',help:'Help center'})[page]||'Discover'
  const links=entries.map(([key,name],i)=>(i===4?'<small class="navGroup">Community</small>':'')+`<a href="#${key}" title="${name}" aria-label="${name}" ${name===label?'class="active" aria-current="page"':''}>${icon(key)}<span>${name}</span></a>`).join('')
  const controls=uid?btn(pic(profiles[uid],'mini')+`<span class="who"><b>${esc(profiles[uid]?.name||'Account')}</b><small>${esc(rank(uid))}</small></span>`+icon('down'),'account','identity','','Account menu'):btn('Sign in','login','flat')+btn('Sign up','join','primary')
- const content=setup?'':'<small class="navGroup">Workspace</small>'+links+'<div class="railEnd">'+btn(icon('tune')+'Settings',uid?'settings':'themes','flat','','Settings')+'<a href="#help" aria-label="Help center" title="Help center">'+icon('help')+'Help center</a></div>'+btn(icon('more')+'More','moreMenu','flat moreMobile')
+ const content=setup?'':'<small class="navGroup">Workspace</small>'+links+'<div class="railEnd">'+btn(icon('monitor')+'Get PC app','downloadApp','flat','','Get PC app')+btn(icon('tune')+'Settings',uid?'settings':'themes','flat','','Settings')+'<a href="#help" aria-label="Help center" title="Help center">'+icon('help')+'Help center</a></div>'+btn(icon('more')+'More','moreMenu','flat moreMobile')
  const menuKey=[setup,!!uid,admin()].join('|')
  if(nav._menuKey!==menuKey){nav.innerHTML=content;nav._menuKey=menuKey}
  else if(nav._label!==label){
@@ -3133,17 +3162,17 @@ function drawHeader(page,setup){
  document.body.classList.toggle('setupOnly',setup);refreshBadges()
 }
 function moreMenu(){
- popup('Explore',`<div class="moreLinks">${['stage','wallet','staff','apply',...(admin()?['admin']:[]),'help','privacy','terms'].map((key,i)=>`<a class="chip" href="#${key}">${icon(paths[key]?key:'help')}${({stage:'Theater',wallet:'Wallet · '+credits(balance),staff:'Staff',apply:'Applications',admin:'Admin',help:'Help center',terms:'Terms of service',privacy:'Privacy policy'})[key]}</a>`).join('')}</div>`+menuItem('tune','Settings',uid?'settings':'themes'))
+ popup('Explore',`<div class="moreLinks">${['stage','wallet','staff','apply',...(admin()?['admin']:[]),'help','privacy','terms'].map((key,i)=>`<a class="chip" href="#${key}">${icon(paths[key]?key:'help')}${({stage:'Theater',wallet:'Wallet · '+credits(balance),staff:'Staff',apply:'Applications',admin:'Admin',help:'Help center',terms:'Terms of service',privacy:'Privacy policy'})[key]}</a>`).join('')}</div>`+menuItem('monitor','Get PC app','downloadApp')+menuItem('tune','Settings',uid?'settings':'themes'))
 }
 function footer(){
  if($('footer').children.length)return
- $('footer').innerHTML=`<section><strong>Sophos Studios</strong><small>Developer community</small></section><section><a href="#help">Help</a><a href="#guidelines">Guidelines</a><a href="#terms">Terms</a><a href="#privacy">Privacy</a></section>`
+ $('footer').innerHTML=`<section><strong>Sophos Studios</strong><small>Developer community</small></section><section><button type="button" id="desktopInstall" class="flat" data-act="downloadApp">Get PC app ↓</button><a href="#help">Help</a><a href="#guidelines">Guidelines</a><a href="#terms">Terms</a><a href="#privacy">Privacy</a></section>`
 }
 const docs={
  terms:['Terms of service',['Using the studio','Use your own account. Keep sign-in details private. Follow the community guidelines when sharing code, chatting or making calls.'],['Your work','Share only material you have permission to publish. You keep your rights and allow Sophos Studios to host and display what you share. Respect the license listed with each asset.'],['Store and credits','Studio Credits (SC) are in-site points with no cash value. Purchases deduct the displayed price and credit the seller. Download purchases from Wallet. File checks cannot verify quality or safety. Contact staff if a download fails or differs from its description.'],['Moderation','Staff can restrict posting or suspend access. A founder may remove an account. You can ask staff to review a decision. Access may pause if service quotas are reached.']],
- privacy:['Privacy policy',['Public information','Comments and reaction choices on published snippets are public. Reactions are linked to your account. Visitors can see public profiles, availability, linked socials, staff ranks, approved snippets and store listings. Keep personal details out of public fields.'],['Account and communication','Firebase Authentication handles sign-in. Firestore stores preferences, uploads, messages, read acknowledgements, call setup data, applications and wallet records. Room members can see messages, attachments and call duration entries. Messages are not end-to-end encrypted. Project operators can access stored records.'],['Voice and video','Calls use WebRTC. Your network address may be visible to other participants or a relay. Your shared screen is visible to everyone in the call, including later arrivals. This site does not record your call audio, screen or video. Participants can still make their own recordings.'],['Activity and alerts','Signed-in members can see recent activity. Each visible tab periodically writes a timestamp. Older activity records can remain after a crash. Chat members can see typing activity. Desktop alerts may show sender names outside this tab.'],['Theater','Your screen and any included tab audio are sent to signed-in viewers. Other people may record the stream. Close sensitive tabs and share only a specific window or tab.'],['Devices and hosting','Your browser caches preferences and media locally. Hosting and Firebase providers process network requests.'],['Retention and requests','Leaving a group ends your access. Deleting a group removes it for all members. Stored messages, files, purchases and moderation records can remain until a project operator removes them. Ask staff to correct or remove data.']],
+ privacy:['Privacy policy',['Public information','Comments and reaction choices on published snippets are public. Reactions are linked to your account. Visitors can see public profiles, availability, linked socials, staff ranks, approved snippets and store listings. Keep personal details out of public fields.'],['Account and communication','Firebase Authentication handles sign-in. Firestore stores preferences, uploads, messages, read acknowledgements, call setup data, applications and wallet records. Room members can see messages, attachments and call duration entries. Messages are not end-to-end encrypted. Project operators can access stored records.'],['Voice and video','Calls use WebRTC. Your network address may be visible to other participants or a relay. Your shared screen is visible to everyone in the call, including later arrivals. This site does not record your call audio, screen or video. Participants can still make their own recordings.'],['Activity and alerts','Signed-in members can see recent activity. Each visible tab periodically writes a timestamp. Older activity records can remain after a crash. Chat members can see typing activity. Open-site alerts may show sender names. If you opt in to background push, Firestore saves a private device registration token. Firebase Cloud Messaging delivers generic call and message alerts. Disable them in Notifications.'],['Theater','Your screen and any included tab audio are sent to signed-in viewers. Other people may record the stream. Close sensitive tabs and share only a specific window or tab.'],['Devices and hosting','Your browser caches preferences and media locally. Hosting and Firebase providers process network requests.'],['Retention and requests','Leaving a group ends your access. Deleting a group removes it for all members. Stored messages, files, purchases and moderation records can remain until a project operator removes them. Ask staff to correct or remove data.']],
  guidelines:['Community guidelines',['Respect people','No harassment, impersonation, threats, unwanted calls or sharing another person’s private information.'],['Share responsibly','Do not post passwords, private keys, malicious files or work you do not have permission to share. Review code before running it.'],['Trade fairly','Describe each asset, license and required tools accurately. Report broken downloads or misleading listings to staff.']],
- help:['Help center',['My account','Choose your profile and open Settings to edit your portfolio, sound, appearance and call devices. Use Forgot password on the sign-in screen to request a reset link.'],['Layouts','Open Settings → Layout. Studio keeps the sidebar, Horizon moves navigation to the top and Focus makes more space for content. Enable Performance mode here to disable decorative backgrounds and interface animations. Your choice syncs with your account.'],['Chat shortcuts','Press / or T in an open conversation to start typing. Use the reply arrow to quote a message, Escape to cancel or click a quote to see the original.'],['Code discussions','Open an approved snippet in Code library. Signed-in members can post comments and react to the code or individual comments. Press Ctrl or Command + Enter to post. Pick a reaction again to remove it.'],['Group chats','In Chats, select New chat and choose Group. Open the group header to see members. The creator can rename it, transfer ownership by leaving, or delete it for everyone.'],['Group calls','Choose Voice or Video in a group, or Join when a call is live. Up to four people can join. Select Leave before closing your tab. The host or group admin can end the call for everyone and clear disconnected participants by ending a stale call.'],['Changing devices','Sign in on the other device, open the same chat and choose Move active call here or Move here. A direct call reconnects with microphone audio. Turn video on again if needed.'],['Theater','Open Theater from the sidebar or More. Admins, founders and selected ranks can host a tab for signed-in viewers. Each viewer uses more of the host’s upload bandwidth.'],['Notifications','In Settings, open Notifications to enable desktop alerts. Keep the site open in a background tab.'],['Sharing your screen','On a supported browser, choose Share screen during a call. Select a tab, window or screen. Everyone in the call can see it, including new arrivals. Microphone audio continues. Stop sharing to restore your previous video.'],['Credits and gifts','Open Wallet to see your Studio Credits, recent gifts and purchased files. A gift is already credited when you receive it.'],['Review and support','Open Staff, choose a staff member and select Message. Include the page name and what happened. If you cannot sign in, use a staff member’s public contact link. Never send passwords or codes.']]
+ help:['Help center',['My account','Choose your profile and open Settings to edit your portfolio, sound, appearance and call devices. Use Forgot password on the sign-in screen to request a reset link.'],['Layouts','Open Settings → Layout. Studio keeps the sidebar, Horizon moves navigation to the top and Focus makes more space for content. Enable Performance mode here to disable decorative backgrounds and interface animations. Your choice syncs with your account.'],['Chat shortcuts','Press / or T in an open conversation to start typing. Use the reply arrow to quote a message, Escape to cancel or click a quote to see the original.'],['Code discussions','Open an approved snippet in Code library. Signed-in members can post comments and react to the code or individual comments. Press Ctrl or Command + Enter to post. Pick a reaction again to remove it.'],['Group chats','In Chats, select New chat and choose Group. Open the group header to see members. The creator can rename it, transfer ownership by leaving, or delete it for everyone.'],['Group calls','Choose Voice or Video in a group, or Join when a call is live. Up to four people can join. Select Leave before closing your tab. The host or group admin can end the call for everyone and clear disconnected participants by ending a stale call.'],['Changing devices','Sign in on the other device, open the same chat and choose Move active call here or Move here. A direct call reconnects with microphone audio. Turn video on again if needed.'],['Theater','Open Theater from the sidebar or More. Admins, founders and selected ranks can host a tab for signed-in viewers. Each viewer uses more of the host’s upload bandwidth.'],['Notifications','In Settings, open Notifications to enable desktop alerts. Background push requires a configured notification sender. Otherwise keep the site open in a background tab.'],['Sharing your screen','On a supported browser, choose Share screen during a call. Select a tab, window or screen. Everyone in the call can see it, including new arrivals. Microphone audio continues. Stop sharing to restore your previous video.'],['Credits and gifts','Open Wallet to see your Studio Credits, recent gifts and purchased files. A gift is already credited when you receive it.'],['Review and support','Open Staff, choose a staff member and select Message. Include the page name and what happened. If you cannot sign in, use a staff member’s public contact link. Never send passwords or codes.']]
 }
 function infoPage(page){
  const [title,...sections]=docs[page]
@@ -3576,22 +3605,97 @@ function typingWatch(id){
  form.addEventListener('submit',clear);input.addEventListener('blur',clear)
  return ()=>{clear();clearInterval(tick);off()}
 }
+let studioPrompt=null,studioMessaging=null,livePush=false,workerPromise
+const studioBase=new URL('./',location.href)
+const workerReady=()=>{
+ if(!isSecureContext||!navigator.serviceWorker)throw Error('Open Sophos Studios on HTTPS in a supported browser.')
+ if(!workerPromise)workerPromise=navigator.serviceWorker.register(new URL('sw.js',studioBase),{scope:studioBase.href,updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).catch(e=>{workerPromise=null;throw e})
+ return workerPromise
+}
+if(location.protocol==='https:'||location.hostname==='127.0.0.1'||location.hostname==='localhost'){
+ if(navigator.serviceWorker)workerReady().catch(()=>{})
+}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();studioPrompt=e})
+window.addEventListener('appinstalled',()=>{studioPrompt=null;modal.close();notice('Sophos Studios installed.')})
+function downloadPanel(){
+ const installed=matchMedia('(display-mode: standalone)').matches
+ popup('Sophos Studios for PC','<div class="pcCover"><img alt="" src="./studio-192.png"><div><h3>One studio, every device</h3><small>Sign in with your existing account.</small></div></div>'+
+ (installed?'<small>You’re in the desktop app.</small>':btn('Install app','installStudio','primary')+'<small id="installHelp">Use Edge or Chrome to install Sophos Studios from this website.</small>')+
+ '<a class="chip pcLink" href="./Sophos-Studios.exe" download>Download Windows launcher ↓</a><small>Windows 10 or 11 · x64 · Internet required. This unsigned launcher opens the live site in Edge or Chrome, or your default browser if neither is available.</small>'+
+ (uid?btn('Notification settings','notify'):''))
+}
+async function installStudio(){
+ if(!studioPrompt){const h=$('#installHelp');if(h)h.textContent='In Edge, open the browser menu and choose Apps → Install this site as an app. In Chrome, use the install icon in the address bar if available.';return}
+ const p=studioPrompt;studioPrompt=null;await p.prompt();await p.userChoice
+}
 function desktop(text,id){
- if(!('Notification' in window)||Notification.permission!=='granted'||localStorage['studioNotify:'+uid]!=='yes'||(!document.hidden&&document.hasFocus()))return
- try{const n=new Notification('Sophos Studios',{body:text,tag:id})
- n.onclick=()=>{window.focus();location.hash='messages/'+encodeURIComponent(id);n.close()}
- setTimeout(()=>n.close(),30000)}catch{}
+ if(!window.Notification||Notification.permission!=='granted'||localStorage['studioNotify:'+uid]!=='yes'||(!document.hidden&&document.hasFocus())||livePush&&document.hidden)return
+ const href='#messages/'+encodeURIComponent(id)
+ try{const n=new Notification('Sophos Studios',{body:text,tag:id,icon:'./studio-192.png'})
+ n.onclick=()=>{window.focus();location.hash=href;n.close()};setTimeout(()=>n.close(),30000)}
+ catch{workerReady().then(reg=>reg.showNotification('Sophos Studios',{body:text,tag:id,icon:'./studio-192.png',data:{room:id}})).catch(()=>{})}
+}
+const devicePath=(user,id)=>db.collection('pushClients').doc(user).collection('devices').doc(id)
+const deviceStore='sophosPushDevice'
+function storedDevice(){try{return JSON.parse(localStorage[deviceStore]||'null')}catch{return null}}
+async function bindWorker(id){
+ const cache=await caches.open('sophos-push-settings-v1')
+ const key=new URL('device-binding',studioBase)
+ if(id)await cache.put(key,new Response(id))
+ else await cache.delete(key)
+}
+async function endPush(){
+ const saved=storedDevice();livePush=false
+ if(!saved)return
+ localStorage.removeItem(deviceStore)
+ await bindWorker('').catch(()=>{})
+ if(saved.user===uid&&db)await devicePath(saved.user,saved.id).delete().catch(()=>{})
+}
+async function startPush(user){
+ const reg=await workerReady()
+ const config=(await db.doc('pushSettings/web').get()).data()
+ if(!config?.vapidKey||config.at?.toMillis()<Date.now()-240000)throw Error('Background push needs the studio owner to start the private notification sender. Alerts still work while the website is open.')
+ if(!firebase.messaging)await new Promise((ok,fail)=>{
+ const js=document.createElement('script');js.src='https://www.gstatic.com/firebasejs/12.6.0/firebase-messaging-compat.js';js.onload=ok;js.onerror=()=>fail(Error('Unable to load notifications.'));document.head.append(js)
+ })
+ if(!await firebase.messaging.isSupported())throw Error('Background push is unavailable in this browser.')
+ studioMessaging=firebase.messaging()
+ const token=await studioMessaging.getToken({vapidKey:config.vapidKey,serviceWorkerRegistration:reg})
+ if(!token||user!==uid)throw Error('Sign in again to enable notifications.')
+ const saved=storedDevice(),id=saved?.user===user?saved.id:crypto.randomUUID()
+ await devicePath(user,id).set({token,at:stamp()})
+ if(user!==uid)return
+ await bindWorker(id)
+ localStorage[deviceStore]=JSON.stringify({user,id})
+ livePush=true
+}
+async function syncDevice(user){
+ livePush=false
+ const saved=storedDevice()
+ if(!saved)return
+ if(saved.user!==user||!window.Notification||Notification.permission!=='granted')return endPush()
+ if(localStorage['studioNotify:'+user]==='yes')await startPush(user).catch(()=>{})
 }
 function alertsPanel(){
  const key='studioNotify:'+uid,on=localStorage[key]==='yes'&&window.Notification?.permission==='granted'
- popup('Notifications','<p>See calls and messages while Sophos Studios is open in another tab. Alerts show sender names. Your browser may pause inactive tabs.</p><small>Desktop alerts require browser support and permission on this device. Closing this site stops alerts.</small><button class="primary">'+(on?'Disable desktop alerts':'Enable desktop alerts')+'</button>',async()=>{
- if(!on){
- if(!window.Notification||await Notification.requestPermission()!=='granted')throw Error('Check notification support and site permissions in your browser.')
- try{new Notification('Sophos Studios',{body:'Desktop notifications enabled.'})}catch{throw Error('This browser requires a push service for notifications.')}
- }
- localStorage[key]=on?'no':'yes';modal.close()
+ popup('Notifications','<p>Get alerts for new messages, group calls and incoming calls on this device.</p><strong>'+(livePush?'Background push enabled':on?'Alerts enabled while the site is open':'Notifications off')+'</strong><small>Background push needs browser permission and the studio’s notification sender. It can work with the app window closed. Your browser and operating system must allow background delivery. Open-site alerts can show names.</small>'+
+ (on?btn('Disable notifications','disableAlerts','danger'):'')+
+ (!livePush?'<button class="primary">'+(on?'Enable background push':'Enable notifications')+'</button>':''),
+ async()=>{
+ if(!window.Notification||await Notification.requestPermission()!=='granted')throw Error('Allow notifications in browser site settings first.')
+ localStorage[key]='yes'
+ try{await startPush(uid)}catch(e){throw Error('Open-site alerts enabled. '+(e.code==='permission-denied'?'Background push needs the updated Firestore rules and notification sender.':e.message))}
+ alertsPanel()
  })
 }
+
+navigator.serviceWorker?.addEventListener('message',event=>{
+ if(event.source!==navigator.serviceWorker.controller||event.data?.kind!=='openRoom')return
+ if(!uid)return login()
+ const id=event.data.room
+ if(id&&rooms[id])location.hash='messages/'+encodeURIComponent(id)
+ else location.hash='messages'
+})
 function refreshBadges(){
  for(const el of document.querySelectorAll('nav a[href="#messages"],.roomLink')){
  const id=safeDecode(el.hash.split('/')[1]),n=id?unread.get(id):unread.size
